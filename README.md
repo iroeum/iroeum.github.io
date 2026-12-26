@@ -2,7 +2,7 @@
 
 인디게임을 사랑하는 스트리머 [이로움(@i_roeum)](https://www.youtube.com/@i_roeum)의 소개 페이지입니다.
 
-- 라이브: https://harumana.github.io/i-roeum/
+- 라이브: https://iroeum.github.io/ (저장소: https://github.com/iroeum/iroeum.github.io)
 - 반응형 정적 웹앱 (모바일 ~767px · 데스크톱 768px~), 설치 가능한 PWA(manifest)
 - 전부 상대 경로 — 커스텀 도메인을 붙여도 그대로 동작합니다.
 
