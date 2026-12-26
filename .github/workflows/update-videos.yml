@@ -1,0 +1,41 @@
+name: Update recent videos
+
+on:
+  schedule:
+    # 매일 04:15 KST (UTC+9) = 19:15 UTC 하루 1회
+    - cron: '15 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch YouTube RSS → data/videos.json
+        run: python scripts/update_videos.py
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/videos.json; then
+            echo "변경 없음 — 커밋 생략"
+          else
+            git add data/videos.json
+            git commit -m "data: 최신 영상 3편 갱신 (YouTube RSS)"
+            git push
+          fi
