@@ -181,11 +181,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
 .polaroid { display:none; }
 
-/* ── BIOGRAPHY ────────────────────────── */
+/* ── PROFILE ──────────────────────────── */
 .bio { padding-top:24px; }
 .bio-head { display:flex; align-items:baseline; gap:8px; }
 .bio-script { font-family:'Caveat', cursive; font-size:26px; color:#B6A78A; line-height:1; }
-.bio-en { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.18em; color:#A8987A; }
+.bio-en { font-family:'Space Mono', 'Pretendard', sans-serif; font-size:9.5px; font-weight:700; letter-spacing:.18em; color:#A8987A; }
 .bio-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.3); margin-left:4px; transform:translateY(-4px); }
 .bio-grid { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; row-gap:14px; }
 .bio-cell { padding-bottom:6px; border-bottom:1px solid var(--line); min-width:0; }
@@ -194,7 +194,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bio-v small { font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; color:#9C8D70; margin-left:5px; letter-spacing:0; }
 .bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
 .bio-v a:hover { color:var(--gold); }
-/* FIRST STREAM · D+ 뱃지(Space Mono) + 출처 각주 */
+/* DEBUT · D+ 뱃지(Space Mono) */
 .dday {
   display:inline-block; margin-left:4px; vertical-align:2px;
   font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; line-height:1.5;
@@ -203,7 +203,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   border-radius:99px; padding:1.5px 6px 1px;
 }
 .dday[hidden] { display:none; }
-.bio-src { display:block; margin-top:3px; font-family:'Pretendard', sans-serif; font-size:8.5px; font-weight:520; letter-spacing:.01em; color:#B6A78A; white-space:nowrap; }
 
 /* ── 02 RECENT VIDEOS · C. 폴라로이드 슬라이드 ── */
 .videos { padding-top:28px; }
@@ -339,7 +338,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .tag-k { display:block; font-size:9.5px; font-weight:560; color:#A8987A; letter-spacing:.02em; }
 .tag-v { display:block; margin-top:2px; font-family:'Nanum Pen Script', cursive; font-size:18.5px; line-height:1.35; color:var(--ink); }
 .tag-v .nt { display:inline-block; white-space:nowrap; }
-.tag-note { margin-top:10px; font-size:9.5px; color:#B6A78A; line-height:1.55; word-break:keep-all; }
 
 /* ── 05 CONTACT ───────────────────────── */
 .contact { padding-top:28px; }
@@ -354,7 +352,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .mail-btn svg { width:17px; height:17px; color:#96741F; flex:none; }
 .mail-btn:active { transform:scale(.97); }
 .mail-btn:hover { background:#FFF0C2; }
-.contact-note { margin-top:9px; text-align:center; font-size:10px; color:#B6A78A; word-break:keep-all; }
 
 /* ── 06 FOOTER ────────────────────────── */
 .foot { margin-top:32px; padding:26px 34px 24px 22px; background:linear-gradient(180deg, #FFF4CF 0%, #FFEFC0 100%); border-top:1.5px dotted rgba(143,126,97,.34); }
@@ -370,7 +367,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .nav-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px 16px; }
 .nav-list a { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--ink-soft); text-decoration:none; }
 .nav-list a::before { content:'— '; color:var(--gold-light); }
-.foot-note { margin-top:8px; font-size:10px; color:#A8987A; line-height:1.5; word-break:keep-all; }
 .colophon { margin-top:22px; padding-top:14px; border-top:1px solid rgba(143,126,97,.2); text-align:center; font-family:'Space Mono', monospace; font-size:8px; letter-spacing:.16em; color:#B6A78A; }
 .colophon b { display:block; font-family:'Nanum Pen Script', cursive; font-size:19px; font-weight:400; color:#8F7E61; letter-spacing:.5px; margin-bottom:5px; }
 
@@ -529,7 +525,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .polaroid .spark.p1 { width:20px; height:20px; right:-12px; top:-10px; transform:rotate(12deg); }
   .polaroid .spark.p2 { width:14px; height:14px; left:-14px; bottom:70px; color:#9AD6EC; transform:rotate(-10deg); }
 
-  /* biography */
+  /* profile */
   .bio { padding-top:34px; }
   .bio-head { gap:10px; }
   .bio-script { font-size:34px; }
@@ -541,7 +537,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .bio-v { margin-top:3px; font-size:23px; }
   .bio-v small { font-size:11px; margin-left:6px; }
   .dday { font-size:9.5px; margin-left:5px; padding:2px 7px 1.5px; }
-  .bio-src { font-size:9px; margin-top:3px; }
 
   /* 02 recent videos · C. polaroid slide */
   .videos { padding-top:50px; }
@@ -595,7 +590,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .tag-cell { padding:12px 0 10px; }
   .tag-k { font-size:10px; }
   .tag-v { margin-top:3px; font-size:22px; line-height:1.3; }
-  .tag-note { margin-top:12px; font-size:10.5px; }
 
   /* 05 contact */
   .contact { padding-top:46px; text-align:center; }
@@ -604,7 +598,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .contact-txt { margin-top:14px; font-size:14.5px; }
   .mail-btn { margin-top:16px; display:inline-flex; height:54px; padding:0 clamp(20px, 2.4vw, 30px); border-radius:18px; font-size:16px; }
   .mail-btn svg { width:18px; height:18px; }
-  .contact-note { margin-top:10px; font-size:10.5px; }
 
   /* 06 footer */
   .foot { margin-top:44px; padding:44px clamp(44px, 4.4vw, 56px) 30px; }
@@ -618,7 +611,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .nav-list { flex-direction:column; gap:10px; }
   .nav-list a { font-size:10.5px; letter-spacing:.16em; }
   .nav-list a:hover { color:#2E281D; }
-  .foot-note { margin-top:12px; font-size:10.5px; }
   .colophon { max-width:1168px; margin:34px auto 0; padding-top:18px; font-size:8.5px; letter-spacing:.18em; }
   .colophon b { font-size:22px; letter-spacing:.6px; margin-bottom:6px; }
 
@@ -685,7 +677,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     </div>
   </header>
 
-  <!-- ══ 01 · ABOUT ME + BIOGRAPHY ══ -->
+  <!-- ══ 01 · ABOUT ME + PROFILE ══ -->
   <section class="about sec wrap" id="about">
     <div class="sec-head">
       <span class="sec-num">01</span><span class="sec-en">ABOUT ME</span><span class="sec-kr">소개</span><i class="sec-rule"></i>
@@ -755,14 +747,14 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       <svg class="spark s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
     </div>
 
-    <!-- BIOGRAPHY -->
+    <!-- PROFILE -->
     <div class="bio">
       <div class="bio-head">
-        <span class="bio-script">Biography</span><span class="bio-en">BIOGRAPHY</span><i class="bio-rule"></i>
+        <span class="bio-script">Profile</span><span class="bio-en">프로필</span><i class="bio-rule"></i>
       </div>
       <div class="bio-grid">
         <div class="bio-cell"><span class="bio-k">BIRTHDAY</span><span class="bio-v">12월 26일</span></div>
-        <div class="bio-cell bio-debut"><span class="bio-k">FIRST STREAM</span><span class="bio-v">2025. 02. 13. <span class="dday" id="ddayBadge" hidden>D+</span></span><span class="bio-src">치즈보드 기록 기준</span></div>
+        <div class="bio-cell bio-debut"><span class="bio-k">DEBUT</span><span class="bio-v">2025. 02. 13. <span class="dday" id="ddayBadge" hidden>D+</span></span></div>
         <div class="bio-cell"><span class="bio-k">GENRE</span><span class="bio-v">인디게임</span></div>
         <div class="bio-cell"><span class="bio-k">SCHEDULE</span><span class="bio-v">화·목·금 18:30~ <small>랜덤</small></span></div>
         <div class="bio-cell"><span class="bio-k">CO-OP</span><span class="bio-v">주군 · 유베카</span></div>
@@ -928,7 +920,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
           <div class="tag-cell"><span class="tag-k">플랫폼 태그</span><span class="tag-v"><span class="nt">#스팀게임</span> <span class="nt">#콘솔게임</span> <span class="nt">#스위치게임</span></span></div>
           <div class="tag-cell"><span class="tag-k">게임 태그</span><span class="tag-v"><span class="nt">#게임</span> <span class="nt">#게임리뷰</span></span></div>
         </div>
-        <p class="tag-note">유튜브 영상 소개란에 적힌 해시태그 9개 그대로 · X · 치지직 소개글에는 해시태그가 없습니다.</p>
       </div>
     </div>
   </section>
@@ -943,7 +934,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m3.5 7.2 8.5 5.8 8.5-5.8"/></svg>
       i_roeum@naver.com
     </a>
-    <p class="contact-note">치지직 · 유튜브 · X 프로필에도 같은 메일이 적혀 있습니다</p>
   </section>
 
   <!-- ══ 06 · FOOTER ══ -->
@@ -1000,7 +990,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
             <a href="https://www.youtube.com/playlist?list=PLaElCPbXyHbRJdE5WEmwXLwKWwYVuQcEe" target="_blank" rel="noopener">게임 리뷰 재생목록 <span class="sub">YouTube</span></a>
           </li>
         </ul>
-        <p class="foot-note">주군 · 유베카는 확인된 공식 채널 링크가 없어 이름만 적었습니다.</p>
       </div>
     </div>
     <div class="colophon">
@@ -1221,7 +1210,7 @@ window.IROEUM_DATES = (function () {
   /* ── scroll reveal (one-shot, light stagger) ── */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revTargets = Array.prototype.slice.call(document.querySelectorAll(
-      '.bio, .videos .sec-head, .v-strip, .v-dots, .v-info, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .contact-note, .foot .fg, .colophon'
+      '.bio, .videos .sec-head, .v-strip, .v-dots, .v-info, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .foot .fg, .colophon'
     ));
     document.querySelectorAll('.v-info').forEach(function (el) { el.style.setProperty('--rd', '70ms'); });
     document.querySelectorAll('.game-grid .game-card').forEach(function (el, i) { el.style.setProperty('--rd', ((i % 6) * 40) + 'ms'); });
