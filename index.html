@@ -29,7 +29,6 @@
 <meta name="twitter:title" content="이로움 (@i_roeum) · 미니 다이어리">
 <meta name="twitter:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, 공식 채널, 문의">
 <meta name="twitter:image" content="https://iroeum.github.io/assets/og-image.png">
-<script>document.documentElement.classList.add('js');</script>
 <style>
 @font-face { font-family:'Pretendard'; src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations'), url('assets/fonts/PretendardVariable.woff2') format('woff2'); font-weight:45 920; font-style:normal; font-display:block; }
 @font-face { font-family:'Nanum Pen Script'; src:url('assets/fonts/NanumPenScript-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:block; }
@@ -44,14 +43,7 @@
   --ink-strong:#2E281D;
   --ink-soft:#5E4F2F;
   --muted:#918266;
-  --faint:#A8987A;
   --line:rgba(143,126,97,.22);
-  --line-strong:rgba(143,126,97,.32);
-  --lemon:#FFE27A;
-  --lemon-soft:#FFF2C9;
-  --lemon-bg:#FFF5D6;
-  --sky:#D6EEF8;
-  --sky-soft:#EAF7FC;
   --sky-deep:#3B7E97;
   --gold:#B08A2E;
   --gold-light:#C9A84A;
@@ -128,7 +120,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .sec-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.32); margin-left:4px; transform:translateY(-3px); }
 
 /* ── 01 ABOUT ME ──────────────────────── */
-.about { padding-top:6px; }
+/* 병아리 날개 레이어(.st-wing-l)는 498×679 캔버스째 회전하므로, 768~1100px 폭에서는
+   투명한 캔버스 모서리가 뷰포트 밖으로 몇 px 넘어가 가로 스크롤을 만든다.
+   보이는 내용은 모두 안쪽에 있으므로 .about 패딩 박스(=뷰포트 콘텐츠 끝)에서 가로만 클립한다. */
+.about { padding-top:6px; overflow-x:clip; }
+@supports not (overflow: clip) { .about { overflow-x:hidden; } }
 .hero { padding-top:12px; text-align:center; position:relative; margin-right:-12px; display:flex; flex-direction:column; }
 .hero-left { min-width:0; }
 /* ── 전신 병아리 스탠드 (상단 · 아바타/폴라로이드 자리) ──
@@ -247,11 +243,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 /* 4칸(생일·데뷔·장르·팬네임): 모바일 2×2 */
 .bio-k { display:block; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.1em; color:#A8987A; }
 .bio-v { display:block; margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:20px; line-height:1.15; color:var(--ink-strong); letter-spacing:.2px; }
-.bio-v small { font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; color:#9C8D70; margin-left:5px; letter-spacing:0; }
-.bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
-.bio-v a:hover { color:var(--gold); }
-.bio-v a .ext { display:inline-block; width:11px; height:11px; margin-left:3px; vertical-align:-1px; color:#B6A78A; transition:color 140ms var(--spring-tight); }
-.bio-v a:hover .ext { color:var(--gold); }
 /* DEBUT · D+ 뱃지(Space Mono) */
 .dday {
   display:inline-block; margin-left:4px; vertical-align:2px;
@@ -316,6 +307,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .v-name { min-width:0; font-family:'Nanum Pen Script', cursive; font-size:22px; line-height:1; color:var(--ink-strong); letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .v-date { flex:none; font-family:'Space Mono', monospace; font-size:7.5px; color:#B6A78A; white-space:nowrap; letter-spacing:.02em; }
 
+.v-pola[hidden], .v-dot[hidden] { display:none !important; }
 .v-dots { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:0; }
 .v-dot { position:relative; display:block; width:6px; height:6px; padding:0; border-radius:99px; background:#DCCFAE; transition:width 240ms var(--spring-tight), background-color 240ms var(--spring-tight); }
 .v-dot::before { content:''; position:absolute; inset:-9px -5px; }
@@ -562,11 +554,11 @@ html.gsheet-open body { overflow:hidden; }
 /* ── scroll reveal (subtle, one-shot) ─── */
 .reveal { opacity:0; transform:translate3d(0, 12px, 0); transition:opacity 520ms var(--spring-tight) var(--rd, 0ms), transform 560ms var(--spring-tight) var(--rd, 0ms); }
 .reveal.in { opacity:1; transform:none; }
+@media print { .reveal { opacity:1 !important; transform:none !important; } }
 
 /* ═══════════ DESKTOP ≥ 768px ═══════════ */
 @media (min-width: 768px) {
   .only-pc { display:inline; }
-  .only-m { display:none; }
   body {
     background:
       radial-gradient(460px 420px at 92% -60px, #FFE88F 0%, rgba(255,232,143,0) 72%),
@@ -635,8 +627,6 @@ html.gsheet-open body { overflow:hidden; }
   .bio-cell { padding-bottom:7px; }
   .bio-k { font-size:9px; }
   .bio-v { margin-top:3px; font-size:23px; }
-  .bio-v small { font-size:11px; margin-left:6px; }
-  .bio-v a .ext { width:12px; height:12px; }
   .dday { font-size:9.5px; margin-left:5px; padding:2px 7px 1.5px; }
 
   /* 02 recent videos · C. polaroid slide */
@@ -1312,6 +1302,7 @@ window.IROEUM_DATES = (function () {
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var pbar = document.getElementById('progressBar');
   var lastIdx = -1;
+  var lockedIdx = -1; /* 탭·드로어로 이동한 직후엔 그 탭을 유지 (마지막 두 섹션이 같은 바닥 위치에 닿아도 누른 탭이 켜지도록) */
 
   function mark() {
     var probe = window.scrollY + window.innerHeight * 0.32;
@@ -1321,6 +1312,9 @@ window.IROEUM_DATES = (function () {
       var top = s.getBoundingClientRect().top + window.scrollY;
       if (top <= probe) idx = i;
     });
+    /* 마지막 섹션(문의)은 짧아서 32% 기준선까지 올라오지 못한다 → 바닥에 닿으면 마지막 탭을 활성화 */
+    if (secs.length && secs[secs.length - 1] && window.innerHeight + window.scrollY >= root.scrollHeight - 2) idx = secs.length - 1;
+    if (lockedIdx >= 0) idx = lockedIdx;
     if (idx !== lastIdx) {
       lastIdx = idx;
       links.forEach(function (a, i) {
@@ -1346,6 +1340,18 @@ window.IROEUM_DATES = (function () {
     requestAnimationFrame(function () { ticking = false; onScroll(); });
   }, { passive: true });
   window.addEventListener('resize', function () { lastIdx = -1; onScroll(); });
+  /* 우측 탭·드로어 메뉴로 섹션에 이동하면 그 탭을 활성 유지, 직접 스크롤(휠·터치·키·포인터)하면 해제 */
+  var tabHrefs = links.map(function (a) { return a.getAttribute('href'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var i = tabHrefs.indexOf(a.getAttribute('href'));
+    if (i < 0) return;
+    lockedIdx = i; lastIdx = -1; onScroll();
+  });
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (t) {
+    window.addEventListener(t, function () { lockedIdx = -1; }, { passive: true });
+  });
   onScroll();
 
   /* ── menu drawer ── */
@@ -1378,10 +1384,7 @@ window.IROEUM_DATES = (function () {
   drawer.addEventListener('click', function (e) {
     var t = e.target.closest('[data-close]');
     if (!t) return;
-    var href = t.getAttribute('href') || '';
-    if (t.tagName === 'A' && href.charAt(0) === '#') closeDrawer(false);
-    else if (t.tagName === 'A') closeDrawer(false);
-    else closeDrawer();
+    closeDrawer(t.tagName !== 'A'); /* 링크 이동은 포커스 복귀 생략, 닫기 버튼·배경은 메뉴 버튼으로 복귀 */
   });
   drawer.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
@@ -1407,7 +1410,9 @@ window.IROEUM_DATES = (function () {
       el.classList.add('reveal');
       return true;
     });
+    var ioSeen = false;
     var io = new IntersectionObserver(function (entries) {
+      ioSeen = true;
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           en.target.classList.add('in');
@@ -1416,6 +1421,26 @@ window.IROEUM_DATES = (function () {
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     observeList.forEach(function (el) { io.observe(el); });
+    /* 안전망: IO 콜백이 늦거나 누락돼도 지금 뷰포트에 보이는 리빌 요소가 opacity:0으로 남지 않게
+       (IO가 정상 동작하여 첫 콜백이 온 뒤에는 개입하지 않는다) */
+    function revealInView() {
+      observeList.forEach(function (el) {
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          io.unobserve(el);
+          el.classList.add('in');
+        }
+      });
+    }
+    var revealTick = false;
+    window.addEventListener('scroll', function () {
+      if (ioSeen || revealTick) return;
+      revealTick = true;
+      requestAnimationFrame(function () { revealTick = false; revealInView(); });
+    }, { passive: true });
+    window.addEventListener('load', function () { window.setTimeout(function () { if (!ioSeen) revealInView(); }, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted || !ioSeen) revealInView(); });
   }
 
   /* ── 02 recent videos: C. polaroid slide ── */
@@ -1552,10 +1577,13 @@ window.IROEUM_DATES = (function () {
         el.setAttribute('aria-label', v.title);
         var im = el.querySelector('.v-im img');
         if (im) {
+          var localThumb = im.getAttribute('src') || ''; /* 정적 fallback 썸네일 — 외부 썸네일까지 실패하면 이걸로 */
           im.alt = v.title + ' 썸네일';
+          im.dataset.fb = '';
           im.onerror = function () {
+            if (im.dataset.fb !== '1') { im.dataset.fb = '1'; im.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg'; return; }
+            if (localThumb && im.dataset.fb === '1') { im.dataset.fb = '2'; im.src = localThumb; return; }
             im.onerror = null;
-            im.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
           };
           im.src = v.thumb;
         }
@@ -1777,7 +1805,11 @@ window.IROEUM_DATES = (function () {
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
-        img.onerror = function () { img.onerror = null; img.src = ytThumb(ep.id); };
+        img.onerror = function () {
+          if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = ytThumb(ep.id); return; }
+          if (img.dataset.fb === '1' && g.cover) { img.dataset.fb = '2'; img.src = g.cover; return; }
+          img.onerror = null;
+        };
         tw.appendChild(img);
         row.appendChild(tw);
         var txt = el('span', 'gs-txt');
