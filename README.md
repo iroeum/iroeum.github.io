@@ -15,6 +15,7 @@ favicon.png             64×64 파비콘
 apple-touch-icon.png    180×180 iOS 홈 화면 아이콘
 assets/
   avatar.jpg            프로필 이미지
+  chick-fullbody.png    상단 전신 병아리 스탠드 (투명 누끼, 498×679)
   og-image.png          1200×630 OG 카드
   icons/                PWA 아이콘 (192 · 512 · maskable 512)
   videos/               최신 영상 썸네일 3장

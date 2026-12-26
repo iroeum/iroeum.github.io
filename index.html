@@ -129,31 +129,55 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
 /* ── 01 ABOUT ME ──────────────────────── */
 .about { padding-top:6px; }
-.hero { padding-top:18px; text-align:center; position:relative; margin-right:-12px; }
+.hero { padding-top:12px; text-align:center; position:relative; margin-right:-12px; display:flex; flex-direction:column; }
 .hero-left { min-width:0; }
-.avatar-m { position:relative; width:112px; height:112px; margin:0 auto; transition:transform 260ms var(--spring-tight); }
-.tape {
-  position:absolute; top:-11px; left:50%; width:88px; height:20px;
-  transform:translateX(-50%) rotate(-2.4deg); border-radius:3px; z-index:3;
-  background:repeating-linear-gradient(90deg, #FFE27A 0 9px, #FFF2BC 9px 18px);
-  box-shadow:0 2px 4px rgba(120,90,20,.14);
+/* ── 전신 병아리 스탠드 (상단 · 아바타/폴라로이드 자리) ── */
+.stand { order:-1; width:100%; display:flex; justify-content:center; margin:0 auto 8px; }
+.st-wrap { position:relative; display:inline-block; line-height:0; }
+.st-btn { position:relative; display:block; padding:0; border:0; background:none; border-radius:26px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.st-btn:focus-visible { outline:2px solid var(--sky-deep); outline-offset:8px; border-radius:22px; }
+.stage { position:relative; display:block; width:clamp(148px, 41vw, 166px); padding-top:16px; line-height:0; }
+.st-glow { position:absolute; left:50%; top:56%; width:118%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:0;
+  background:radial-gradient(circle, rgba(255,226,122,.46) 0%, rgba(255,236,158,.24) 38%, rgba(214,238,248,.18) 58%, rgba(255,250,239,0) 72%); }
+.st-shadow { position:absolute; left:50%; bottom:-12px; width:78%; height:20px; transform:translateX(-50%); border-radius:50%; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(112,82,22,.32) 0%, rgba(112,82,22,.15) 46%, rgba(112,82,22,0) 72%); filter:blur(1px); }
+.st-body { position:relative; z-index:2; display:block; transform-origin:50% 100%; animation:stIdle 4.8s ease-in-out infinite; will-change:transform;
+  filter:drop-shadow(1.3px 0 0 #fff) drop-shadow(-1.3px 0 0 #fff) drop-shadow(0 1.3px 0 #fff) drop-shadow(0 -1.3px 0 #fff) drop-shadow(0 13px 11px rgba(112,82,22,.24)); }
+.st-body img { display:block; width:100%; height:auto; -webkit-user-drag:none; user-select:none; -webkit-user-select:none; pointer-events:none; }
+.st-base { position:absolute; left:50%; bottom:-6px; width:62%; height:20px; transform:translateX(-50%); border-radius:50%; z-index:3; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,250,236,.88) 46%, rgba(240,225,188,.74) 100%);
+  box-shadow:0 6px 10px -6px rgba(112,82,22,.55), 0 0 0 1px rgba(143,126,97,.16), inset 0 1.5px 0 rgba(255,255,255,.98), inset 0 -2px 3px rgba(170,140,70,.2); }
+.st-base::before { content:''; position:absolute; left:50%; top:4px; width:54%; height:6px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(58,50,38,.32) 0%, rgba(58,50,38,.09) 55%, rgba(58,50,38,0) 80%); }
+.st-spark { display:block; position:absolute; z-index:1; pointer-events:none; color:#FFD453; }
+.st-spark.sp1 { width:15px; height:15px; left:-13px; top:40%; transform:rotate(12deg); }
+.st-spark.sp2 { width:11px; height:11px; right:-10px; top:21%; color:#9AD6EC; transform:rotate(-10deg); }
+.st-spark.sp3 { width:9px; height:9px; right:-4px; top:70%; color:#FFCE4F; opacity:.9; }
+.st-bubble { position:absolute; z-index:5; right:-6px; top:-4px; max-width:min(62vw, 176px); padding:6px 11px; border-radius:13px 13px 13px 4px;
+  background:#FFFDF7; border:1px solid rgba(143,126,97,.3); color:var(--ink-strong);
+  font-family:'Pretendard', sans-serif; font-size:11.5px; font-weight:680; letter-spacing:-.15px; line-height:1.25; white-space:nowrap;
+  box-shadow:0 12px 20px -14px rgba(110,82,20,.55), inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0; transform:translateY(5px) scale(.88); transform-origin:100% 100%; pointer-events:none;
+  transition:opacity 180ms ease, transform 320ms var(--spring-pop); }
+.st-bubble.show { opacity:1; transform:translateY(0) scale(1); }
+.st-bubble::after { content:''; position:absolute; right:22px; bottom:-5px; width:9px; height:9px; background:#FFFDF7; border-right:1px solid rgba(143,126,97,.3); border-bottom:1px solid rgba(143,126,97,.3); border-radius:0 0 3px 0; transform:rotate(45deg); }
+.st-btn.hop .st-body { animation:stHop 780ms cubic-bezier(.3,.1,.4,1) both; }
+.st-btn.hop .st-shadow { animation:stShadowHop 780ms cubic-bezier(.3,.1,.4,1) both; }
+@keyframes stIdle { 0%, 100% { transform:rotate(-.8deg) scaleY(1); } 50% { transform:rotate(.8deg) scaleY(1.012); } }
+@keyframes stHop {
+  0% { transform:translateY(0) rotate(0) scale(1,1); }
+  12% { transform:translateY(1px) rotate(-3.5deg) scale(1.035,.945); }
+  34% { transform:translateY(-20px) rotate(4deg) scale(.975,1.04); }
+  54% { transform:translateY(0) rotate(-3deg) scale(1.03,.955); }
+  70% { transform:translateY(-6px) rotate(1.8deg) scale(.995,1.015); }
+  86% { transform:translateY(0) rotate(-.8deg) scale(1.008,.992); }
+  100% { transform:translateY(0) rotate(0) scale(1,1); }
 }
-.avatar-ring {
-  width:112px; height:112px; border-radius:50%; padding:4px; background:#fff;
-  box-shadow:0 0 0 4px #D6EEF8, 0 14px 24px -12px rgba(63,137,167,.5);
+@keyframes stShadowHop {
+  0%, 100% { transform:translateX(-50%) scale(1); opacity:1; }
+  34% { transform:translateX(-50%) scale(.78); opacity:.62; }
+  54% { transform:translateX(-50%) scale(1.05); opacity:1; }
+  70% { transform:translateX(-50%) scale(.94); opacity:.85; }
 }
-.avatar-ring img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
-.avatar-badge {
-  position:absolute; right:-3px; bottom:-1px; width:32px; height:32px; border-radius:50%;
-  background:#FFE27A; border:2.5px solid #fff; color:#6B5214;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 5px 10px -4px rgba(150,110,20,.45);
-}
-.avatar-badge svg { width:16px; height:16px; }
-.spark { position:absolute; color:#FFD453; pointer-events:none; }
-.spark.s1 { width:17px; height:17px; left:46px; top:72px; transform:rotate(12deg); }
-.spark.s2 { width:12px; height:12px; right:54px; top:86px; color:#9AD6EC; transform:rotate(-10deg); }
-.spark.s3 { width:10px; height:10px; right:96px; top:152px; color:#FFCE4F; opacity:.85; }
 .hello { margin-top:16px; font-family:'Caveat', cursive; font-size:22px; color:#B6A78A; line-height:1; }
 .name { margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:54px; font-weight:400; line-height:.95; color:var(--ink-strong); letter-spacing:1px; }
 .handle { margin-top:7px; font-family:'Space Mono', monospace; font-size:10.5px; color:#A3957C; letter-spacing:.06em; }
@@ -178,8 +202,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .stats { margin-top:11px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 6px; font-size:10.5px; font-weight:560; color:#9C8D70; font-variant-numeric:tabular-nums; }
 .stats b { font-weight:760; color:#6E5F42; }
 .stats .dot { width:2.5px; height:2.5px; border-radius:50%; background:#CDBFA2; }
-
-.polaroid { display:none; }
 
 /* ── PROFILE ──────────────────────────── */
 .bio { padding-top:24px; }
@@ -489,8 +511,12 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   /* 01 about + hero */
   .about { padding-top:0; }
   .hero { display:grid; grid-template-columns:minmax(0, 1fr) clamp(260px, 31vw, 372px); gap:clamp(28px, 4.7vw, 60px); align-items:center; padding-top:24px; text-align:left; margin-right:0; }
-  .avatar-m { display:none; }
-  .spark.s1, .spark.s2, .spark.s3 { display:none; }
+  .stand { order:0; justify-self:end; justify-content:flex-end; max-width:372px; margin:0; }
+  .stage { width:min(336px, 100%); padding-top:22px; }
+  .st-spark.sp1 { width:18px; height:18px; left:-8px; top:38%; }
+  .st-spark.sp2 { width:13px; height:13px; right:-6px; top:17%; }
+  .st-spark.sp3 { width:11px; height:11px; right:14px; top:73%; }
+  .st-bubble { right:0; top:2px; font-size:13px; padding:8px 13px; max-width:230px; }
   .hello { margin-top:22px; font-size:30px; }
   .name { margin-top:4px; font-size:80px; letter-spacing:1.5px; }
   .handle { margin-top:10px; font-size:12px; }
@@ -503,27 +529,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .ch-btn svg { width:15px; height:15px; }
   .stats { margin-top:14px; justify-content:flex-start; gap:4px 8px; font-size:11.5px; }
   .stats .dot { width:3px; height:3px; }
-
-  .polaroid {
-    display:block; position:relative; justify-self:end; width:100%; max-width:372px;
-    background:#fff; border-radius:10px; padding:14px 14px 52px;
-    transform:rotate(2deg);
-    box-shadow:0 26px 44px -28px rgba(140,105,25,.55), 0 2px 0 rgba(255,255,255,.9);
-    transition:transform 340ms var(--spring-tight);
-    will-change:transform;
-  }
-  .polaroid .p-tape {
-    position:absolute; top:-13px; left:50%; width:116px; height:26px;
-    transform:translateX(-50%) rotate(-2.6deg); border-radius:3px; z-index:3;
-    background:repeating-linear-gradient(90deg, #FFE27A 0 11px, #FFF2BC 11px 22px);
-    box-shadow:0 2px 5px rgba(120,90,20,.16);
-  }
-  .polaroid .p-img { width:100%; aspect-ratio:1/1; border-radius:6px; overflow:hidden; background:#D6EEF8; }
-  .polaroid .p-img img { width:100%; height:100%; object-fit:cover; display:block; }
-  .polaroid .p-cap { position:absolute; left:0; right:0; bottom:10px; text-align:center; font-family:'Caveat', cursive; font-size:27px; color:var(--gold); line-height:1; }
-  .polaroid .spark { position:absolute; color:#FFD453; }
-  .polaroid .spark.p1 { width:20px; height:20px; right:-12px; top:-10px; transform:rotate(12deg); }
-  .polaroid .spark.p2 { width:14px; height:14px; left:-14px; bottom:70px; color:#9AD6EC; transform:rotate(-10deg); }
 
   /* profile */
   .bio { padding-top:34px; }
@@ -685,13 +690,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
     <div class="hero">
       <div class="hero-left">
-        <div class="avatar-m">
-          <div class="tape"></div>
-          <div class="avatar-ring"><img src="assets/avatar.jpg" alt="이로움 프로필 이미지 — 노란 병아리 캐릭터" width="112" height="112"></div>
-          <div class="avatar-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
-          </div>
-        </div>
         <div class="hello">Hello, I'm</div>
         <h1 class="name">이로움</h1>
         <div class="handle">@i_roeum</div>
@@ -734,17 +732,23 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
         </div>
       </div>
 
-      <div class="polaroid">
-        <div class="p-tape"></div>
-        <div class="p-img"><img src="assets/avatar.jpg" alt="이로움 프로필 이미지 — 노란 병아리 캐릭터" width="372" height="372"></div>
-        <svg class="spark p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
-        <svg class="spark p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
-        <div class="p-cap">indie games!</div>
+      <!-- 전신 병아리 스탠드 · 누르면 들썩 -->
+      <div class="stand">
+        <div class="st-wrap">
+          <button class="st-btn" id="standBtn" type="button" aria-label="이로움 병아리 캐릭터 — 누르면 인사 말풍선이 떠요">
+            <span class="stage">
+              <span class="st-glow" aria-hidden="true"></span>
+              <span class="st-shadow" aria-hidden="true"></span>
+              <svg class="st-spark sp1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+              <svg class="st-spark sp2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+              <svg class="st-spark sp3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+              <span class="st-body"><img src="assets/chick-fullbody.png" alt="이로움 캐릭터 — 노란 병아리 전신" width="498" height="679" draggable="false"></span>
+              <span class="st-base" aria-hidden="true"></span>
+            </span>
+          </button>
+          <span class="st-bubble" id="standBubble" role="status" aria-live="polite"></span>
+        </div>
       </div>
-
-      <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
-      <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
-      <svg class="spark s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
     </div>
 
     <!-- PROFILE -->
@@ -1108,6 +1112,41 @@ window.IROEUM_DATES = (function () {
     pill.classList.toggle('is-anniv', st.kind === 'anniv');
   }
 
+  /* ── 전신 병아리 스탠드: 평소 살랑 · 누르면 들썩 + 미니 말풍선 ──
+     · 평소 문구 번갈아: "이로운 하루 되세요!" / "오늘도 인디게임 한 판?"
+     · 12/26(생일) "생일 축하해 주세요!", 2/13(첫 방송) "데뷔 N주년이에요!" (KST) */
+  var standBtn = document.getElementById('standBtn');
+  var standBubble = document.getElementById('standBubble');
+  if (standBtn && standBubble && D) {
+    var STAND_PLAIN = ['이로운 하루 되세요!', '오늘도 인디게임 한 판?'];
+    var standTurn = 0;
+    var standLine = function (nowMs) {
+      var k = D.kstDate(nowMs);
+      if (k.m === 1 && k.d === 13) {
+        var years = k.y - 2025;
+        return years >= 1 ? '데뷔 ' + years + '주년이에요!' : '오늘 데뷔했어요!';
+      }
+      if (k.m === 11 && k.d === 26) return '생일 축하해 주세요!';
+      return STAND_PLAIN[(standTurn++) % STAND_PLAIN.length];
+    };
+    var bubbleTimer = 0, hopTimer = 0;
+    standBtn.addEventListener('click', function () {
+      standBubble.textContent = standLine(Date.now());
+      standBubble.classList.remove('show');
+      void standBubble.offsetWidth;
+      standBubble.classList.add('show');
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(function () { standBubble.classList.remove('show'); }, 2400);
+      if (!reduceMotion) {
+        standBtn.classList.remove('hop');
+        void standBtn.offsetWidth;
+        standBtn.classList.add('hop');
+        clearTimeout(hopTimer);
+        hopTimer = setTimeout(function () { standBtn.classList.remove('hop'); }, 820);
+      }
+    });
+  }
+
   /* ── FIRST STREAM D+ 카운터 (KST, 첫 방송일 = 1일차) ── */
   var ddayBadge = document.getElementById('ddayBadge');
   if (ddayBadge && D) {
@@ -1121,7 +1160,6 @@ window.IROEUM_DATES = (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var pbar = document.getElementById('progressBar');
-  var avEl = document.querySelector('.avatar-m');
   var lastIdx = -1;
 
   function mark() {
@@ -1149,10 +1187,6 @@ window.IROEUM_DATES = (function () {
   function onScroll() {
     mark();
     updateProgress();
-    if (avEl && !finePointer && !reduceMotion) {
-      var t = Math.min(1, Math.max(0, window.scrollY) / 420);
-      avEl.style.transform = 'rotate(' + (-t * 2.5).toFixed(2) + 'deg) translate3d(0,' + (-t * 5).toFixed(1) + 'px,0)';
-    }
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
@@ -1355,18 +1389,15 @@ window.IROEUM_DATES = (function () {
     render();
   })();
 
-  /* ── subtle tilt: desktop polaroid / fine-pointer avatar ── */
+  /* ── subtle tilt: desktop standee (fine pointer only) ── */
   var heroEl = document.querySelector('.hero');
-  var polEl = document.querySelector('.polaroid');
-  if (heroEl && finePointer && !reduceMotion) {
+  var stageEl = document.querySelector('.stage');
+  if (heroEl && stageEl && finePointer && !reduceMotion) {
     var raf = 0, lx = 0, ly = 0;
     function applyTilt() {
       raf = 0;
-      if (polEl && polEl.offsetParent !== null) {
-        polEl.style.transform = 'rotate(' + (2 + lx * 2.4).toFixed(2) + 'deg) translate3d(' + (lx * -5).toFixed(1) + 'px,' + (ly * -4).toFixed(1) + 'px,0)';
-      }
-      if (avEl && avEl.offsetParent !== null) {
-        avEl.style.transform = 'perspective(520px) rotateX(' + (ly * -6).toFixed(2) + 'deg) rotateY(' + (lx * 7).toFixed(2) + 'deg)';
+      if (stageEl.offsetParent !== null) {
+        stageEl.style.transform = 'perspective(760px) rotateY(' + (lx * 4).toFixed(2) + 'deg) rotateX(' + (ly * -3).toFixed(2) + 'deg) translate3d(' + (lx * -4).toFixed(1) + 'px,' + (ly * -3).toFixed(1) + 'px,0)';
       }
     }
     heroEl.addEventListener('pointermove', function (e) {
@@ -1378,8 +1409,7 @@ window.IROEUM_DATES = (function () {
     });
     heroEl.addEventListener('pointerleave', function () {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      if (polEl) polEl.style.transform = '';
-      if (avEl) avEl.style.transform = '';
+      stageEl.style.transform = '';
     });
   }
 })();
