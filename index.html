@@ -317,8 +317,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   padding:2.5px 6px; border-radius:6px;
 }
 .v-cap { height:46px; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 3px 0 4px; }
-.v-name { font-family:'Nanum Pen Script', cursive; font-size:22px; line-height:1; color:var(--ink-strong); letter-spacing:.2px; white-space:nowrap; }
-.v-date { font-family:'Space Mono', monospace; font-size:7.5px; color:#B6A78A; white-space:nowrap; letter-spacing:.02em; }
+.v-name { min-width:0; font-family:'Nanum Pen Script', cursive; font-size:22px; line-height:1; color:var(--ink-strong); letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.v-date { flex:none; font-family:'Space Mono', monospace; font-size:7.5px; color:#B6A78A; white-space:nowrap; letter-spacing:.02em; }
 
 .v-dots { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:0; }
 .v-dot { position:relative; display:block; width:6px; height:6px; padding:0; border-radius:99px; background:#DCCFAE; transition:width 240ms var(--spring-tight), background-color 240ms var(--spring-tight); }
@@ -373,7 +373,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
 /* ── 04 X & TAGS ──────────────────────── */
 .xtags { padding-top:30px; }
-.x-card { margin-top:14px; background:#fff; border-radius:24px; padding:15px 15px 7px; box-shadow:0 16px 30px -24px rgba(151,118,42,.45); }
+.x-card { margin-top:14px; background:#fff; border-radius:24px; padding:15px; box-shadow:0 16px 30px -24px rgba(151,118,42,.45); }
 .x-top { display:flex; align-items:center; gap:10px; }
 .x-tile { width:36px; height:36px; border-radius:12px; background:#F4F7FA; display:flex; align-items:center; justify-content:center; color:#2E2A24; flex:none; }
 .x-tile svg { width:15px; height:15px; }
@@ -383,11 +383,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .x-id .h { font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; }
 .follow-btn { display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 12px; border-radius:999px; background:#3A3226; color:#FFF7E0; font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.12em; text-decoration:none; white-space:nowrap; transition:transform 140ms var(--spring-tight); }
 .follow-btn:active { transform:scale(.97); }
-.x-poll { margin-top:9px; font-size:10.5px; color:#A8987A; font-variant-numeric:tabular-nums; }
-.x-poll b { color:#6E5F42; font-weight:700; }
-.x-post { margin-top:12px; padding-top:11px; border-top:1.5px dotted rgba(143,126,97,.26); }
-.x-post .t { font-size:13px; font-weight:520; line-height:1.55; color:var(--ink); letter-spacing:-.1px; }
-.x-post .m { margin-top:5px; font-family:'Space Mono', monospace; font-size:8.5px; color:#B6A78A; letter-spacing:.04em; }
 
 .tags { margin-top:22px; }
 .tags-head { display:flex; align-items:baseline; gap:8px; }
@@ -611,7 +606,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   /* 04 x & tags */
   .xtags { padding-top:48px; }
   .xtags-grid { margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 3.4vw, 44px); align-items:start; }
-  .x-card { border-radius:26px; padding:20px 20px 10px; box-shadow:0 18px 32px -26px rgba(151,118,42,.45); }
+  .x-card { border-radius:26px; padding:20px; box-shadow:0 18px 32px -26px rgba(151,118,42,.45); }
   .x-top { gap:12px; }
   .x-tile { width:42px; height:42px; border-radius:14px; }
   .x-tile svg { width:17px; height:17px; }
@@ -619,10 +614,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .x-handle { font-size:10px; }
   .x-id .h { font-size:10px; }
   .follow-btn { height:36px; padding:0 16px; font-size:9px; letter-spacing:.14em; }
-  .x-poll { margin-top:11px; font-size:11.5px; }
-  .x-post { margin-top:14px; padding-top:13px; }
-  .x-post .t { font-size:14.5px; letter-spacing:-.15px; }
-  .x-post .m { margin-top:6px; font-size:9px; }
   .tags { margin-top:0; padding-top:2px; }
   .tags-head { gap:9px; }
   .tags-en { font-size:10.5px; }
@@ -933,7 +924,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   <!-- ══ 04 · X & TAGS ══ -->
   <section class="xtags sec wrap" id="xtags">
     <div class="sec-head">
-      <span class="sec-num">04</span><span class="sec-en">X &amp; TAGS</span><span class="sec-kr">최신 글 · 해시태그</span><i class="sec-rule"></i>
+      <span class="sec-num">04</span><span class="sec-en">X &amp; TAGS</span><span class="sec-kr">X · 해시태그</span><i class="sec-rule"></i>
     </div>
 
     <div class="xtags-grid">
@@ -947,16 +938,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
             <div class="h">x.com/i_roeum</div>
           </div>
           <a class="follow-btn" href="https://x.com/i_roeum" target="_blank" rel="noopener">FOLLOW</a>
-        </div>
-        <div class="x-poll"><b data-count="206">206</b> 팔로워 · <b data-count="1095">1,095</b> 포스트 · <b data-count="40">40</b> 팔로잉</div>
-
-        <div class="x-post">
-          <p class="t">오늘은 책을 하루종일 읽으려고 했는데 게임만 했네요 ㅠ</p>
-          <div class="m">21시간 전 · X</div>
-        </div>
-        <div class="x-post">
-          <p class="t">크리스마스 이브에 뭐 했냐고 물으신다면</p>
-          <div class="m">12월 25일 · 사진 3장</div>
         </div>
       </div>
 
@@ -1073,7 +1054,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       <a class="d-item" href="#about" data-close><i class="d-pill p1" aria-hidden="true"></i><span class="d-num">01</span><span class="d-kr">프로필</span><span class="d-en">ABOUT ME</span></a>
       <a class="d-item" href="#videos" data-close><i class="d-pill p2" aria-hidden="true"></i><span class="d-num">02</span><span class="d-kr">최신 영상</span><span class="d-en">RECENT VIDEOS</span></a>
       <a class="d-item" href="#games" data-close><i class="d-pill p3" aria-hidden="true"></i><span class="d-num">03</span><span class="d-kr">인디게임 도감</span><span class="d-en">GAME SHELF</span></a>
-      <a class="d-item" href="#xtags" data-close><i class="d-pill p4" aria-hidden="true"></i><span class="d-num">04</span><span class="d-kr">최신 글 · 해시태그</span><span class="d-en">X &amp; TAGS</span></a>
+      <a class="d-item" href="#xtags" data-close><i class="d-pill p4" aria-hidden="true"></i><span class="d-num">04</span><span class="d-kr">X · 해시태그</span><span class="d-en">X &amp; TAGS</span></a>
       <a class="d-item" href="#contact" data-close><i class="d-pill p5" aria-hidden="true"></i><span class="d-num">05</span><span class="d-kr">문의</span><span class="d-en">CONTACT</span></a>
     </nav>
     <div class="drawer-sub">OFFICIAL CHANNELS <span>공식 채널</span></div>
@@ -1397,10 +1378,11 @@ window.IROEUM_DATES = (function () {
 
   /* ── 02 recent videos: C. polaroid slide ── */
   (function () {
+    /* 정적 fallback — data/videos.json 을 불러오기 전·실패 시 즉시 표시 */
     var V = [
-      { date:'2026. 11. 13.', title:'꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 <span class="nw">[광화 (狂い咲き)]</span>', href:'https://www.youtube.com/watch?v=KWhFSLGVf7w' },
-      { date:'2026. 11. 3.',  title:'잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 <span class="nw">[허 트리즈: 더 퍼즐 하우스]</span>', href:'https://www.youtube.com/watch?v=saaY6nIMMeA' },
-      { date:'2026. 10. 28.', title:'수인들의 이발소 가오픈했습니다 <span class="nw">[비스트포크 바버 (Beastfolk Barber) 데모]</span>', href:'https://www.youtube.com/watch?v=gB8O2D0AWws' }
+      { id:'KWhFSLGVf7w', date:'2026. 11. 13.', title:'꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)]', url:'https://www.youtube.com/watch?v=KWhFSLGVf7w' },
+      { id:'saaY6nIMMeA', date:'2026. 11. 3.',  title:'잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스]', url:'https://www.youtube.com/watch?v=saaY6nIMMeA' },
+      { id:'gB8O2D0AWws', date:'2026. 10. 28.', title:'수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모]', url:'https://www.youtube.com/watch?v=gB8O2D0AWws' }
     ];
     var strip = document.getElementById('vStrip');
     if (!strip) return;
@@ -1412,8 +1394,33 @@ window.IROEUM_DATES = (function () {
     var cur = 0;
     var mqDesktop = window.matchMedia('(min-width: 768px)');
     function isDesktop() { return mqDesktop.matches; }
+    function prettyDate(d) {
+      var m = String(d || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      return m ? m[1] + '. ' + (+m[2]) + '. ' + (+m[3]) + '.' : String(d || '');
+    }
+    /* 제목의 [게임명] 부분을 통째로 줄바꿈 없이(.nw) 표시 — textContent 로만 조립 */
+    function fillTitle(el, raw) {
+      raw = String(raw || '');
+      el.textContent = '';
+      var m = raw.match(/^(.*?)\s*(\[[^\]]+\])\s*(.*)$/);
+      if (!m) { el.textContent = raw; return; }
+      if (m[1]) el.appendChild(document.createTextNode(m[1] + ' '));
+      var sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = m[2]; el.appendChild(sp);
+      if (m[3]) el.appendChild(document.createTextNode(' ' + m[3]));
+    }
+    /* 폴라로이드 캡션용 짧은 이름 — [게임명]에서 꺼내고 꼬리 괄호(영문)는 덜어 낸다 */
+    function shortName(raw) {
+      raw = String(raw || '');
+      var m = raw.match(/\[([^\]]+)\]/);
+      var s = m ? m[1] : raw;
+      s = s.replace(/\s*[(\（][^)\）]*[)\）]\s*$/, '').replace(/\s+/g, ' ').trim();
+      var max = m ? 16 : 12;
+      if (s.length > max) s = s.slice(0, max).trim() + '…';
+      return s || raw;
+    }
     function render() {
       var v = V[cur];
+      if (!v) return;
       cards.forEach(function (el, i) {
         var on = i === cur;
         el.classList.toggle('on', on);
@@ -1424,10 +1431,10 @@ window.IROEUM_DATES = (function () {
         el.classList.toggle('on', on);
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      dateEl.textContent = v.date;
-      titleEl.innerHTML = v.title;
-      titleEl.href = v.href;
-      goEl.href = v.href;
+      dateEl.textContent = prettyDate(v.date);
+      fillTitle(titleEl, v.title);
+      titleEl.href = v.url;
+      goEl.href = v.url;
     }
     function setCur(i, scroll) {
       if (i < 0 || i >= V.length) return;
@@ -1444,6 +1451,7 @@ window.IROEUM_DATES = (function () {
       var pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
       var best = 0, bd = 1e9;
       cards.forEach(function (el, i) {
+        if (V[i] === undefined) return;
         var d = Math.abs((el.getBoundingClientRect().left - sr.left) - pad);
         if (d < bd) { bd = d; best = i; }
       });
@@ -1476,7 +1484,53 @@ window.IROEUM_DATES = (function () {
       el.addEventListener('click', function () { setCur(+el.dataset.idx, true); });
     });
     if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', render);
+
+    /* data/videos.json (GitHub Actions 가 하루 1회 RSS 로 갱신) → 폴라로이드 3장 + 하단 정보 반영 */
+    function applyLatest(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var items = [];
+      list.slice(0, cards.length).forEach(function (it) {
+        if (!it || !it.id || !it.url) return;
+        var id = String(it.id);
+        items.push({
+          id: id,
+          date: it.date || '',
+          title: it.title || '',
+          url: it.url,
+          thumb: it.thumb || ('https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg')
+        });
+      });
+      if (!items.length) return;
+      V = items;
+      cards.forEach(function (el, i) {
+        var v = V[i];
+        if (!v) { el.hidden = true; if (dots[i]) dots[i].hidden = true; return; }
+        el.hidden = false;
+        el.href = v.url;
+        el.setAttribute('aria-label', v.title);
+        var im = el.querySelector('.v-im img');
+        if (im) {
+          im.alt = v.title + ' 썸네일';
+          im.onerror = function () {
+            im.onerror = null;
+            im.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
+          };
+          im.src = v.thumb;
+        }
+        var dur = el.querySelector('.v-dur'); if (dur) dur.hidden = true; /* RSS 에 길이 정보 없음 */
+        var nm = el.querySelector('.v-name'); if (nm) nm.textContent = shortName(v.title);
+        var dt = el.querySelector('.v-date'); if (dt) dt.textContent = prettyDate(v.date);
+      });
+      if (cur >= V.length) cur = 0;
+      render();
+    }
     render();
+    if (window.fetch) {
+      fetch('data/videos.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(applyLatest)
+        .catch(function () { /* 실패 시 정적 fallback 유지 */ });
+    }
   })();
 
   /* ── subtle tilt: desktop standee (fine pointer only) ── */
