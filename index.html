@@ -108,7 +108,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   font-variant-numeric:tabular-nums;
 }
 .bday-pill svg { width:13px; height:13px; flex:none; }
+.bday-pill .ic-anniv { display:none; }
 .bday-pill.is-today { background:linear-gradient(180deg,#FFE68C,#FFD964); }
+.bday-pill.is-anniv { background:linear-gradient(180deg,#D9F0FA,#BEE5F4); color:#1F5468; box-shadow:0 2px 0 rgba(59,126,151,.16), inset 0 1px 0 rgba(255,255,255,.6); }
+.bday-pill.is-anniv .ic-bday { display:none; }
+.bday-pill.is-anniv .ic-anniv { display:block; }
 .menu-btn { width:34px; height:34px; margin-right:-6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border-radius:10px; transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight); }
 .menu-btn span { display:block; width:18px; height:1.6px; border-radius:2px; background:#3A3226; }
 .menu-btn:hover { background:rgba(255,255,255,.55); }
@@ -185,12 +189,21 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bio-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.3); margin-left:4px; transform:translateY(-4px); }
 .bio-grid { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; row-gap:14px; }
 .bio-cell { padding-bottom:6px; border-bottom:1px solid var(--line); min-width:0; }
-.bio-cell.wide { grid-column:1 / -1; }
 .bio-k { display:block; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.1em; color:#A8987A; }
 .bio-v { display:block; margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:20px; line-height:1.15; color:var(--ink-strong); letter-spacing:.2px; }
 .bio-v small { font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; color:#9C8D70; margin-left:5px; letter-spacing:0; }
 .bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
 .bio-v a:hover { color:var(--gold); }
+/* FIRST STREAM · D+ 뱃지(Space Mono) + 출처 각주 */
+.dday {
+  display:inline-block; margin-left:4px; vertical-align:2px;
+  font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; line-height:1.5;
+  letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap;
+  color:#8A6414; background:#FFF1BF; border:1px solid rgba(176,138,46,.3);
+  border-radius:99px; padding:1.5px 6px 1px;
+}
+.dday[hidden] { display:none; }
+.bio-src { display:block; margin-top:3px; font-family:'Pretendard', sans-serif; font-size:8.5px; font-weight:520; letter-spacing:.01em; color:#B6A78A; white-space:nowrap; }
 
 /* ── 02 RECENT VIDEOS · C. 폴라로이드 슬라이드 ── */
 .videos { padding-top:28px; }
@@ -524,10 +537,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .bio-rule { margin-left:6px; }
   .bio-grid { margin-top:16px; grid-template-columns:repeat(3, 1fr); column-gap:30px; row-gap:16px; }
   .bio-cell { padding-bottom:7px; }
-  .bio-cell.wide { grid-column:span 2; }
   .bio-k { font-size:9px; }
   .bio-v { margin-top:3px; font-size:23px; }
   .bio-v small { font-size:11px; margin-left:6px; }
+  .dday { font-size:9.5px; margin-left:5px; padding:2px 7px 1.5px; }
+  .bio-src { font-size:9px; margin-top:3px; }
 
   /* 02 recent videos · C. polaroid slide */
   .videos { padding-top:50px; }
@@ -660,8 +674,9 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       <small>MINI DIARY<span class="only-pc"> · I_ROEUM</span></small>
     </a>
     <div class="top-right">
-      <div class="bday-pill" role="note" aria-label="생일 12월 26일">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
+      <div class="bday-pill" id="bdayPill" role="note" aria-label="생일 12월 26일">
+        <svg class="ic-bday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
+        <svg class="ic-anniv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>
         <span id="bdayText">생일 · 12.26</span>
       </div>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
@@ -747,10 +762,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       </div>
       <div class="bio-grid">
         <div class="bio-cell"><span class="bio-k">BIRTHDAY</span><span class="bio-v">12월 26일</span></div>
+        <div class="bio-cell bio-debut"><span class="bio-k">FIRST STREAM</span><span class="bio-v">2025. 02. 13. <span class="dday" id="ddayBadge" hidden>D+</span></span><span class="bio-src">치즈보드 기록 기준</span></div>
         <div class="bio-cell"><span class="bio-k">GENRE</span><span class="bio-v">인디게임</span></div>
         <div class="bio-cell"><span class="bio-k">SCHEDULE</span><span class="bio-v">화·목·금 18:30~ <small>랜덤</small></span></div>
         <div class="bio-cell"><span class="bio-k">CO-OP</span><span class="bio-v">주군 · 유베카</span></div>
-        <div class="bio-cell wide"><span class="bio-k">FAN CAFE</span><span class="bio-v"><a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지</a> <small>cafe.naver.com/iroeum</small></span></div>
+        <div class="bio-cell"><span class="bio-k">FAN CAFE</span><span class="bio-v"><a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지</a> <small>cafe.naver.com/iroeum</small></span></div>
       </div>
     </div>
   </section>
@@ -1053,18 +1069,63 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 </div>
 
 <script>
+/* ── 이로움 기념일·D+ 계산 (순수 함수, KST 기준 · 단위 테스트용 window.IROEUM_DATES 노출) ──
+   · 첫 방송일 = 2025-02-13 (치즈보드 chhez.org 기록 기준)
+   · D+ = 첫 방송일을 1일차로 세는 일차(경과일 + 1). 2025-02-13 → D+1, 2026-12-26 → D+682 (경과 681일)
+   · 기념일 = KST 달력 기준 매년 2/13 '오늘 N주년 · 2.13' (N = KST 연도 − 2025, 2027-02-13 → 2주년),
+     매년 12/26 '오늘 생일 · 12.26', 그 외 '생일 · 12.26' */
+window.IROEUM_DATES = (function () {
+  var KST = 9 * 3600 * 1000;
+  var DEBUT_UTC = Date.UTC(2025, 1, 13); /* 2025-02-13 KST 달력일 (epoch-day 기준) */
+  var DEBUT_YEAR = 2025;
+  function kstDate(nowMs) {
+    var d = new Date((nowMs == null ? Date.now() : nowMs) + KST);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
+  }
+  function dday(nowMs) {
+    var k = kstDate(nowMs);
+    var elapsed = Math.round((Date.UTC(k.y, k.m, k.d) - DEBUT_UTC) / 86400000);
+    return elapsed + 1; /* 첫 방송일 = 1일차 */
+  }
+  function badge(nowMs) {
+    var k = kstDate(nowMs);
+    if (k.m === 1 && k.d === 13) { /* 2월 13일 · 첫 방송 기념일 */
+      var years = k.y - DEBUT_YEAR;
+      if (years < 1) return { kind: 'anniv', text: '오늘 첫 방송 · 2.13', label: '오늘 첫 방송, 2월 13일' };
+      return { kind: 'anniv', text: '오늘 ' + years + '주년 · 2.13', label: '오늘 첫 방송 ' + years + '주년, 2월 13일' };
+    }
+    if (k.m === 11 && k.d === 26) { /* 12월 26일 · 생일 */
+      return { kind: 'bday', text: '오늘 생일 · 12.26', label: '오늘 생일, 12월 26일' };
+    }
+    return { kind: 'normal', text: '생일 · 12.26', label: '생일 12월 26일' };
+  }
+  return { kstDate: kstDate, dday: dday, badge: badge };
+})();
+
 (function () {
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-  /* ── birthday badge: KST 기준 12/26에만 '오늘 생일' ── */
+  /* ── 기념일 배지 (KST): 12/26 생일 · 2/13 첫 방송 N주년, 평소엔 '생일 · 12.26' ── */
+  var D = window.IROEUM_DATES;
+  var pill = document.getElementById('bdayPill');
   var bdayText = document.getElementById('bdayText');
-  if (bdayText) {
-    var kst = new Date(Date.now() + 9 * 3600 * 1000);
-    var isToday = kst.getUTCMonth() === 11 && kst.getUTCDate() === 26;
-    bdayText.textContent = isToday ? '오늘 생일 · 12.26' : '생일 · 12.26';
-    if (isToday) bdayText.parentElement.classList.add('is-today');
+  if (pill && bdayText && D) {
+    var st = D.badge(Date.now());
+    bdayText.textContent = st.text;
+    pill.setAttribute('aria-label', st.label);
+    pill.classList.toggle('is-today', st.kind !== 'normal');
+    pill.classList.toggle('is-anniv', st.kind === 'anniv');
+  }
+
+  /* ── FIRST STREAM D+ 카운터 (KST, 첫 방송일 = 1일차) ── */
+  var ddayBadge = document.getElementById('ddayBadge');
+  if (ddayBadge && D) {
+    var days = D.dday(Date.now());
+    ddayBadge.textContent = 'D+' + days;
+    ddayBadge.setAttribute('aria-label', '첫 방송 ' + days + '일차');
+    ddayBadge.hidden = false;
   }
 
   /* ── right-edge index tabs: smooth jump + scrollspy ── */
