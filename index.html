@@ -853,7 +853,7 @@ html.gsheet-open body { overflow:hidden; }
       </div>
       <div class="bio-grid">
         <div class="bio-cell"><span class="bio-k">BIRTHDAY</span><span class="bio-v">12월 26일</span></div>
-        <div class="bio-cell bio-debut"><span class="bio-k">DEBUT</span><span class="bio-v">2025. 02. 13. <span class="dday" id="ddayBadge" hidden>D+</span></span></div>
+        <div class="bio-cell bio-debut"><span class="bio-k">DEBUT</span><span class="bio-v">2025. 01. 20. <span class="dday" id="ddayBadge" hidden>D+</span></span></div>
         <div class="bio-cell"><span class="bio-k">GENRE</span><span class="bio-v">인디게임</span></div>
         <div class="bio-cell"><span class="bio-k">FAN NAME</span><span class="bio-v">이로워</span></div>
       </div>
@@ -1170,13 +1170,13 @@ html.gsheet-open body { overflow:hidden; }
 
 <script>
 /* ── 이로움 기념일·D+ 계산 (순수 함수, KST 기준 · 단위 테스트용 window.IROEUM_DATES 노출) ──
-   · 첫 방송일 = 2025-02-13 (치즈보드 chhez.org 기록 기준)
-   · D+ = 첫 방송일을 1일차로 세는 일차(경과일 + 1). 2025-02-13 → D+1, 2026-12-26 → D+682 (경과 681일)
-   · 기념일 = KST 달력 기준 매년 2/13 '오늘 N주년 · 2.13' (N = KST 연도 − 2025, 2027-02-13 → 2주년),
+   · 첫 방송일 = 2025-01-20 (사용자 직접 확인: "0120이래 데뷔일")
+   · D+ = 첫 방송일을 1일차로 세는 일차(경과일 + 1). 2025-01-20 → D+1, 2026-12-26 → D+706 (경과 705일)
+   · 기념일 = KST 달력 기준 매년 1/20 '오늘 N주년 · 1.20' (N = KST 연도 − 2025, 2027-01-20 → 2주년),
      매년 12/26 '오늘 생일 · 12.26', 그 외 '생일 · 12.26' */
 window.IROEUM_DATES = (function () {
   var KST = 9 * 3600 * 1000;
-  var DEBUT_UTC = Date.UTC(2025, 1, 13); /* 2025-02-13 KST 달력일 (epoch-day 기준) */
+  var DEBUT_UTC = Date.UTC(2025, 0, 20); /* 2025-01-20 KST 달력일 (epoch-day 기준) */
   var DEBUT_YEAR = 2025;
   function kstDate(nowMs) {
     var d = new Date((nowMs == null ? Date.now() : nowMs) + KST);
@@ -1189,10 +1189,10 @@ window.IROEUM_DATES = (function () {
   }
   function badge(nowMs) {
     var k = kstDate(nowMs);
-    if (k.m === 1 && k.d === 13) { /* 2월 13일 · 첫 방송 기념일 */
+    if (k.m === 0 && k.d === 20) { /* 1월 20일 · 첫 방송 기념일 */
       var years = k.y - DEBUT_YEAR;
-      if (years < 1) return { kind: 'anniv', text: '오늘 첫 방송 · 2.13', label: '오늘 첫 방송, 2월 13일' };
-      return { kind: 'anniv', text: '오늘 ' + years + '주년 · 2.13', label: '오늘 첫 방송 ' + years + '주년, 2월 13일' };
+      if (years < 1) return { kind: 'anniv', text: '오늘 첫 방송 · 1.20', label: '오늘 첫 방송, 1월 20일' };
+      return { kind: 'anniv', text: '오늘 ' + years + '주년 · 1.20', label: '오늘 첫 방송 ' + years + '주년, 1월 20일' };
     }
     if (k.m === 11 && k.d === 26) { /* 12월 26일 · 생일 */
       return { kind: 'bday', text: '오늘 생일 · 12.26', label: '오늘 생일, 12월 26일' };
@@ -1207,7 +1207,7 @@ window.IROEUM_DATES = (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-  /* ── 기념일 배지 (KST): 12/26 생일 · 2/13 첫 방송 N주년, 평소엔 '생일 · 12.26' ── */
+  /* ── 기념일 배지 (KST): 12/26 생일 · 1/20 첫 방송 N주년, 평소엔 '생일 · 12.26' ── */
   var D = window.IROEUM_DATES;
   var pill = document.getElementById('bdayPill');
   var bdayText = document.getElementById('bdayText');
@@ -1221,7 +1221,7 @@ window.IROEUM_DATES = (function () {
 
   /* ── 전신 병아리 스탠드: 호흡·날개/꼬리 살랑 · 누르면 들썩 + 미니 말풍선 + 파티클 ──
      · 평소 문구 번갈아: "이로운 하루 되세요!" / "오늘도 인디게임 한 판?"
-     · 12/26(생일) "생일 축하해 주세요!", 2/13(첫 방송) "데뷔 N주년이에요!" (KST) */
+     · 12/26(생일) "생일 축하해 주세요!", 1/20(첫 방송) "데뷔 N주년이에요!" (KST) */
   var standBtn = document.getElementById('standBtn');
   var standBubble = document.getElementById('standBubble');
   var standRig = document.getElementById('standRig');
@@ -1231,7 +1231,7 @@ window.IROEUM_DATES = (function () {
     var standTurn = 0;
     var standLine = function (nowMs) {
       var k = D.kstDate(nowMs);
-      if (k.m === 1 && k.d === 13) {
+      if (k.m === 0 && k.d === 20) {
         var years = k.y - 2025;
         return years >= 1 ? '데뷔 ' + years + '주년이에요!' : '오늘 데뷔했어요!';
       }
