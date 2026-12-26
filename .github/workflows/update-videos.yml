@@ -25,17 +25,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch YouTube RSS → data/videos.json
+      - name: Fetch YouTube RSS → data/videos.json & data/games.json
         run: python scripts/update_videos.py
 
       - name: Commit & push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/videos.json; then
+          if git diff --quiet -- data/videos.json data/games.json; then
             echo "변경 없음 — 커밋 생략"
           else
-            git add data/videos.json
-            git commit -m "data: 최신 영상 3편 갱신 (YouTube RSS)"
+            git add data/videos.json data/games.json
+            git commit -m "data: 최신 영상·회차 갱신 (YouTube RSS)"
             git push
           fi
