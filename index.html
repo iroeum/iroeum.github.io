@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이로움 · 미니 다이어리 — 인디게임을 사랑하는 스트리머</title>
-<meta name="description" content="인디게임을 사랑하는 스트리머 이로움(@i_roeum)의 미니 다이어리. 최신 영상, 플레이한 인디게임 도감, X·해시태그, 문의를 한눈에.">
+<meta name="description" content="인디게임을 사랑하는 스트리머 이로움(@i_roeum)의 미니 다이어리. 최신 영상, 플레이한 인디게임 도감, 공식 채널·해시태그, 문의를 한눈에.">
 <meta name="theme-color" content="#FFFAEF">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="이로움 · 미니 다이어리">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="이로움 (@i_roeum) · 미니 다이어리">
-<meta property="og:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, X, 문의">
+<meta property="og:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, 공식 채널, 문의">
 <meta property="og:url" content="https://iroeum.github.io/">
 <meta property="og:image" content="https://iroeum.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="노란 병아리 캐릭터와 함께한 이로움 미니 다이어리 소개 카드">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이로움 (@i_roeum) · 미니 다이어리">
-<meta name="twitter:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, X, 문의">
+<meta name="twitter:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, 공식 채널, 문의">
 <meta name="twitter:image" content="https://iroeum.github.io/assets/og-image.png">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -443,18 +443,29 @@ html.gsheet-open body { overflow:hidden; }
   .gs-name { font-size:13px; }
 }
 
-/* ── 04 X & TAGS ──────────────────────── */
+/* ── 04 CHANNELS & TAGS ───────────────── */
 .xtags { padding-top:30px; }
-.x-card { margin-top:14px; background:#fff; border-radius:24px; padding:15px; box-shadow:0 16px 30px -24px rgba(151,118,42,.45); }
-.x-top { display:flex; align-items:center; gap:10px; }
-.x-tile { width:36px; height:36px; border-radius:12px; background:#F4F7FA; display:flex; align-items:center; justify-content:center; color:#2E2A24; flex:none; }
-.x-tile svg { width:15px; height:15px; }
-.x-id { flex:1; min-width:0; }
-.x-id .n { font-size:13.5px; font-weight:760; color:var(--ink-strong); letter-spacing:-.2px; }
-.x-handle { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:400; color:#A8987A; }
-.x-id .h { font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; }
-.follow-btn { display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 12px; border-radius:999px; background:#3A3226; color:#FFF7E0; font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.12em; text-decoration:none; white-space:nowrap; transition:transform 140ms var(--spring-tight); }
-.follow-btn:active { transform:scale(.97); }
+.chan-grid { margin-top:14px; display:grid; grid-template-columns:1fr; gap:8px; }
+.chan-card {
+  display:flex; align-items:center; gap:11px;
+  padding:9px 9px 9px 10px; border-radius:20px;
+  background:#fff; text-decoration:none; color:inherit;
+  box-shadow:0 14px 26px -22px rgba(151,118,42,.5);
+  transition:transform 160ms var(--spring-tight), box-shadow 200ms var(--spring-tight);
+}
+.chan-card:active { transform:scale(.985); }
+.chan-ic { width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none; color:var(--ink-strong); background:#FFF4D2; }
+.chan-ic.yt { background:#FFEFC2; }
+.chan-ic.chz { background:#E8F2DC; }
+.chan-ic.x { background:#EDEAF5; }
+.chan-ic.fan { background:#E4F2F9; }
+.chan-ic.toon { background:#FFEADB; }
+.chan-ic svg { width:17px; height:17px; }
+.chan-tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.chan-name { font-size:13.5px; font-weight:720; line-height:1.15; letter-spacing:-.15px; color:var(--ink-strong); }
+.chan-sub { font-family:'Space Mono', 'Pretendard', sans-serif; font-size:9.5px; line-height:1.1; color:#A8987A; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chan-go { flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#FFF8E2; color:#8F7E61; box-shadow:inset 0 0 0 1px rgba(143,126,97,.14); transition:background-color 160ms var(--spring-tight), color 160ms var(--spring-tight), transform 160ms var(--spring-tight); }
+.chan-go svg { width:11px; height:11px; }
 
 .tags { margin-top:22px; }
 .tags-head { display:flex; align-items:baseline; gap:8px; }
@@ -675,18 +686,18 @@ html.gsheet-open body { overflow:hidden; }
   .game-grid { margin-top:28px; padding:0 clamp(44px, 4.4vw, 56px); grid-template-columns:repeat(6, 1fr); gap:22px; }
   .game-card { padding:6px 6px 10px; }
 
-  /* 04 x & tags */
+  /* 04 channels & tags */
   .xtags { padding-top:48px; }
-  .xtags-grid { margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 3.4vw, 44px); align-items:start; }
-  .x-card { border-radius:26px; padding:20px; box-shadow:0 18px 32px -26px rgba(151,118,42,.45); }
-  .x-top { gap:12px; }
-  .x-tile { width:42px; height:42px; border-radius:14px; }
-  .x-tile svg { width:17px; height:17px; }
-  .x-id .n { font-size:15px; font-weight:770; }
-  .x-handle { font-size:10px; }
-  .x-id .h { font-size:10px; }
-  .follow-btn { height:36px; padding:0 16px; font-size:9px; letter-spacing:.14em; }
-  .tags { margin-top:0; padding-top:2px; }
+  .chan-grid { margin-top:18px; grid-template-columns:repeat(6, 1fr); gap:14px; }
+  .chan-card { grid-column:span 2; gap:12px; padding:13px 13px 13px 14px; border-radius:22px; box-shadow:0 16px 30px -24px rgba(151,118,42,.5); }
+  .chan-card:nth-child(4), .chan-card:nth-child(5) { grid-column:span 3; }
+  .chan-ic { width:42px; height:42px; border-radius:14px; }
+  .chan-ic svg { width:19px; height:19px; }
+  .chan-name { font-size:15px; }
+  .chan-sub { font-size:10px; }
+  .chan-go { width:32px; height:32px; }
+  .chan-go svg { width:12px; height:12px; }
+  .tags { margin-top:32px; padding-top:0; }
   .tags-head { gap:9px; }
   .tags-en { font-size:10.5px; }
   .tags-kr { font-size:11px; }
@@ -735,6 +746,9 @@ html.gsheet-open body { overflow:hidden; }
     .v-pola:hover { opacity:1; }
     .v-info .v-title:hover { color:#1F1A11; }
     .show-all:hover { background:#FFF8E0; }
+    .chan-card:hover { transform:translateY(-2px); box-shadow:0 20px 32px -22px rgba(151,118,42,.55); }
+    .chan-card:hover .chan-go { background:#3A3226; color:#FFF7E0; transform:translate(1px,-1px); }
+    .chan-card:active { transform:translateY(-1px) scale(.985); }
   }
 }
 
@@ -1043,36 +1057,49 @@ html.gsheet-open body { overflow:hidden; }
     </div>
   </section>
 
-  <!-- ══ 04 · X & TAGS ══ -->
+  <!-- ══ 04 · CHANNELS & TAGS ══ -->
   <section class="xtags sec wrap" id="xtags">
     <div class="sec-head">
-      <span class="sec-num">04</span><span class="sec-en">X &amp; TAGS</span><span class="sec-kr">X · 해시태그</span><i class="sec-rule"></i>
+      <span class="sec-num">04</span><span class="sec-en">CHANNELS &amp; TAGS</span><span class="sec-kr">채널 · 해시태그</span><i class="sec-rule"></i>
     </div>
 
-    <div class="xtags-grid">
-      <div class="x-card">
-        <div class="x-top">
-          <div class="x-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg>
-          </div>
-          <div class="x-id">
-            <div class="n">이로움 <span class="x-handle">@i_roeum</span></div>
-            <div class="h">x.com/i_roeum</div>
-          </div>
-          <a class="follow-btn" href="https://x.com/i_roeum" target="_blank" rel="noopener">FOLLOW</a>
-        </div>
-      </div>
+    <div class="chan-grid">
+      <a class="chan-card" href="https://www.youtube.com/@i_roeum" target="_blank" rel="noopener">
+        <span class="chan-ic yt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="chan-tx"><span class="chan-name">YouTube</span><span class="chan-sub">@i_roeum</span></span>
+        <span class="chan-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
+      </a>
+      <a class="chan-card" href="https://chzzk.naver.com/c4a6aa20400241ab474f1c2d9e50bf6f" target="_blank" rel="noopener">
+        <span class="chan-ic chz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><path d="M15.2 9.3a4.4 4.4 0 1 0 0 5.4"/></svg></span>
+        <span class="chan-tx"><span class="chan-name">CHZZK</span><span class="chan-sub">이로움</span></span>
+        <span class="chan-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
+      </a>
+      <a class="chan-card" href="https://x.com/i_roeum" target="_blank" rel="noopener">
+        <span class="chan-ic x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg></span>
+        <span class="chan-tx"><span class="chan-name">X</span><span class="chan-sub">@i_roeum</span></span>
+        <span class="chan-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
+      </a>
+      <a class="chan-card" href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">
+        <span class="chan-ic fan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-5"/></svg></span>
+        <span class="chan-tx"><span class="chan-name">Fan Cafe</span><span class="chan-sub">이로운 둥지</span></span>
+        <span class="chan-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
+      </a>
+      <a class="chan-card" href="https://toon.at/donate/i_roeum" target="_blank" rel="noopener">
+        <span class="chan-ic toon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.6-4.6-7.6-10.1a4.2 4.2 0 0 1 7.6-2.4 4.2 4.2 0 0 1 7.6 2.4c0 5.5-7.6 10.1-7.6 10.1Z"/></svg></span>
+        <span class="chan-tx"><span class="chan-name">Toonation</span><span class="chan-sub">후원</span></span>
+        <span class="chan-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
+      </a>
+    </div>
 
-      <div class="tags">
-        <div class="tags-head">
-          <span class="tags-en">HASHTAGS</span><span class="tags-kr">해시태그</span><i class="tags-rule"></i>
-        </div>
-        <div class="tag-grid">
-          <div class="tag-cell"><span class="tag-k">방송 태그</span><span class="tag-v"><span class="nt">#이로움</span> <span class="nt">#이로움의게임방송</span></span></div>
-          <div class="tag-cell"><span class="tag-k">인디 태그</span><span class="tag-v"><span class="nt">#인디게임</span> <span class="nt">#신작인디게임</span></span></div>
-          <div class="tag-cell"><span class="tag-k">플랫폼 태그</span><span class="tag-v"><span class="nt">#스팀게임</span> <span class="nt">#콘솔게임</span> <span class="nt">#스위치게임</span></span></div>
-          <div class="tag-cell"><span class="tag-k">게임 태그</span><span class="tag-v"><span class="nt">#게임</span> <span class="nt">#게임리뷰</span></span></div>
-        </div>
+    <div class="tags">
+      <div class="tags-head">
+        <span class="tags-en">HASHTAGS</span><span class="tags-kr">해시태그</span><i class="tags-rule"></i>
+      </div>
+      <div class="tag-grid">
+        <div class="tag-cell"><span class="tag-k">방송 태그</span><span class="tag-v"><span class="nt">#이로움</span> <span class="nt">#이로움의게임방송</span></span></div>
+        <div class="tag-cell"><span class="tag-k">인디 태그</span><span class="tag-v"><span class="nt">#인디게임</span> <span class="nt">#신작인디게임</span></span></div>
+        <div class="tag-cell"><span class="tag-k">플랫폼 태그</span><span class="tag-v"><span class="nt">#스팀게임</span> <span class="nt">#콘솔게임</span> <span class="nt">#스위치게임</span></span></div>
+        <div class="tag-cell"><span class="tag-k">게임 태그</span><span class="tag-v"><span class="nt">#게임</span> <span class="nt">#게임리뷰</span></span></div>
       </div>
     </div>
   </section>
@@ -1098,7 +1125,7 @@ html.gsheet-open body { overflow:hidden; }
           <li><a href="#top">TOP</a></li>
           <li><a href="#videos"><span class="only-pc">RECENT VIDEOS</span><span class="only-m">VIDEOS</span></a></li>
           <li><a href="#games"><span class="only-pc">GAME SHELF</span><span class="only-m">GAMES</span></a></li>
-          <li><a href="#xtags"><span class="only-pc">X &amp; HASHTAGS</span><span class="only-m">X &amp; TAGS</span></a></li>
+          <li><a href="#xtags"><span class="only-pc">CHANNELS &amp; TAGS</span><span class="only-m">CHANNELS</span></a></li>
           <li><a href="#contact">CONTACT</a></li>
         </ul>
       </div>
@@ -1158,7 +1185,7 @@ html.gsheet-open body { overflow:hidden; }
   <a class="tab t1 active" href="#about" aria-current="true" aria-label="프로필" data-label="프로필"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 19.4c.7-3.3 3.6-5.1 7.1-5.1s6.4 1.8 7.1 5.1"/></svg></span></a>
   <a class="tab t2" href="#videos" aria-label="영상" data-label="영상"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="4"/><path d="M10.2 9.3 14.9 12l-4.7 2.7z"/></svg></span></a>
   <a class="tab t3" href="#games" aria-label="게임" data-label="게임"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.5h8a4.2 4.2 0 0 1 4.1 5l-.4 2.2a2 2 0 0 1-3.5 1l-1.6-2H9.4l-1.6 2a2 2 0 0 1-3.5-1L3.9 13.5a4.2 4.2 0 0 1 4.1-5z"/><path d="M8 11.2v2.8M6.6 12.6h2.8"/><circle cx="15.2" cy="11.9" r=".6" fill="currentColor" stroke="none"/><circle cx="17" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span></a>
-  <a class="tab t4" href="#xtags" aria-label="태그" data-label="태그"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.2V5.7a1.1 1.1 0 0 1 1.1-1.1h5.5l8.1 8.1a1.6 1.6 0 0 1 0 2.3l-5.4 5.4a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8.4" cy="8.4" r="1.1"/></svg></span></a>
+  <a class="tab t4" href="#xtags" aria-label="채널" data-label="채널"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.2V5.7a1.1 1.1 0 0 1 1.1-1.1h5.5l8.1 8.1a1.6 1.6 0 0 1 0 2.3l-5.4 5.4a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8.4" cy="8.4" r="1.1"/></svg></span></a>
   <a class="tab t5" href="#contact" aria-label="문의" data-label="문의"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="3.2"/><path d="m4.4 7.4 7.6 5.3 7.6-5.3"/></svg></span></a>
 </nav>
 
@@ -1194,7 +1221,7 @@ html.gsheet-open body { overflow:hidden; }
       <a class="d-item" href="#about" data-close><i class="d-pill p1" aria-hidden="true"></i><span class="d-num">01</span><span class="d-kr">프로필</span><span class="d-en">ABOUT ME</span></a>
       <a class="d-item" href="#videos" data-close><i class="d-pill p2" aria-hidden="true"></i><span class="d-num">02</span><span class="d-kr">최신 영상</span><span class="d-en">RECENT VIDEOS</span></a>
       <a class="d-item" href="#games" data-close><i class="d-pill p3" aria-hidden="true"></i><span class="d-num">03</span><span class="d-kr">인디게임 도감</span><span class="d-en">GAME SHELF</span></a>
-      <a class="d-item" href="#xtags" data-close><i class="d-pill p4" aria-hidden="true"></i><span class="d-num">04</span><span class="d-kr">X · 해시태그</span><span class="d-en">X &amp; TAGS</span></a>
+      <a class="d-item" href="#xtags" data-close><i class="d-pill p4" aria-hidden="true"></i><span class="d-num">04</span><span class="d-kr">채널 · 해시태그</span><span class="d-en">CHANNELS &amp; TAGS</span></a>
       <a class="d-item" href="#contact" data-close><i class="d-pill p5" aria-hidden="true"></i><span class="d-num">05</span><span class="d-kr">문의</span><span class="d-en">CONTACT</span></a>
     </nav>
     <div class="drawer-sub">OFFICIAL CHANNELS <span>공식 채널</span></div>
@@ -1455,10 +1482,11 @@ window.IROEUM_DATES = (function () {
   /* ── scroll reveal (one-shot, light stagger) ── */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revTargets = Array.prototype.slice.call(document.querySelectorAll(
-      '.bio, .videos .sec-head, .v-strip, .v-dots, .v-info, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .foot .fg, .colophon'
+      '.bio, .videos .sec-head, .v-strip, .v-dots, .v-info, .games-head, .game-grid .game-card, .xtags > .sec-head, .chan-grid .chan-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .foot .fg, .colophon'
     ));
     document.querySelectorAll('.v-info').forEach(function (el) { el.style.setProperty('--rd', '70ms'); });
     document.querySelectorAll('.game-grid .game-card').forEach(function (el, i) { el.style.setProperty('--rd', ((i % 6) * 40) + 'ms'); });
+    document.querySelectorAll('.chan-grid .chan-card').forEach(function (el, i) { el.style.setProperty('--rd', (i * 45) + 'ms'); });
     document.querySelectorAll('.foot .fg').forEach(function (el, i) { el.style.setProperty('--rd', (i * 60) + 'ms'); });
     var vh = window.innerHeight;
     var observeList = revTargets.filter(function (el) {
