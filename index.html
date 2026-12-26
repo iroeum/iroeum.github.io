@@ -133,7 +133,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .hero-left { min-width:0; }
 /* ── 전신 병아리 스탠드 (상단 · 아바타/폴라로이드 자리) ──
    원화(chick-fullbody.png)를 부위별 레이어로 분리해 리깅:
-   몸통·머리(chick-body) / 왼날개(chick-wing-l) / 오른날개(chick-wing-r) / 꼬리(chick-tail) / 눈꺼풀(chick-lid-*)
+   몸통·머리(chick-body) / 왼날개(chick-wing-l) / 오른날개(chick-wing-r) / 꼬리(chick-tail)
+   눈은 원본 별 눈동자를 그대로 둔다(깜빡임 없음).
    날개·꼬리는 몸통 뒤(z-index 아래)에 깔려 이음새 윤곽선이 몸통 것 하나로 매끄럽게 유지된다.
    흰 다이컷 테두리 없이 원본 검은 외곽선이 종이 배경 위에 바로 서고, 발밑 그림자·얇은 받침만 남긴다. */
 .stand { order:-1; width:100%; display:flex; justify-content:center; margin:0 auto 8px; }
@@ -152,16 +153,11 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .st-layer { position:absolute; left:0; top:0; display:block; width:100%; height:100%; -webkit-user-drag:none; user-select:none; -webkit-user-select:none; pointer-events:none; will-change:transform; }
 /* 몸통 레이어는 문서 흐름에 남아 스탠드의 크기(498×679 비율)를 잡아 준다 */
 .st-layer.st-torso { position:relative; height:auto; }
-/* 피벗(498×679 캔버스 기준): 꼬리 엉덩이(315,607) · 왼날개 어깨(206,464) · 오른날개 어깨(292,464) */
-.st-tail { transform-origin:63.253% 89.396%; animation:stTail 3.1s ease-in-out infinite; }
-.st-wing-l { transform-origin:41.3655% 68.3358%; animation:stWingL 3.5s ease-in-out infinite; }
-.st-wing-r { transform-origin:58.6345% 68.3358%; animation:stWingR 3.8s ease-in-out infinite; animation-delay:-1.15s; }
-/* 눈꺼풀 오버레이: 각 눈 영역 박스(캔버스 498×679 기준 99×99)를 overflow:hidden 으로 두고 위에서 슬라이드 */
-.st-eye { position:absolute; display:block; overflow:hidden; pointer-events:none; z-index:4; }
-.st-eye-l { left:19.6787%; top:33.137%; width:19.8795%; height:14.5803%; }
-.st-eye-r { left:60.4418%; top:33.137%; width:19.8795%; height:14.5803%; }
-.st-eye img { display:block; width:100%; height:100%; transform:translateY(-102%); -webkit-user-drag:none; user-select:none; -webkit-user-select:none; pointer-events:none; will-change:transform; }
-.st-body.blink .st-eye img { animation:stLid 300ms linear both; }
+/* 피벗(498×679 캔버스 기준): 꼬리 (325,605) · 왼날개 (226,584) · 오른날개 (286,584)
+   → 몸통 옆선(이음매) 가까이에서 회전시켜, 날개·꼬리가 회전해도 몸통 윤곽 밖으로 뿌리가 드러나거나 틈이 벌어지지 않게 한다. */
+.st-tail { transform-origin:65.261% 89.1016%; animation:stTail 3.1s ease-in-out infinite; }
+.st-wing-l { transform-origin:45.3815% 86.0088%; animation:stWingL 3.5s ease-in-out infinite; }
+.st-wing-r { transform-origin:57.4297% 86.0088%; animation:stWingR 3.8s ease-in-out infinite; animation-delay:-1.15s; }
 /* 탭 파티클 (단색 선 SVG) */
 .st-fx { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:visible; }
 .st-fx i { position:absolute; display:block; width:7.4%; aspect-ratio:1/1; opacity:0; will-change:transform,opacity; }
@@ -193,13 +189,12 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   4% { transform:rotate(-1.8deg); } 8.5% { transform:rotate(1.4deg); } 13% { transform:rotate(-.5deg); } 17% { transform:rotate(0deg); }
   54% { transform:rotate(0deg); } 59% { transform:rotate(1.3deg); } 65.5% { transform:rotate(-1deg); } 71% { transform:rotate(0deg); }
 }
-@keyframes stWingL { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(8deg); } 42% { transform:rotate(1.5deg); } 66% { transform:rotate(-4.5deg); } 84% { transform:rotate(3.5deg); } }
-@keyframes stWingR { 0%, 100% { transform:rotate(0deg); } 22% { transform:rotate(-7.5deg); } 46% { transform:rotate(-1deg); } 68% { transform:rotate(4.5deg); } 86% { transform:rotate(-3.5deg); } }
+@keyframes stWingL { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(8deg); } 42% { transform:rotate(1.5deg); } 66% { transform:rotate(-3deg); } 84% { transform:rotate(3.5deg); } }
+@keyframes stWingR { 0%, 100% { transform:rotate(0deg); } 22% { transform:rotate(-7.5deg); } 46% { transform:rotate(-1deg); } 68% { transform:rotate(3deg); } 86% { transform:rotate(-3.5deg); } }
 @keyframes stTail { 0%, 100% { transform:rotate(0deg); } 24% { transform:rotate(-7deg); } 52% { transform:rotate(5.5deg); } 78% { transform:rotate(-3deg); } }
-@keyframes stFlapL { 0% { transform:rotate(0deg); } 13% { transform:rotate(21deg); } 29% { transform:rotate(-6deg); } 45% { transform:rotate(19deg); } 61% { transform:rotate(-5deg); } 76% { transform:rotate(15deg); } 89% { transform:rotate(-3deg); } 100% { transform:rotate(0deg); } }
-@keyframes stFlapR { 0% { transform:rotate(0deg); } 13% { transform:rotate(-21deg); } 29% { transform:rotate(6deg); } 45% { transform:rotate(-19deg); } 61% { transform:rotate(5deg); } 76% { transform:rotate(-15deg); } 89% { transform:rotate(3deg); } 100% { transform:rotate(0deg); } }
-@keyframes stTailTap { 0% { transform:rotate(0deg); } 14% { transform:rotate(-13deg); } 30% { transform:rotate(11deg); } 48% { transform:rotate(-10deg); } 66% { transform:rotate(8deg); } 83% { transform:rotate(-4deg); } 100% { transform:rotate(0deg); } }
-@keyframes stLid { 0% { transform:translateY(-102%); } 34% { transform:translateY(0); } 62% { transform:translateY(0); } 100% { transform:translateY(-102%); } }
+@keyframes stFlapL { 0% { transform:rotate(0deg); } 13% { transform:rotate(13deg); } 29% { transform:rotate(-3deg); } 45% { transform:rotate(12deg); } 61% { transform:rotate(-3deg); } 76% { transform:rotate(9deg); } 89% { transform:rotate(-2deg); } 100% { transform:rotate(0deg); } }
+@keyframes stFlapR { 0% { transform:rotate(0deg); } 13% { transform:rotate(-13deg); } 29% { transform:rotate(3deg); } 45% { transform:rotate(-12deg); } 61% { transform:rotate(3deg); } 76% { transform:rotate(-9deg); } 89% { transform:rotate(2deg); } 100% { transform:rotate(0deg); } }
+@keyframes stTailTap { 0% { transform:rotate(0deg); } 14% { transform:rotate(-7deg); } 30% { transform:rotate(7deg); } 48% { transform:rotate(-6deg); } 66% { transform:rotate(5deg); } 83% { transform:rotate(-3deg); } 100% { transform:rotate(0deg); } }
 @keyframes stHop {
   0% { transform:translateY(0) rotate(0) scale(1,1); }
   12% { transform:translateY(1px) rotate(-3.5deg) scale(1.035,.945); }
@@ -248,11 +243,15 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bio-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.3); margin-left:4px; transform:translateY(-4px); }
 .bio-grid { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; row-gap:14px; }
 .bio-cell { padding-bottom:6px; border-bottom:1px solid var(--line); min-width:0; }
+/* 5칸(생일·데뷔·장르·일정·팬카페): 모바일 2+2+전폭 1칸 */
+.bio-cell:nth-child(5) { grid-column:1 / -1; }
 .bio-k { display:block; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.1em; color:#A8987A; }
 .bio-v { display:block; margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:20px; line-height:1.15; color:var(--ink-strong); letter-spacing:.2px; }
 .bio-v small { font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; color:#9C8D70; margin-left:5px; letter-spacing:0; }
 .bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
 .bio-v a:hover { color:var(--gold); }
+.bio-v a .ext { display:inline-block; width:11px; height:11px; margin-left:3px; vertical-align:-1px; color:#B6A78A; transition:color 140ms var(--spring-tight); }
+.bio-v a:hover .ext { color:var(--gold); }
 /* DEBUT · D+ 뱃지(Space Mono) */
 .dday {
   display:inline-block; margin-left:4px; vertical-align:2px;
@@ -429,31 +428,26 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .colophon { margin-top:22px; padding-top:14px; border-top:1px solid rgba(143,126,97,.2); text-align:center; font-family:'Space Mono', monospace; font-size:8px; letter-spacing:.16em; color:#B6A78A; }
 .colophon b { display:block; font-family:'Nanum Pen Script', cursive; font-size:19px; font-weight:400; color:#8F7E61; letter-spacing:.5px; margin-bottom:5px; }
 
-/* ── right-edge paper index tabs (mobile) ─
-   호보니치·미도리 종이 견출지: 얇고 납작한 직사각, 뮤트한 종이 파스텔, 헤어라인만. */
-.tabs { position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+/* ── right-edge section index: 초슬림 무테 단색 선 아이콘 레일 ──
+   배경·테두리·파스텔·글자 없이, 가장자리에 작은 선 아이콘 5개만 공기처럼.
+   활성 섞션은 진한 잉크 + 오른쪽 끝 앰버 헤어라인 바(2×14). 터치 영역 32×32. */
+.tabs { position:fixed; right:6px; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; align-items:center; gap:2px; }
 .tab {
-  display:flex; align-items:center; justify-content:center;
-  width:19px; height:48px; padding:0;
-  border-radius:4px 0 0 4px;
-  writing-mode:vertical-rl;
-  font-family:'Pretendard', sans-serif;
-  font-size:9px; font-weight:500; letter-spacing:.16em; line-height:1;
-  text-decoration:none; white-space:nowrap;
-  color:var(--tab-ink); background:var(--tab-bg);
-  border:1px solid rgba(143,126,97,.24); border-right:0;
-  box-shadow:-1px 1px 2px rgba(120,90,20,.08);
-  transition:width 300ms var(--spring-pop), color 180ms var(--spring-tight), background-color 180ms var(--spring-tight);
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:32px; height:32px; padding:0; border:0; background:none;
+  color:rgba(74,60,42,.34); text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:color 180ms var(--spring-tight), transform 140ms var(--spring-tight);
 }
-.tab.t1 { --tab-bg:#F6E8BC; --tab-bg-on:#F0DA98; --tab-ink:#6A5724; --tab-ink-on:#46380F; }
-.tab.t2 { --tab-bg:#D9E5E9; --tab-bg-on:#C6D9E0; --tab-ink:#47646F; --tab-ink-on:#24434D; }
-.tab.t3 { --tab-bg:#DFE7D2; --tab-bg-on:#CBDAB9; --tab-ink:#54663E; --tab-ink-on:#32441F; }
-.tab.t4 { --tab-bg:#E6E0ED; --tab-bg-on:#D7CFE4; --tab-ink:#5F537B; --tab-ink-on:#3D315A; }
-.tab.t5 { --tab-bg:#F4E2D4; --tab-bg-on:#ECD2BF; --tab-ink:#7C5439; --tab-ink-on:#59341A; }
-.tab.active { width:26px; font-weight:650; color:var(--tab-ink-on); background:var(--tab-bg-on); }
-.tab:active { transform:scale(.97); }
+.tab-ico { display:block; width:15px; height:15px; }
+.tab-ico svg { display:block; width:100%; height:100%; }
+.tab.active { color:#3a3126; }
+.tab.active::after { content:''; position:absolute; right:-5px; top:50%; width:2px; height:14px; transform:translateY(-50%); border-radius:2px; background:#C9A84A; }
+.tab:active { transform:scale(.94); }
 @media (hover:hover) and (pointer:fine) {
-  .tab:hover:not(.active) { color:var(--tab-ink-on); }
+  .tab:hover:not(.active) { color:#3a3126; }
+  .tab::before { content:attr(data-label); position:absolute; right:calc(100% + 5px); top:50%; transform:translateY(-50%) translateX(3px); font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; letter-spacing:-.1px; color:#5E4F2F; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 140ms var(--spring-tight), transform 140ms var(--spring-tight); }
+  .tab:hover::before { opacity:1; transform:translateY(-50%) translateX(0); }
 }
 
 /* ── slide-in menu drawer ─────────────── */
@@ -573,11 +567,13 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .bio-script { font-size:34px; }
   .bio-en { font-size:10.5px; letter-spacing:.2em; }
   .bio-rule { margin-left:6px; }
-  .bio-grid { margin-top:16px; grid-template-columns:repeat(3, 1fr); column-gap:30px; row-gap:16px; }
-  .bio-cell { padding-bottom:7px; }
+  .bio-grid { margin-top:16px; grid-template-columns:repeat(6, 1fr); column-gap:30px; row-gap:16px; }
+  .bio-cell { grid-column:span 2; padding-bottom:7px; }
+  .bio-cell:nth-child(4), .bio-cell:nth-child(5) { grid-column:span 3; }
   .bio-k { font-size:9px; }
   .bio-v { margin-top:3px; font-size:23px; }
   .bio-v small { font-size:11px; margin-left:6px; }
+  .bio-v a .ext { width:12px; height:12px; }
   .dday { font-size:9.5px; margin-left:5px; padding:2px 7px 1.5px; }
 
   /* 02 recent videos · C. polaroid slide */
@@ -656,10 +652,10 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .colophon { max-width:1168px; margin:34px auto 0; padding-top:18px; font-size:8.5px; letter-spacing:.18em; }
   .colophon b { font-size:22px; letter-spacing:.6px; margin-bottom:6px; }
 
-  /* paper index tabs (desktop) */
-  .tabs { gap:6px; }
-  .tab { width:23px; height:58px; border-radius:5px 0 0 5px; font-size:10px; letter-spacing:.18em; }
-  .tab.active { width:30px; }
+  /* section index rail (desktop) */
+  .tabs { right:8px; gap:3px; }
+  .tab { width:34px; height:34px; }
+  .tab-ico { width:16px; height:16px; }
 
   /* drawer on desktop */
   .drawer-panel { width:340px; padding-top:calc(22px + env(safe-area-inset-top, 0px)); }
@@ -769,7 +765,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
         </div>
       </div>
 
-      <!-- 전신 병아리 스탠드 · 부위별 리깅(호흡·눈깜빡·날개/꼬리 살랑) · 누르면 들썩 -->
+      <!-- 전신 병아리 스탠드 · 부위별 리깅(호흡·날개/꼬리 살랑) · 누르면 들썩 -->
       <div class="stand">
         <div class="st-wrap">
           <button class="st-btn" id="standBtn" type="button" aria-label="이로움 병아리 캐릭터 — 누르면 인사 말풍선이 떠요">
@@ -786,8 +782,6 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
                     <img class="st-layer st-wing-l" src="assets/chick-wing-l.png" alt="" width="498" height="679" draggable="false">
                     <img class="st-layer st-wing-r" src="assets/chick-wing-r.png" alt="" width="498" height="679" draggable="false">
                     <img class="st-layer st-torso" src="assets/chick-body.png" alt="이로움 캐릭터 — 노란 병아리 전신" width="498" height="679" draggable="false">
-                    <span class="st-eye st-eye-l" aria-hidden="true"><img src="assets/chick-lid-l.png" alt="" width="198" height="198" draggable="false"></span>
-                    <span class="st-eye st-eye-r" aria-hidden="true"><img src="assets/chick-lid-r.png" alt="" width="198" height="198" draggable="false"></span>
                     <span class="st-fx" id="standFx" aria-hidden="true"></span>
                   </span>
                 </span>
@@ -810,8 +804,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
         <div class="bio-cell bio-debut"><span class="bio-k">DEBUT</span><span class="bio-v">2025. 02. 13. <span class="dday" id="ddayBadge" hidden>D+</span></span></div>
         <div class="bio-cell"><span class="bio-k">GENRE</span><span class="bio-v">인디게임</span></div>
         <div class="bio-cell"><span class="bio-k">SCHEDULE</span><span class="bio-v">화·목·금 18:30~ <small>랜덤</small></span></div>
-        <div class="bio-cell"><span class="bio-k">CO-OP</span><span class="bio-v">주군 · 유베카</span></div>
-        <div class="bio-cell"><span class="bio-k">FAN CAFE</span><span class="bio-v"><a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지</a> <small>cafe.naver.com/iroeum</small></span></div>
+        <div class="bio-cell"><span class="bio-k">FAN CAFE</span><span class="bio-v"><a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a></span></div>
       </div>
     </div>
   </section>
@@ -1053,13 +1046,13 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
 </div>
 
-<!-- right-edge paper index tabs -->
+<!-- right-edge section index · 초슬림 무테 선 아이콘 레일 -->
 <nav class="tabs" aria-label="섹션 인덱스">
-  <a class="tab t1 active" href="#about" aria-current="true">프로필</a>
-  <a class="tab t2" href="#videos">영상</a>
-  <a class="tab t3" href="#games">게임</a>
-  <a class="tab t4" href="#xtags">태그</a>
-  <a class="tab t5" href="#contact">문의</a>
+  <a class="tab t1 active" href="#about" aria-current="true" aria-label="프로필" data-label="프로필"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 19.4c.7-3.3 3.6-5.1 7.1-5.1s6.4 1.8 7.1 5.1"/></svg></span></a>
+  <a class="tab t2" href="#videos" aria-label="영상" data-label="영상"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="4"/><path d="M10.2 9.3 14.9 12l-4.7 2.7z"/></svg></span></a>
+  <a class="tab t3" href="#games" aria-label="게임" data-label="게임"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.5h8a4.2 4.2 0 0 1 4.1 5l-.4 2.2a2 2 0 0 1-3.5 1l-1.6-2H9.4l-1.6 2a2 2 0 0 1-3.5-1L3.9 13.5a4.2 4.2 0 0 1 4.1-5z"/><path d="M8 11.2v2.8M6.6 12.6h2.8"/><circle cx="15.2" cy="11.9" r=".6" fill="currentColor" stroke="none"/><circle cx="17" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span></a>
+  <a class="tab t4" href="#xtags" aria-label="태그" data-label="태그"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.2V5.7a1.1 1.1 0 0 1 1.1-1.1h5.5l8.1 8.1a1.6 1.6 0 0 1 0 2.3l-5.4 5.4a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8.4" cy="8.4" r="1.1"/></svg></span></a>
+  <a class="tab t5" href="#contact" aria-label="문의" data-label="문의"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="3.2"/><path d="m4.4 7.4 7.6 5.3 7.6-5.3"/></svg></span></a>
 </nav>
 
 <!-- slide-in menu drawer -->
@@ -1161,12 +1154,11 @@ window.IROEUM_DATES = (function () {
     pill.classList.toggle('is-anniv', st.kind === 'anniv');
   }
 
-  /* ── 전신 병아리 스탠드: 호흡·눈깜빡·날개/꼬리 살랑 · 누르면 들썩 + 미니 말풍선 + 파티클 ──
+  /* ── 전신 병아리 스탠드: 호흡·날개/꼬리 살랑 · 누르면 들썩 + 미니 말풍선 + 파티클 ──
      · 평소 문구 번갈아: "이로운 하루 되세요!" / "오늘도 인디게임 한 판?"
      · 12/26(생일) "생일 축하해 주세요!", 2/13(첫 방송) "데뷔 N주년이에요!" (KST) */
   var standBtn = document.getElementById('standBtn');
   var standBubble = document.getElementById('standBubble');
-  var standBody = document.getElementById('standBody');
   var standRig = document.getElementById('standRig');
   var standFx = document.getElementById('standFx');
   if (standBtn && standBubble && D) {
@@ -1239,25 +1231,6 @@ window.IROEUM_DATES = (function () {
       }
     });
 
-    /* 눈 깜빡임: 2.6~4.8초 랜덤 간격 · 가끔(≈24%) 더블 블링크 */
-    if (standBody && !reduceMotion) {
-      var blinkOff = 0, blinkNext = 0;
-      var runBlink = function () {
-        standBody.classList.remove('blink');
-        void standBody.offsetWidth;
-        standBody.classList.add('blink');
-        clearTimeout(blinkOff);
-        blinkOff = setTimeout(function () { standBody.classList.remove('blink'); }, 330);
-      };
-      var scheduleBlink = function () {
-        blinkNext = setTimeout(function () {
-          runBlink();
-          if (Math.random() < 0.24) setTimeout(runBlink, 400);
-          scheduleBlink();
-        }, 2600 + Math.random() * 2200);
-      };
-      scheduleBlink();
-    }
   }
 
   /* ── FIRST STREAM D+ 카운터 (KST, 첫 방송일 = 1일차) ── */

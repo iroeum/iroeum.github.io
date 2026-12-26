@@ -17,11 +17,9 @@ assets/
   avatar.jpg            프로필 이미지
   chick-fullbody.png    상단 전신 병아리 스탠드 원화 (투명 누끼, 498×679 · 부위 분리 소스)
   chick-body.png        스탠드 몸통·머리 베이스 레이어 (498×679)
-  chick-wing-l.png      왼쪽 날개 레이어 — 어깨 피벗 (498×679)
-  chick-wing-r.png      오른쪽 날개 레이어 — 어깨 피벗 (498×679)
-  chick-tail.png        꼬리 레이어 — 엉덩이 피벗 (498×679)
-  chick-lid-l.png       눈꺼풀(깜빡임) 오버레이 — 왼쪽 (198×198)
-  chick-lid-r.png       눈꺼풀(깜빡임) 오버레이 — 오른쪽 (198×198)
+  chick-wing-l.png      왼쪽 날개 레이어 — 피벗 (226,584) (498×679)
+  chick-wing-r.png      오른쪽 날개 레이어 — 피벗 (286,584) (498×679)
+  chick-tail.png        꼬리 레이어 — 피벗 (325,605) (498×679)
   og-image.png          1200×630 OG 카드
   icons/                PWA 아이콘 (192 · 512 · maskable 512)
   videos/               최신 영상 썸네일 3장
