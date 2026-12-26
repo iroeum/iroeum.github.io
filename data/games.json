@@ -1,0 +1,289 @@
+{
+  "updatedAt": "2026-12-26",
+  "games": [
+    {
+      "id": "wish-upon-a-llama",
+      "name": "위시 어폰 어 라마",
+      "en": "Wish Upon A Llama",
+      "cover": "assets/games/2ZI_bXVNM1I.jpg",
+      "episodes": [
+        {
+          "id": "2ZI_bXVNM1I",
+          "title": "라마 마을 목장주 되어 동물 친구들 분양하기 [위시 어폰 어 라마 (Wish Upon A Llama)]",
+          "date": "2026-12-22",
+          "url": "https://www.youtube.com/watch?v=2ZI_bXVNM1I",
+          "thumb": "assets/games/2ZI_bXVNM1I.jpg"
+        }
+      ]
+    },
+    {
+      "id": "gogo-town",
+      "name": "고고-타운",
+      "en": "Go-Go Town!",
+      "cover": "assets/games/GN6qNTvl1qY.jpg",
+      "episodes": [
+        {
+          "id": "7gKDoGalQlg",
+          "title": "시장이 되어 마을을 재건하는 게임 [고고-타운 (Go-Go Town!)] #1",
+          "date": "2026-12-14",
+          "url": "https://www.youtube.com/watch?v=7gKDoGalQlg",
+          "thumb": "assets/games/7gKDoGalQlg.jpg"
+        },
+        {
+          "id": "GN6qNTvl1qY",
+          "title": "이건 시장이 아니라 시...다.....? [고고-타운 (Go-Go Town!)] #2",
+          "date": "2026-12-15",
+          "url": "https://www.youtube.com/watch?v=GN6qNTvl1qY",
+          "thumb": "assets/games/GN6qNTvl1qY.jpg"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-inn",
+      "name": "던전 인",
+      "en": "Dungeon Inn",
+      "cover": "assets/games/flytBQxNwvw.jpg",
+      "episodes": [
+        {
+          "id": "SKQXvmLU25w",
+          "title": "앙숙 길드 사이에서 눈치 보며 여관 운영하기 [던전 인 (Dungeon Inn)] #1",
+          "date": "2026-12-07",
+          "url": "https://www.youtube.com/watch?v=SKQXvmLU25w",
+          "thumb": "assets/games/SKQXvmLU25w.jpg"
+        },
+        {
+          "id": "flytBQxNwvw",
+          "title": "나에겐 너무 어렵지만 너무 재밌는 여관 경영 [던전 인 (Dungeon Inn)] #2",
+          "date": "2026-12-08",
+          "url": "https://www.youtube.com/watch?v=flytBQxNwvw",
+          "thumb": "assets/games/flytBQxNwvw.jpg"
+        }
+      ]
+    },
+    {
+      "id": "am-i-nima",
+      "name": "엠 아이 니마",
+      "en": "Am I Nima",
+      "cover": "assets/games/EEY8RobIgGc.jpg",
+      "episodes": [
+        {
+          "id": "IYjyul6b95Q",
+          "title": "나 엄마 딸 맞나? 맞겠지? [엠 아이 니마 (Am I Nima)] #1",
+          "date": "2026-12-01",
+          "url": "https://www.youtube.com/watch?v=IYjyul6b95Q",
+          "thumb": "assets/games/IYjyul6b95Q.jpg"
+        },
+        {
+          "id": "EEY8RobIgGc",
+          "title": "빨리감기 2회차! 모든 게 너무 충격적이야 ㅠㅠㅠㅠㅠ [엠 아이 니마 (Am I Nima)] #2",
+          "date": "2026-12-04",
+          "url": "https://www.youtube.com/watch?v=EEY8RobIgGc",
+          "thumb": "assets/games/EEY8RobIgGc.jpg"
+        }
+      ]
+    },
+    {
+      "id": "milki-delivery",
+      "name": "밀키 딜리버리",
+      "en": "Milki Delivery",
+      "cover": "assets/games/2KJR3S0XlQI.jpg",
+      "episodes": [
+        {
+          "id": "l96IX3ISnd4",
+          "title": "아름다운 풍경 속에서 우유 배달하면서 힐링하는 게임 [밀키 딜리버리 (Milki Delivery)] #1",
+          "date": "2026-11-24",
+          "url": "https://www.youtube.com/watch?v=l96IX3ISnd4",
+          "thumb": "assets/games/l96IX3ISnd4.jpg"
+        },
+        {
+          "id": "2KJR3S0XlQI",
+          "title": "우유 배달이 이렇게 꿀잼일 수가 있나? [밀키 딜리버리 (Milki Delivery)] #2",
+          "date": "2026-11-25",
+          "url": "https://www.youtube.com/watch?v=2KJR3S0XlQI",
+          "thumb": "assets/games/2KJR3S0XlQI.jpg"
+        }
+      ]
+    },
+    {
+      "id": "red-pearls-of-borneo",
+      "name": "보르네오의 붉은 진주",
+      "en": "The Red Pearls of Borneo",
+      "cover": "assets/games/-cT_3OxssMI.jpg",
+      "episodes": [
+        {
+          "id": "-cT_3OxssMI",
+          "title": "드디어 한글 지원! 스팀 압긍 오브라딘 호 라이크 추리 게임? [보르네오의 붉은 진주] #1",
+          "date": "2026-11-19",
+          "url": "https://www.youtube.com/watch?v=-cT_3OxssMI",
+          "thumb": "assets/games/-cT_3OxssMI.jpg"
+        },
+        {
+          "id": "kpdeFzOVnDY",
+          "title": "농장주 하나 때문에 이게 뭔 난리여 [보르네오의 붉은 진주] #2",
+          "date": "2026-11-21",
+          "url": "https://www.youtube.com/watch?v=kpdeFzOVnDY",
+          "thumb": "assets/games/kpdeFzOVnDY.jpg"
+        },
+        {
+          "id": "DmowC7RacpM",
+          "title": "이 지긋지긋한 전쟁의 참상 이제 끝냅시다 [보르네오의 붉은 진주] #3",
+          "date": "2026-11-21",
+          "url": "https://www.youtube.com/watch?v=DmowC7RacpM",
+          "thumb": "assets/games/DmowC7RacpM.jpg"
+        },
+        {
+          "id": "I4EubBCTwI8",
+          "title": "(또 끊김..) ‼️엔딩‼️ 이 지긋지긋한 전쟁의 참상 이제 끝냅시다 [보르네오의 붉은 진주] #4",
+          "date": "2026-11-22",
+          "url": "https://www.youtube.com/watch?v=I4EubBCTwI8",
+          "thumb": "assets/games/I4EubBCTwI8.jpg"
+        }
+      ]
+    },
+    {
+      "id": "death-at-fleming-manor",
+      "name": "플레밍 저택의 죽음",
+      "en": "Death at Fleming Manor",
+      "cover": "assets/games/0k0SrY8JPNo.jpg",
+      "episodes": [
+        {
+          "id": "M8PqutmGrrA",
+          "title": "법의학자가 되어 사건을 해결하는 신작 추리 게임 [플레밍 저택의 죽음 (Death at Fleming Manor)] #1",
+          "date": "2026-11-05",
+          "url": "https://www.youtube.com/watch?v=M8PqutmGrrA",
+          "thumb": "assets/games/M8PqutmGrrA.jpg"
+        },
+        {
+          "id": "iIQmCfQn3UY",
+          "title": "(방송이 끊겨서 이어서) ~챕터 3까지 달려보았습니다 [플레밍 저택의 죽음 (Death at Fleming Manor)] #2",
+          "date": "2026-11-05",
+          "url": "https://www.youtube.com/watch?v=iIQmCfQn3UY",
+          "thumb": "assets/games/iIQmCfQn3UY.jpg"
+        },
+        {
+          "id": "cuCsEHD4WGM",
+          "title": "(챕터 4~5) 이 게임 의외로 스토리가 매우 흥미진진함 [플레밍 저택의 죽음 (Death at Fleming Manor)] #3",
+          "date": "2026-11-06",
+          "url": "https://www.youtube.com/watch?v=cuCsEHD4WGM",
+          "thumb": "assets/games/cuCsEHD4WGM.jpg"
+        },
+        {
+          "id": "dkBsbBq5wDg",
+          "title": "(챕터 6~7)법의학 넘므넘므넘므 어렵다 [플레밍 저택의 죽음 (Death at Fleming Manor)] #4",
+          "date": "2026-11-07",
+          "url": "https://www.youtube.com/watch?v=dkBsbBq5wDg",
+          "thumb": "assets/games/dkBsbBq5wDg.jpg"
+        },
+        {
+          "id": "Nsk9U5gZFdI",
+          "title": "(챕터 8~11) 이 저택 지이이인짜 이상한데 지이이인짜 흥미로움 [플레밍 저택의 죽음 (Death at Fleming Manor)] #5",
+          "date": "2026-11-08",
+          "url": "https://www.youtube.com/watch?v=Nsk9U5gZFdI",
+          "thumb": "assets/games/Nsk9U5gZFdI.jpg"
+        },
+        {
+          "id": "0k0SrY8JPNo",
+          "title": "(챕터 12 완결) 오늘 밤 저택의 모든 사망 사건 종결합니다 [플레밍 저택의 죽음 (Death at Fleming Manor)] #6",
+          "date": "2026-11-11",
+          "url": "https://www.youtube.com/watch?v=0k0SrY8JPNo",
+          "thumb": "assets/games/0k0SrY8JPNo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "the-witchs-bakery",
+      "name": "더 위치스 베이커리",
+      "en": "The Witch's Bakery",
+      "cover": "assets/games/VH9DrfsjxQ0.jpg",
+      "episodes": [
+        {
+          "id": "kHqLP4_bgOc",
+          "title": "힐링 지브리 감성의 마녀 빵집 경영기 [더 위치스 베이커리 (The Witch's Bakery)] #1",
+          "date": "2026-10-19",
+          "url": "https://www.youtube.com/watch?v=kHqLP4_bgOc",
+          "thumb": "assets/games/kHqLP4_bgOc.jpg"
+        },
+        {
+          "id": "VH9DrfsjxQ0",
+          "title": "마녀의 빵집이라기보다는 마녀의 심리상담소 [더 위치스 베이커리 (The Witch's Bakery)] #2",
+          "date": "2026-10-20",
+          "url": "https://www.youtube.com/watch?v=VH9DrfsjxQ0",
+          "thumb": "assets/games/VH9DrfsjxQ0.jpg"
+        }
+      ]
+    },
+    {
+      "id": "scarlet-deer-inn",
+      "name": "스칼렛 디어 인",
+      "en": "Scarlet Deer Inn",
+      "cover": "assets/games/95reV2B8w3c.jpg",
+      "episodes": [
+        {
+          "id": "osZnJVtPEME",
+          "title": "알고 보니 호러!? 캐릭터 하나하나 '실제 자수'를 놓아서 만든 신작 어드벤처🪡 [스칼렛 디어 인 (Scarlet Deer Inn)] #1",
+          "date": "2026-07-28",
+          "url": "https://www.youtube.com/watch?v=osZnJVtPEME",
+          "thumb": "assets/games/osZnJVtPEME.jpg"
+        },
+        {
+          "id": "95reV2B8w3c",
+          "title": "1부: 잔혹 동화 그 자체인 이 게임, 엔딩까지 갑시다 [스칼렛 디어 인 (Scarlet Deer Inn)] #2 / 2부: 문라이트 피크스 #6",
+          "date": "2026-07-29",
+          "url": "https://www.youtube.com/watch?v=95reV2B8w3c",
+          "thumb": "assets/games/95reV2B8w3c.jpg"
+        }
+      ]
+    },
+    {
+      "id": "a-little-to-the-left",
+      "name": "어 리틀 투 더 레프트",
+      "en": "A Little to the Left",
+      "cover": "assets/games/WbPOoJsEfsQ.jpg",
+      "episodes": [
+        {
+          "id": "-YkT2fzls-I",
+          "title": "1부: 저의 정리정돈 실력을 믿어도 될까요? [어 리틀 투 더 레프트(A Little To The Left)] / 2부: 잡담&일정표 짜기",
+          "date": "2025-06-08",
+          "url": "https://www.youtube.com/watch?v=-YkT2fzls-I",
+          "thumb": "assets/games/-YkT2fzls-I.jpg"
+        },
+        {
+          "id": "WbPOoJsEfsQ",
+          "title": "이번 주 불면증에 시달렸는데 이 게임으로 잘 치유했습니다 [어 리틀 투 더 레프트 DLC]",
+          "date": "2026-05-27",
+          "url": "https://www.youtube.com/watch?v=WbPOoJsEfsQ",
+          "thumb": "assets/games/WbPOoJsEfsQ.jpg"
+        }
+      ]
+    },
+    {
+      "id": "magical-princess",
+      "name": "매지컬 프린세스",
+      "en": "Magical Princess",
+      "cover": "assets/games/7HFn6QBBPmo.jpg",
+      "episodes": [
+        {
+          "id": "z6ofBzbIv6w",
+          "title": "눈에 넣어도 안 아픈 내 딸을 만나러 갑시다 [매지컬 프린세스 (Magical Princess)] #1",
+          "date": "2026-05-12",
+          "url": "https://www.youtube.com/watch?v=z6ofBzbIv6w",
+          "thumb": "assets/games/z6ofBzbIv6w.jpg"
+        },
+        {
+          "id": "363pdIBTcL8",
+          "title": "자식 하나 키우기가 이렇게 힘이 듭니다 [매지컬 프린세스 (Magical Princess)] #2",
+          "date": "2026-05-13",
+          "url": "https://www.youtube.com/watch?v=363pdIBTcL8",
+          "thumb": "assets/games/363pdIBTcL8.jpg"
+        },
+        {
+          "id": "7HFn6QBBPmo",
+          "title": "~마지막 3학년 엔딩 보는 날~ 내 딸의 직업은 과연 무엇? [매지컬 프린세스 (Magical Princess)] #3",
+          "date": "2026-05-14",
+          "url": "https://www.youtube.com/watch?v=7HFn6QBBPmo",
+          "thumb": "assets/games/7HFn6QBBPmo.jpg"
+        }
+      ]
+    }
+  ]
+}

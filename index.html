@@ -357,7 +357,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .games-script { display:inline-block; font-family:'Caveat', cursive; font-size:40px; color:var(--gold); line-height:.9; transform:rotate(-1.5deg); }
 .games-kr { margin-top:7px; font-size:12.5px; font-weight:720; color:#8F7E61; letter-spacing:.05em; }
 .games-count { margin-top:3px; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.22em; color:#B9A87E; }
-.game-grid { margin-top:18px; padding:0 34px 0 16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.game-grid { margin-top:22px; padding:0 34px 0 16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 .game-card { background:#fff; border-radius:18px; padding:5px 5px 9px; box-shadow:0 10px 20px -16px rgba(150,110,30,.5); text-decoration:none; color:inherit; display:block; min-width:0; transition:transform 260ms var(--spring-pop), box-shadow 260ms var(--spring-tight); }
 .game-card:active { transform:scale(.97); }
 .game-thumb { aspect-ratio:16/9; border-radius:13px; overflow:hidden; background:#F1E8D0; }
@@ -371,6 +371,77 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .more-t { font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:.22em; color:#A8987A; }
 .more-s { display:inline-flex; align-items:center; gap:3px; font-family:'Nanum Pen Script', cursive; font-size:19px; color:var(--gold); line-height:1; }
 .more-s svg { width:12px; height:12px; }
+
+/* ── GAME SHELF 폴더 스택 (여러 회차 게임) ── */
+.game-card.folder { position:relative; background:transparent; box-shadow:none; padding:0; }
+.gc-back { position:absolute; inset:0; border-radius:18px; pointer-events:none; transition:transform 280ms var(--spring-tight); }
+.gc-back.b2 { background:#F6E3A8; transform:rotate(2.6deg) translate(4px,-5px); box-shadow:0 10px 18px -14px rgba(150,110,30,.6), inset 0 0 0 1px rgba(143,126,97,.18); }
+.gc-back.b1 { background:#FFF0BC; transform:rotate(-2deg) translate(-4px,4px); box-shadow:0 10px 18px -14px rgba(150,110,30,.5), inset 0 0 0 1px rgba(143,126,97,.14); }
+.gc-face { position:relative; z-index:1; display:block; background:#fff; border-radius:18px; padding:5px 5px 9px; box-shadow:0 10px 20px -16px rgba(150,110,30,.5); transition:box-shadow 260ms var(--spring-tight); }
+.game-card.folder:hover { box-shadow:none; }
+.game-count { position:absolute; top:9px; right:9px; z-index:2; min-width:20px; height:20px; padding:0 5px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,253,246,.94); color:var(--ink-strong); font-family:'Space Mono', monospace; font-size:10px; font-weight:700; line-height:1; letter-spacing:0; box-shadow:0 3px 8px -4px rgba(90,70,20,.45), 0 0 0 1px rgba(143,126,97,.12); }
+.game-card[hidden] { display:none !important; }
+.game-card.ex-in { animation:gsIn 420ms var(--spring-pop) both; animation-delay:var(--rd, 0ms); }
+@keyframes gsIn { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:none; } }
+.game-card.expand { cursor:pointer; }
+.game-card.expand .expand-n { margin-left:1px; font-family:'Space Mono', monospace; font-size:10px; font-weight:700; letter-spacing:.02em; color:#A8987A; }
+@media (hover:hover) and (pointer:fine) {
+  .game-card.folder:hover .gc-back.b2 { transform:rotate(3.6deg) translate(5px,-8px); }
+  .game-card.folder:hover .gc-back.b1 { transform:rotate(-2.8deg) translate(-5px,6px); }
+  .game-card.folder:hover .gc-face { box-shadow:0 18px 28px -18px rgba(150,110,30,.55); }
+}
+
+/* ── game episode sheet: 모바일 바텀시트 / PC 센터 모달 ── */
+html.gsheet-open { overflow:hidden; }
+html.gsheet-open body { overflow:hidden; }
+.gsheet { position:fixed; inset:0; z-index:95; visibility:hidden; transition:visibility 0s linear 400ms; }
+.gsheet.open { visibility:visible; transition:visibility 0s; }
+.gsheet-scrim { position:absolute; inset:0; background:rgba(46,40,29,.42); opacity:0; transition:opacity 240ms var(--spring-tight); }
+.gsheet.open .gsheet-scrim { opacity:1; }
+.gsheet-panel {
+  position:absolute; left:0; right:0; bottom:0; max-height:min(82vh, 660px);
+  display:flex; flex-direction:column; padding:8px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  background:radial-gradient(rgba(58,50,38,.045) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--paper);
+  border-radius:26px 26px 0 0;
+  box-shadow:0 -20px 44px -26px rgba(90,70,20,.6), 0 0 0 1px rgba(143,126,97,.14);
+  transform:translate3d(0, 104%, 0);
+  transition:transform 380ms var(--spring-panel);
+  will-change:transform;
+}
+.gsheet.open .gsheet-panel { transform:none; }
+.gsheet-panel:focus { outline:none; }
+.gsheet-grab { flex:none; width:34px; height:4px; border-radius:2px; background:rgba(143,126,97,.26); margin:2px auto 2px; }
+.gsheet-head { flex:none; display:flex; align-items:center; gap:12px; padding:8px 18px 12px 20px; border-bottom:1.5px dotted rgba(143,126,97,.3); }
+.gsheet-headtxt { flex:1; min-width:0; }
+.gsheet-title { font-size:16px; font-weight:760; letter-spacing:-.25px; color:var(--ink-strong); line-height:1.3; }
+.gsheet-sub { margin-top:2px; font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.16em; color:#A8987A; text-transform:uppercase; }
+.gsheet-close { flex:none; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#FFFDF6; color:var(--ink-strong); box-shadow:inset 0 0 0 1.2px #EFDFB3, 0 5px 12px -9px rgba(150,110,20,.6); transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight); }
+.gsheet-close svg { width:14px; height:14px; }
+.gsheet-close:hover { background:#FFF5D6; }
+.gsheet-close:active { transform:scale(.94); }
+.gsheet-list { overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:8px 12px 6px; display:flex; flex-direction:column; gap:4px; }
+.gs-row { display:flex; align-items:center; gap:11px; padding:8px; border-radius:14px; text-decoration:none; color:inherit; transition:background-color 160ms var(--spring-tight); }
+.gs-row:hover { background:rgba(255,245,214,.85); }
+.gs-row:active { background:#FFF0C4; }
+.gs-thumb { flex:none; width:92px; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#F1E8D0; box-shadow:0 5px 12px -9px rgba(150,110,30,.65); }
+.gs-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.gs-txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.gs-ep { font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.14em; color:var(--gold); }
+.gs-name { font-size:12.5px; font-weight:640; line-height:1.45; letter-spacing:-.2px; color:var(--ink-strong); word-break:keep-all; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.gs-go { flex:none; width:15px; height:15px; color:#B6A78A; margin-left:2px; transition:color 140ms var(--spring-tight), transform 140ms var(--spring-tight); }
+.gs-row:hover .gs-go { color:var(--gold); transform:translate(1px,-1px); }
+@media (min-width: 768px) {
+  .gsheet { display:flex; align-items:center; justify-content:center; padding:28px; }
+  .gsheet-panel { position:relative; left:auto; right:auto; bottom:auto; width:min(560px, 100%); max-height:min(82vh, 680px); padding:0 0 8px; border-radius:26px; transform:translateY(14px) scale(.96); opacity:0; transition:transform 320ms var(--spring-pop), opacity 220ms var(--spring-tight); box-shadow:0 34px 70px -34px rgba(60,45,10,.6), 0 0 0 1px rgba(143,126,97,.14); }
+  .gsheet.open .gsheet-panel { transform:none; opacity:1; }
+  .gsheet-grab { display:none; }
+  .gsheet-head { padding:18px 20px 14px 24px; }
+  .gsheet-title { font-size:17px; }
+  .gsheet-list { padding:10px 12px 8px; gap:4px; }
+  .gs-row { padding:9px 10px; }
+  .gs-thumb { width:104px; }
+  .gs-name { font-size:13px; }
+}
 
 /* ── 04 X & TAGS ──────────────────────── */
 .xtags { padding-top:30px; }
@@ -601,7 +672,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .games-script { font-size:50px; }
   .games-kr { margin-top:8px; font-size:13.5px; letter-spacing:.06em; }
   .games-count { margin-top:4px; font-size:9px; letter-spacing:.24em; }
-  .game-grid { margin-top:24px; padding:0 clamp(44px, 4.4vw, 56px); grid-template-columns:repeat(6, 1fr); gap:18px; }
+  .game-grid { margin-top:28px; padding:0 clamp(44px, 4.4vw, 56px); grid-template-columns:repeat(6, 1fr); gap:22px; }
   .game-card { padding:6px 6px 10px; }
 
   /* 04 x & tags */
@@ -858,63 +929,113 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     </div>
     <div class="game-grid">
       <a class="game-card" href="https://www.youtube.com/watch?v=2ZI_bXVNM1I" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/2ZI_bXVNM1I.jpg" alt="위시 어폰 어 라마 게임 썸네일"></div>
+        <div class="game-thumb"><img src="assets/games/2ZI_bXVNM1I.jpg" alt="위시 어폰 어 라마 게임 썸네일" width="1280" height="720" decoding="async"></div>
         <div class="game-top"><span class="game-name">위시 어폰 어 라마</span></div>
         <div class="game-en">Wish Upon A Llama</div>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=GN6qNTvl1qY" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/GN6qNTvl1qY.jpg" alt="고고-타운 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">고고-타운</span></div>
-        <div class="game-en">Go-Go Town!</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=GN6qNTvl1qY" target="_blank" rel="noopener" data-game="gogo-town" aria-haspopup="dialog" aria-label="고고-타운 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/GN6qNTvl1qY.jpg" alt="고고-타운 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">고고-타운</span></div>
+          <div class="game-en">Go-Go Town!</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=flytBQxNwvw" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/flytBQxNwvw.jpg" alt="던전 인 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">던전 인</span></div>
-        <div class="game-en">Dungeon Inn</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=flytBQxNwvw" target="_blank" rel="noopener" data-game="dungeon-inn" aria-haspopup="dialog" aria-label="던전 인 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/flytBQxNwvw.jpg" alt="던전 인 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">던전 인</span></div>
+          <div class="game-en">Dungeon Inn</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=EEY8RobIgGc" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/EEY8RobIgGc.jpg" alt="엠 아이 니마 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">엠 아이 니마</span></div>
-        <div class="game-en">Am I Nima</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=EEY8RobIgGc" target="_blank" rel="noopener" data-game="am-i-nima" aria-haspopup="dialog" aria-label="엠 아이 니마 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/EEY8RobIgGc.jpg" alt="엠 아이 니마 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">엠 아이 니마</span></div>
+          <div class="game-en">Am I Nima</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=2KJR3S0XlQI" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/2KJR3S0XlQI.jpg" alt="밀키 딜리버리 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">밀키 딜리버리</span></div>
-        <div class="game-en">Milki Delivery</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=2KJR3S0XlQI" target="_blank" rel="noopener" data-game="milki-delivery" aria-haspopup="dialog" aria-label="밀키 딜리버리 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/2KJR3S0XlQI.jpg" alt="밀키 딜리버리 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">밀키 딜리버리</span></div>
+          <div class="game-en">Milki Delivery</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=-cT_3OxssMI" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/-cT_3OxssMI.jpg" alt="보르네오의 붉은 진주 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">보르네오의 붉은 진주</span></div>
-        <div class="game-en">The Red Pearls of Borneo</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=I4EubBCTwI8" target="_blank" rel="noopener" data-game="red-pearls-of-borneo" aria-haspopup="dialog" aria-label="보르네오의 붉은 진주 회차 목록 열기, 4회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/-cT_3OxssMI.jpg" alt="보르네오의 붉은 진주 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">보르네오의 붉은 진주</span></div>
+          <div class="game-en">The Red Pearls of Borneo</div>
+        </div>
+        <span class="game-count" aria-hidden="true">4</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=0k0SrY8JPNo" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/0k0SrY8JPNo.jpg" alt="플레밍 저택의 죽음 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">플레밍 저택의 죽음</span></div>
-        <div class="game-en">Death at Fleming Manor</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=0k0SrY8JPNo" target="_blank" rel="noopener" data-game="death-at-fleming-manor" aria-haspopup="dialog" aria-label="플레밍 저택의 죽음 회차 목록 열기, 6회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/0k0SrY8JPNo.jpg" alt="플레밍 저택의 죽음 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">플레밍 저택의 죽음</span></div>
+          <div class="game-en">Death at Fleming Manor</div>
+        </div>
+        <span class="game-count" aria-hidden="true">6</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=VH9DrfsjxQ0" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/VH9DrfsjxQ0.jpg" alt="더 위치스 베이커리 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">더 위치스 베이커리</span></div>
-        <div class="game-en">The Witch's Bakery</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=VH9DrfsjxQ0" target="_blank" rel="noopener" data-game="the-witchs-bakery" aria-haspopup="dialog" aria-label="더 위치스 베이커리 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/VH9DrfsjxQ0.jpg" alt="더 위치스 베이커리 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">더 위치스 베이커리</span></div>
+          <div class="game-en">The Witch&#x27;s Bakery</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=95reV2B8w3c" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/95reV2B8w3c.jpg" alt="스칼렛 디어 인 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">스칼렛 디어 인</span></div>
-        <div class="game-en">Scarlet Deer Inn</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=95reV2B8w3c" target="_blank" rel="noopener" data-game="scarlet-deer-inn" aria-haspopup="dialog" aria-label="스칼렛 디어 인 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/95reV2B8w3c.jpg" alt="스칼렛 디어 인 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">스칼렛 디어 인</span></div>
+          <div class="game-en">Scarlet Deer Inn</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=WbPOoJsEfsQ" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/WbPOoJsEfsQ.jpg" alt="어 리틀 투 더 레프트 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">어 리틀 투 더 레프트</span></div>
-        <div class="game-en">A Little to the Left</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=WbPOoJsEfsQ" target="_blank" rel="noopener" data-game="a-little-to-the-left" aria-haspopup="dialog" aria-label="어 리틀 투 더 레프트 회차 목록 열기, 2회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/WbPOoJsEfsQ.jpg" alt="어 리틀 투 더 레프트 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">어 리틀 투 더 레프트</span></div>
+          <div class="game-en">A Little to the Left</div>
+        </div>
+        <span class="game-count" aria-hidden="true">2</span>
       </a>
-      <a class="game-card" href="https://www.youtube.com/watch?v=7HFn6QBBPmo" target="_blank" rel="noopener">
-        <div class="game-thumb"><img src="assets/games/7HFn6QBBPmo.jpg" alt="매지컬 프린세스 게임 썸네일"></div>
-        <div class="game-top"><span class="game-name">매지컬 프린세스</span></div>
-        <div class="game-en">Magical Princess</div>
+      <a class="game-card folder" href="https://www.youtube.com/watch?v=7HFn6QBBPmo" target="_blank" rel="noopener" data-game="magical-princess" aria-haspopup="dialog" aria-label="매지컬 프린세스 회차 목록 열기, 3회차">
+        <i class="gc-back b2" aria-hidden="true"></i>
+        <i class="gc-back b1" aria-hidden="true"></i>
+        <div class="gc-face">
+          <div class="game-thumb"><img src="assets/games/7HFn6QBBPmo.jpg" alt="매지컬 프린세스 게임 썸네일" width="1280" height="720" decoding="async"></div>
+          <div class="game-top"><span class="game-name">매지컬 프린세스</span></div>
+          <div class="game-en">Magical Princess</div>
+        </div>
+        <span class="game-count" aria-hidden="true">3</span>
       </a>
       <a class="game-card more" href="https://www.youtube.com/@i_roeum/streams" target="_blank" rel="noopener" aria-label="유튜브 다시보기 더 보기">
         <span class="more-ic" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 7.4v9.2l7.6-4.6-7.6-4.6Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 7.4v9.2l7.6-4.6-7.6-4.6Z"/></svg>
         </span>
         <span class="more-t">MORE</span>
         <span class="more-s">더 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
@@ -1040,6 +1161,24 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   <a class="tab t4" href="#xtags" aria-label="태그" data-label="태그"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 11.2V5.7a1.1 1.1 0 0 1 1.1-1.1h5.5l8.1 8.1a1.6 1.6 0 0 1 0 2.3l-5.4 5.4a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8.4" cy="8.4" r="1.1"/></svg></span></a>
   <a class="tab t5" href="#contact" aria-label="문의" data-label="문의"><span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="3.2"/><path d="m4.4 7.4 7.6 5.3 7.6-5.3"/></svg></span></a>
 </nav>
+
+<!-- game episode sheet: 폴더 카드 회차 목록 (모바일 바텀시트 · PC 센터 모달) -->
+<div class="gsheet" id="gameSheet" aria-hidden="true">
+  <div class="gsheet-scrim" data-gs-close></div>
+  <div class="gsheet-panel" role="dialog" aria-modal="true" aria-labelledby="gsheetTitle" tabindex="-1">
+    <div class="gsheet-grab" aria-hidden="true"></div>
+    <div class="gsheet-head">
+      <div class="gsheet-headtxt">
+        <div class="gsheet-title" id="gsheetTitle"></div>
+        <div class="gsheet-sub" id="gsheetSub"></div>
+      </div>
+      <button class="gsheet-close" type="button" aria-label="닫기" data-gs-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="gsheet-list" id="gsheetList"></div>
+  </div>
+</div>
 
 <!-- slide-in menu drawer -->
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -1531,6 +1670,273 @@ window.IROEUM_DATES = (function () {
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(applyLatest)
         .catch(function () { /* 실패 시 정적 fallback 유지 */ });
+    }
+  })();
+
+/* ── 03 game shelf: data/games.json → 폴더 카드 + 회차 시트 ──
+     · 여러 회차(2회차 이상) 게임 = 카드 뒤 종이 두 장이 겹친 폴더 + 우상단 회차 수
+     · 클릭 → 모바일 바텀시트 / PC 센터 모달 (썸네일 + 회차명, 바깥 클릭·ESC·× 닫기)
+     · 게임이 12개 이상이면 첫 화면엔 11개 + '전체 보기 (+N)' → 나머지 펼침, 맨 끝 MORE
+     · fetch 실패 시 정적 HTML 카드 유지 (폴더 카드는 최신 회차 링크로 그대로 동작) */
+  (function () {
+    var grid = document.querySelector('.game-grid');
+    if (!grid) return;
+    var LIMIT = 11;
+    var MORE_URL = 'https://www.youtube.com/@i_roeum/streams';
+    var countEl = document.querySelector('.games-count');
+    var sheet = document.getElementById('gameSheet');
+    var listEl = document.getElementById('gsheetList');
+    var titleEl = document.getElementById('gsheetTitle');
+    var subEl = document.getElementById('gsheetSub');
+    var panel = sheet ? sheet.querySelector('.gsheet-panel') : null;
+    var GROUPS = {};
+    var openTrigger = null;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function htmlNode(str) {
+      var t = document.createElement('template');
+      t.innerHTML = String(str).trim();
+      return t.content.firstChild;
+    }
+    function ytThumb(id) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'; }
+    function thumbWrap(game, ep, src) {
+      var wrap = el('div', 'game-thumb');
+      var img = document.createElement('img');
+      img.src = src || ep.thumb || ytThumb(ep.id);
+      img.alt = game.name + ' 게임 썸네일';
+      img.width = 1280; img.height = 720;
+      img.decoding = 'async';
+      img.onerror = function () { img.onerror = null; img.src = ytThumb(ep.id); };
+      wrap.appendChild(img);
+      return wrap;
+    }
+    function tagMatches(tag, game) {
+      var t = String(tag || '').trim().toLowerCase();
+      var names = [String(game.name || '').trim().toLowerCase(), String(game.en || '').trim().toLowerCase()];
+      for (var i = 0; i < names.length; i++) {
+        var n = names[i];
+        if (!n) continue;
+        if (t === n) return true;
+        if (t.indexOf(n) === 0) {
+          var next = t.charAt(n.length);
+          if (next === '' || next === ' ' || next === '(') {
+            if (!/^\d/.test(t.slice(n.length).trim())) return true;
+          }
+        }
+      }
+      var inner = String(tag || '').match(/\([^()]+\)/g) || [];
+      for (var j = 0; j < inner.length; j++) {
+        var x = inner[j].slice(1, -1).trim().toLowerCase();
+        if (x && (x === names[0] || x === names[1])) return true;
+      }
+      return false;
+    }
+    /* 표시용 회차명: 제목의 [게임명 ...] 태그와 그 뒤 #N만 덜어 낸다 (예: '... [어 리틀 투 더 레프트 DLC]' → '... · DLC') */
+    function cleanTitle(raw, game) {
+      var s = String(raw || '');
+      var re = /\[([^\[\]]+)\]/g, m, out = '', last = 0, extra = '';
+      while ((m = re.exec(s))) {
+        if (tagMatches(m[1], game)) {
+          out += s.slice(last, m.index);
+          last = m.index + m[0].length;
+          var rest = m[1].replace(game.name, '').replace(/\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+          if (rest) extra = rest;
+          var tail = s.slice(last).match(/^\s*#\s*\d+/);
+          if (tail) last += tail[0].length;
+        }
+      }
+      out = (out + s.slice(last)).replace(/\s+/g, ' ').trim();
+      if (extra) out = out ? out + ' · ' + extra : extra;
+      return out || s;
+    }
+    function buildCard(game) {
+      var eps = game.episodes;
+      var cover = game.cover || eps[eps.length - 1].thumb;
+      var latest = eps[eps.length - 1];
+      var a = document.createElement('a');
+      a.href = latest.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      var top = el('div', 'game-top');
+      top.appendChild(el('span', 'game-name', game.name));
+      if (eps.length > 1) {
+        a.className = 'game-card folder';
+        a.setAttribute('data-game', game.id);
+        a.setAttribute('aria-haspopup', 'dialog');
+        a.setAttribute('aria-label', game.name + ' 회차 목록 열기, ' + eps.length + '회차');
+        var b2 = el('i', 'gc-back b2'); b2.setAttribute('aria-hidden', 'true');
+        var b1 = el('i', 'gc-back b1'); b1.setAttribute('aria-hidden', 'true');
+        a.appendChild(b2); a.appendChild(b1);
+        var face = el('div', 'gc-face');
+        face.appendChild(thumbWrap(game, latest, cover));
+        face.appendChild(top);
+        face.appendChild(el('div', 'game-en', game.en || ''));
+        a.appendChild(face);
+        var cnt = el('span', 'game-count', String(eps.length));
+        cnt.setAttribute('aria-hidden', 'true');
+        a.appendChild(cnt);
+      } else {
+        a.className = 'game-card';
+        a.appendChild(thumbWrap(game, latest, cover));
+        a.appendChild(top);
+        a.appendChild(el('div', 'game-en', game.en || ''));
+      }
+      return a;
+    }
+    function buildMore() {
+      return htmlNode('<a class="game-card more" href="' + MORE_URL + '" target="_blank" rel="noopener" aria-label="유튜브 다시보기 더 보기">' +
+        '<span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 7.4v9.2l7.6-4.6-7.6-4.6Z"/></svg></span>' +
+        '<span class="more-t">MORE</span>' +
+        '<span class="more-s">더 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></a>');
+    }
+    function expandRest(btn, restEls, moreEl) {
+      var h0 = grid.getBoundingClientRect().height;
+      btn.hidden = true;
+      btn.setAttribute('aria-expanded', 'true');
+      restEls.forEach(function (c) { c.hidden = false; });
+      moreEl.hidden = false;
+      var h1 = grid.getBoundingClientRect().height;
+      restEls.forEach(function (c, i) { c.style.setProperty('--rd', (i * 55) + 'ms'); c.classList.add('ex-in'); });
+      if (reduceMotion) return;
+      grid.style.height = h0 + 'px';
+      grid.style.overflow = 'hidden';
+      void grid.offsetHeight;
+      grid.style.transition = 'height 460ms cubic-bezier(.22,1,.36,1)';
+      grid.style.height = h1 + 'px';
+      window.setTimeout(function () {
+        grid.style.height = ''; grid.style.overflow = ''; grid.style.transition = '';
+      }, 520);
+      if (restEls[0] && restEls[0].focus) {
+        try { restEls[0].focus({ preventScroll: true }); } catch (err) { /* noop */ }
+      }
+    }
+    function render(games) {
+      GROUPS = {};
+      grid.textContent = '';
+      var first = games.slice(0, LIMIT);
+      var rest = games.slice(LIMIT);
+      first.forEach(function (g) { grid.appendChild(buildCard(g)); });
+      var moreEl = buildMore();
+      var restEls = [];
+      if (rest.length) {
+        var btn = el('button', 'game-card more expand');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        var ic = el('span', 'more-ic'); ic.setAttribute('aria-hidden', 'true');
+        ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>';
+        btn.appendChild(ic);
+        btn.appendChild(el('span', 'more-t', 'ALL GAMES'));
+        var ms = el('span', 'more-s', '전체 보기 ');
+        ms.appendChild(el('span', 'expand-n', '(+' + rest.length + ')'));
+        btn.appendChild(ms);
+        grid.appendChild(btn);
+        rest.forEach(function (g) {
+          var c = buildCard(g);
+          c.hidden = true;
+          grid.appendChild(c);
+          restEls.push(c);
+        });
+        moreEl.hidden = true;
+        btn.addEventListener('click', function () { expandRest(btn, restEls, moreEl); });
+      }
+      grid.appendChild(moreEl);
+      games.forEach(function (g) { GROUPS[g.id] = g; });
+      if (countEl) countEl.textContent = 'PLAYED ON CHANNEL · ' + games.length + ' GAMES';
+    }
+    function validGame(g) {
+      if (!g || typeof g.id !== 'string' || typeof g.name !== 'string' || !Array.isArray(g.episodes)) return false;
+      var ok = g.episodes.filter(function (ep) { return ep && ep.id && ep.url; });
+      if (!ok.length) return false;
+      g.episodes = ok;
+      return true;
+    }
+
+    function openSheet(gid, trigger) {
+      var g = GROUPS[gid];
+      if (!g || !sheet || !titleEl || !listEl) return;
+      openTrigger = trigger || null;
+      titleEl.textContent = g.name;
+      subEl.textContent = (g.en ? g.en + ' · ' : '') + g.episodes.length + '회차';
+      listEl.textContent = '';
+      g.episodes.forEach(function (ep, i) {
+        var row = document.createElement('a');
+        row.className = 'gs-row';
+        row.href = ep.url;
+        row.target = '_blank';
+        row.rel = 'noopener';
+        var tw = el('span', 'gs-thumb');
+        var img = document.createElement('img');
+        img.src = ep.thumb || ytThumb(ep.id);
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onerror = function () { img.onerror = null; img.src = ytThumb(ep.id); };
+        tw.appendChild(img);
+        row.appendChild(tw);
+        var txt = el('span', 'gs-txt');
+        txt.appendChild(el('span', 'gs-ep', '#' + (i + 1)));
+        txt.appendChild(el('span', 'gs-name', cleanTitle(ep.title, g)));
+        row.appendChild(txt);
+        row.appendChild(htmlNode('<svg class="gs-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>'));
+        listEl.appendChild(row);
+      });
+      sheet.classList.add('open');
+      sheet.setAttribute('aria-hidden', 'false');
+      root.classList.add('gsheet-open');
+      if (panel) window.setTimeout(function () {
+        try { panel.focus({ preventScroll: true }); } catch (err) { panel.focus(); }
+      }, 60);
+    }
+    function closeSheet(restore) {
+      if (!sheet || !sheet.classList.contains('open')) return;
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+      root.classList.remove('gsheet-open');
+      var t = openTrigger;
+      openTrigger = null;
+      if (restore !== false && t && t.focus) {
+        try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); }
+      }
+    }
+    grid.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('.game-card') : null;
+      if (!t || t.classList.contains('expand')) return;
+      var gid = t.getAttribute('data-game');
+      if (!gid || !GROUPS[gid] || GROUPS[gid].episodes.length < 2) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
+      e.preventDefault();
+      openSheet(gid, t);
+    });
+    if (sheet) {
+      sheet.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-gs-close]')) closeSheet();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!sheet.classList.contains('open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+        if (e.key !== 'Tab') return;
+        var f = sheet.querySelectorAll('a[href], button:not([disabled])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panel || document.activeElement === sheet)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+
+    if (window.fetch) {
+      fetch('data/games.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          var list = data && Array.isArray(data.games) ? data.games.filter(validGame) : [];
+          if (!list.length) return;
+          render(list);
+        })
+        .catch(function () { /* 실패 시 정적 HTML 카드 유지 */ });
     }
   })();
 
