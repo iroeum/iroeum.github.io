@@ -29,7 +29,7 @@ data/
   videos.json           02 RECENT VIDEOS — 최신 영상 3편 (YouTube RSS 자동 갱신)
   games.json            03 GAME SHELF — 게임 11종 + 회차 목록 (YouTube RSS 자동 누적)
 scripts/
-  update_videos.py      data/videos.json 갱신 + data/games.json 새 회차 누적 (하루 1회)
+  update_videos.py      data/videos.json 갱신 + data/games.json 새 회차 누적·비공개/삭제 회차 정리 (하루 1회)
 ```
 
 ## 링크

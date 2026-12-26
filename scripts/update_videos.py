@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """유튜브 채널(@i_roeum) RSS에서 최신 영상 3편을 받아 data/videos.json 을 갱신하고,
 같은 피드의 최근 15편 중 게임 도감 게임과 일치하는 새 회차를 data/games.json 에 누적한다.
+추가로, oEmbed 로 각 회차의 공개 여부를 확인해 명확히 비공개·삭제된 회차(HTTP 401/403/404)만
+도감에서 제거한다. 타임아웃·429·5xx·네트워크 오류는 그대로 유지한다.
 
 GitHub Actions(.github/workflows/update-videos.yml)에서 하루 1회 실행된다.
 표준 라이브러리만 사용한다.
@@ -13,6 +15,8 @@ import pathlib
 import re
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -32,6 +36,10 @@ NS = {
 }
 UA = "Mozilla/5.0 (compatible; iroeum-site-videos/1.0; +https://iroeum.github.io/)"
 BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
+# oEmbed 로 회차 공개 여부 확인 (API 키 불필요). 공개 200, 비공개·삭제는 보통 401/403/404
+OEMBED_URL = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+GONE_STATUSES = frozenset({401, 403, 404})
+PRUNE_DELAY = 0.2  # 회차별 확인 사이 대기(초)
 
 
 def fetch(url: str, method: str = "GET", timeout: int = 20) -> bytes:
@@ -90,6 +98,83 @@ def video_entry(when: dt.datetime, vid: str, title: str) -> dict:
     }
 
 
+def check_episode_public(video_id: str, timeout: int = 15) -> str:
+    """oEmbed 응답으로 회차 상태를 분류한다.
+    'public'(200) | 'gone'(401/403/404 — 명확한 비공개·삭제) | 'unknown'(그 외 일시 오류)."""
+    url = OEMBED_URL.format(vid=urllib.parse.quote(video_id, safe=""))
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            body = res.read()
+            return "public" if body else "unknown"
+    except urllib.error.HTTPError as exc:
+        return "gone" if exc.code in GONE_STATUSES else "unknown"
+    except Exception:  # noqa: BLE001 — 타임아웃·네트워크 오류 등은 절대 삭제 사유가 아니다
+        return "unknown"
+
+
+def prune_unavailable(data: dict, checker=None, delay: float = PRUNE_DELAY) -> bool:
+    """게임 도감 회차 중 명확히 비공개·삭제된 것만 제거한다.
+    - 'gone' 응답만 제거, 'unknown'은 유지.
+    - 200이 아닌 응답이 전체의 과반수면 YouTube 차단·이상으로 보고 삭제를 전부 보류.
+    - 회차가 전부 비면 게임 카드도 games 에서 뺀다(로그에 명시).
+    반환값: data 가 실제로 바뀌었으면 True."""
+    check = check_episode_public if checker is None else checker
+    games = data["games"]
+    ids: list[str] = []
+    seen: set[str] = set()
+    for g in games:
+        if not isinstance(g, dict) or not isinstance(g.get("episodes"), list):
+            continue
+        for ep in g["episodes"]:
+            if isinstance(ep, dict) and ep.get("id"):
+                vid = str(ep["id"])
+                if vid not in seen:
+                    seen.add(vid)
+                    ids.append(vid)
+    if not ids:
+        print("  회차 공개 여부 확인 생략 — 확인할 회차 없음")
+        return False
+    status: dict[str, str] = {}
+    for i, vid in enumerate(ids):
+        status[vid] = check(vid)
+        if delay and i < len(ids) - 1:
+            time.sleep(delay)
+    gone = {vid for vid, s in status.items() if s == "gone"}
+    failed = [vid for vid, s in status.items() if s != "public"]
+    unknown = len(failed) - len(gone)
+    print(f"  oEmbed 확인: 공개 {len(ids) - len(failed)} / 비공개·삭제 {len(gone)} / 일시 오류 {unknown} (전체 {len(ids)}회차)")
+    if len(failed) * 2 > len(ids):
+        print(f"  전체의 과반수({len(failed)}/{len(ids)})가 200이 아니어서 YouTube 차단·이상으로 간주 — 삭제 전부 보류", file=sys.stderr)
+        return False
+    if not gone:
+        print("  비공개·삭제 회차 없음 — 도감 그대로")
+        return False
+    changed = False
+    emptied: list[dict] = []
+    for g in games:
+        if not isinstance(g, dict) or not isinstance(g.get("episodes"), list):
+            continue
+        keep = []
+        for ep in g["episodes"]:
+            vid = str(ep.get("id")) if isinstance(ep, dict) and ep.get("id") else None
+            if vid in gone:
+                print(f"  - {g.get('name')} 회차 제거(비공개·삭제 응답): {vid} {ep.get('title', '')}")
+                changed = True
+            else:
+                keep.append(ep)
+        if len(keep) != len(g["episodes"]):
+            g["episodes"] = keep
+            if not keep:
+                emptied.append(g)
+    if emptied:
+        for g in emptied:
+            print(f"  - 게임 카드 제거(남은 회차 0개): {g.get('name')} ({g.get('id')})")
+        gone_ids = {id(g) for g in emptied}
+        games[:] = [g for g in games if id(g) not in gone_ids]
+    return changed
+
+
 def load_games() -> dict | None:
     if not GAMES.exists():
         return None
@@ -137,8 +222,9 @@ def match_games(title: str, games: list) -> list[dict]:
 
 
 def update_games(rows: list[tuple[dt.datetime, str, str]]) -> bool:
-    """최근 15편 중 기존 게임과 맞는 새 회차만 episodes 끝에 누적한다.
-    기존 데이터는 덮어쓰거나 지우지 않는다."""
+    """최근 15편 중 기존 게임과 맞는 새 회차만 episodes 끝에 누적하고,
+    명확히 비공개·삭제된 회차는 prune_unavailable 로 제거한다.
+    그 외 기존 데이터는 덮어쓰거나 지우지 않는다."""
     data = load_games()
     if data is None:
         print("data/games.json 없음 — 게임 회차 갱신 생략")
@@ -168,6 +254,8 @@ def update_games(rows: list[tuple[dt.datetime, str, str]]) -> bool:
             known[id(g)].add(vid)
             changed = True
             print(f"  + {g.get('name')} 회차 추가: {when.strftime('%Y-%m-%d')} {vid} {title}")
+    if prune_unavailable(data):
+        changed = True
     if not changed:
         print("변경 없음 — data/games.json 그대로")
         return False
