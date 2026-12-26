@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이로움 · 미니 다이어리 — 인디게임을 사랑하는 스트리머</title>
+<meta name="description" content="인디게임을 사랑하는 스트리머 이로움(@i_roeum)의 미니 다이어리. 최신 영상, 플레이한 인디게임 도감, X·해시태그, 문의를 한눈에.">
+<meta name="theme-color" content="#FFFAEF">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이로움">
+<meta name="application-name" content="이로움">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이로움 · 미니 다이어리">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이로움 (@i_roeum) · 미니 다이어리">
+<meta property="og:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, X, 문의">
+<meta property="og:url" content="https://harumana.github.io/i-roeum/">
+<meta property="og:image" content="https://harumana.github.io/i-roeum/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노란 병아리 캐릭터와 함께한 이로움 미니 다이어리 소개 카드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이로움 (@i_roeum) · 미니 다이어리">
+<meta name="twitter:description" content="인디게임을 사랑하는 스트리머 이로움의 미니 다이어리 — 최신 영상, 인디게임 도감, X, 문의">
+<meta name="twitter:image" content="https://harumana.github.io/i-roeum/assets/og-image.png">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face { font-family:'Pretendard'; src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations'), url('assets/fonts/PretendardVariable.woff2') format('woff2'); font-weight:45 920; font-style:normal; font-display:block; }
+@font-face { font-family:'Nanum Pen Script'; src:url('assets/fonts/NanumPenScript-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:block; }
+@font-face { font-family:'Caveat'; src:url('assets/fonts/Caveat.ttf') format('truetype'); font-weight:400 700; font-style:normal; font-display:block; }
+@font-face { font-family:'Space Mono'; src:url('assets/fonts/SpaceMono-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:block; }
+@font-face { font-family:'Space Mono'; src:url('assets/fonts/SpaceMono-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:block; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --paper:#FFFAEF;
+  --ink:#3A3226;
+  --ink-strong:#2E281D;
+  --ink-soft:#5E4F2F;
+  --muted:#918266;
+  --faint:#A8987A;
+  --line:rgba(143,126,97,.22);
+  --line-strong:rgba(143,126,97,.32);
+  --lemon:#FFE27A;
+  --lemon-soft:#FFF2C9;
+  --lemon-bg:#FFF5D6;
+  --sky:#D6EEF8;
+  --sky-soft:#EAF7FC;
+  --sky-deep:#3B7E97;
+  --gold:#B08A2E;
+  --gold-light:#C9A84A;
+  --spring-tight:cubic-bezier(.2,.9,.3,1);
+  --spring-pop:cubic-bezier(.34,1.36,.64,1);
+  --spring-panel:cubic-bezier(.22,1,.36,1);
+}
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.drawer-open { overflow:hidden; }
+body {
+  font-family:'Pretendard', 'Noto Sans CJK KR', sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(340px 300px at 96% -24px, #FFE88F 0%, rgba(255,232,143,0) 72%),
+    radial-gradient(300px 280px at -30px 30px, #CDEDF8 0%, rgba(205,237,248,0) 72%),
+    radial-gradient(460px 360px at 50% 1280px, #FFF0C4 0%, rgba(255,240,196,0) 70%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+html.drawer-open body { overflow:hidden; }
+body::before {
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:radial-gradient(rgba(58,50,38,.07) 1px, transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0, rgba(0,0,0,.55) 900px, rgba(0,0,0,.35) 2400px, rgba(0,0,0,.5) 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0, rgba(0,0,0,.55) 900px, rgba(0,0,0,.35) 2400px, rgba(0,0,0,.5) 100%);
+}
+.page { position:relative; z-index:1; width:100%; }
+a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:2px solid var(--sky-deep); outline-offset:2px; border-radius:6px; }
+
+/* ── reading progress bar ─────────────── */
+.progress { position:fixed; left:0; right:0; top:0; height:2px; z-index:70; pointer-events:none; }
+.progress i { display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg, #F6DC8A, #EBC451); border-radius:0 2px 2px 0; }
+
+/* ── top bar ──────────────────────────── */
+.topbar { padding:env(safe-area-inset-top, 0px) 22px 0; min-height:calc(46px + env(safe-area-inset-top, 0px)); display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:7px; text-decoration:none; color:inherit; }
+.brand svg { width:16px; height:16px; color:#B99A4E; flex:none; }
+.brand b { font-family:'Nanum Pen Script', cursive; font-size:24px; font-weight:400; color:#3A3226; letter-spacing:.4px; line-height:1; }
+.brand small { font-family:'Space Mono', monospace; font-size:7.5px; font-weight:700; letter-spacing:.2em; color:#B6A78A; margin-top:1px; }
+.only-pc { display:none; }
+.top-right { display:flex; align-items:center; gap:8px; }
+.bday-pill {
+  display:flex; align-items:center; gap:5px;
+  background:linear-gradient(180deg,#FFEA9B,#FFE07A);
+  color:#5D4916; border-radius:99px; padding:5.5px 11px 5.5px 9px;
+  font-size:11px; font-weight:750; letter-spacing:-.1px;
+  box-shadow:0 2px 0 rgba(183,140,30,.16), inset 0 1px 0 rgba(255,255,255,.55);
+  font-variant-numeric:tabular-nums;
+}
+.bday-pill svg { width:13px; height:13px; flex:none; }
+.bday-pill.is-today { background:linear-gradient(180deg,#FFE68C,#FFD964); }
+.menu-btn { width:34px; height:34px; margin-right:-6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border-radius:10px; transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight); }
+.menu-btn span { display:block; width:18px; height:1.6px; border-radius:2px; background:#3A3226; }
+.menu-btn:hover { background:rgba(255,255,255,.55); }
+.menu-btn:active { transform:scale(.94); }
+
+/* ── shared ───────────────────────────── */
+.sec { padding:0 34px 0 22px; }
+#about, #videos, #games, #xtags, #contact { scroll-margin-top:8px; }
+.sec-head { display:flex; align-items:baseline; gap:7px; }
+.sec-num { font-family:'Caveat', cursive; font-size:21px; color:var(--gold-light); line-height:1; }
+.sec-en { font-family:'Space Mono', monospace; font-size:10px; font-weight:700; letter-spacing:.2em; color:#8F7E61; }
+.sec-kr { font-size:10.5px; font-weight:550; color:#B6A78A; letter-spacing:.02em; }
+.sec-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.32); margin-left:4px; transform:translateY(-3px); }
+
+/* ── 01 ABOUT ME ──────────────────────── */
+.about { padding-top:6px; }
+.hero { padding-top:18px; text-align:center; position:relative; margin-right:-12px; }
+.hero-left { min-width:0; }
+.avatar-m { position:relative; width:112px; height:112px; margin:0 auto; transition:transform 260ms var(--spring-tight); }
+.tape {
+  position:absolute; top:-11px; left:50%; width:88px; height:20px;
+  transform:translateX(-50%) rotate(-2.4deg); border-radius:3px; z-index:3;
+  background:repeating-linear-gradient(90deg, #FFE27A 0 9px, #FFF2BC 9px 18px);
+  box-shadow:0 2px 4px rgba(120,90,20,.14);
+}
+.avatar-ring {
+  width:112px; height:112px; border-radius:50%; padding:4px; background:#fff;
+  box-shadow:0 0 0 4px #D6EEF8, 0 14px 24px -12px rgba(63,137,167,.5);
+}
+.avatar-ring img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+.avatar-badge {
+  position:absolute; right:-3px; bottom:-1px; width:32px; height:32px; border-radius:50%;
+  background:#FFE27A; border:2.5px solid #fff; color:#6B5214;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 5px 10px -4px rgba(150,110,20,.45);
+}
+.avatar-badge svg { width:16px; height:16px; }
+.spark { position:absolute; color:#FFD453; pointer-events:none; }
+.spark.s1 { width:17px; height:17px; left:46px; top:72px; transform:rotate(12deg); }
+.spark.s2 { width:12px; height:12px; right:54px; top:86px; color:#9AD6EC; transform:rotate(-10deg); }
+.spark.s3 { width:10px; height:10px; right:96px; top:152px; color:#FFCE4F; opacity:.85; }
+.hello { margin-top:16px; font-family:'Caveat', cursive; font-size:22px; color:#B6A78A; line-height:1; }
+.name { margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:54px; font-weight:400; line-height:.95; color:var(--ink-strong); letter-spacing:1px; }
+.handle { margin-top:7px; font-family:'Space Mono', monospace; font-size:10.5px; color:#A3957C; letter-spacing:.06em; }
+.intro { margin-top:14px; font-size:16.5px; font-weight:780; letter-spacing:-.35px; color:var(--ink); line-height:1.3; }
+.intro-sub { margin-top:4px; font-size:12px; font-weight:550; color:#918266; letter-spacing:-.05px; }
+.note { display:inline-block; margin-top:7px; font-family:'Nanum Pen Script', cursive; font-size:17px; color:var(--gold); transform:rotate(-1.2deg); }
+
+.ch-row { margin-top:15px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.ch-line { display:flex; justify-content:center; align-items:center; gap:6px; }
+.ch-btn {
+  display:inline-flex; align-items:center; gap:5px; height:38px; padding:0 10px;
+  border:1.2px solid #E7D6A8; border-radius:999px; background:#FFFDF6;
+  color:var(--ink-soft); font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.1em;
+  text-decoration:none; white-space:nowrap;
+  box-shadow:0 4px 10px -8px rgba(150,110,20,.55), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight);
+}
+.ch-btn svg { width:13px; height:13px; flex:none; }
+.ch-btn:active { transform:scale(.97); }
+.ch-btn:hover { background:#FFF8E0; }
+
+.stats { margin-top:11px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 6px; font-size:10.5px; font-weight:560; color:#9C8D70; font-variant-numeric:tabular-nums; }
+.stats b { font-weight:760; color:#6E5F42; }
+.stats .dot { width:2.5px; height:2.5px; border-radius:50%; background:#CDBFA2; }
+
+.polaroid { display:none; }
+
+/* ── BIOGRAPHY ────────────────────────── */
+.bio { padding-top:24px; }
+.bio-head { display:flex; align-items:baseline; gap:8px; }
+.bio-script { font-family:'Caveat', cursive; font-size:26px; color:#B6A78A; line-height:1; }
+.bio-en { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.18em; color:#A8987A; }
+.bio-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.3); margin-left:4px; transform:translateY(-4px); }
+.bio-grid { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; row-gap:14px; }
+.bio-cell { padding-bottom:6px; border-bottom:1px solid var(--line); min-width:0; }
+.bio-cell.wide { grid-column:1 / -1; }
+.bio-k { display:block; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.1em; color:#A8987A; }
+.bio-v { display:block; margin-top:3px; font-family:'Nanum Pen Script', cursive; font-size:20px; line-height:1.15; color:var(--ink-strong); letter-spacing:.2px; }
+.bio-v small { font-family:'Pretendard', sans-serif; font-size:10.5px; font-weight:600; color:#9C8D70; margin-left:5px; letter-spacing:0; }
+.bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
+.bio-v a:hover { color:var(--gold); }
+
+/* ── 02 RECENT VIDEOS ─────────────────── */
+.videos { padding-top:28px; }
+.vid-list { margin-top:4px; }
+.vid { display:block; text-decoration:none; color:inherit; margin-top:15px; }
+.vid-thumb { position:relative; width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#F0E7CF; box-shadow:0 16px 28px -22px rgba(120,90,20,.55); transition:transform 220ms var(--spring-tight), box-shadow 220ms var(--spring-tight); }
+.vid-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.vid-dur { position:absolute; right:10px; bottom:10px; background:rgba(30,24,12,.62); color:#fff; font-family:'Space Mono', monospace; font-size:9.5px; padding:3px 7px; border-radius:7px; letter-spacing:.02em; }
+.vid-meta { display:flex; align-items:center; gap:7px; margin-top:11px; font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; letter-spacing:.04em; }
+.vid-meta .pt { width:3px; height:3px; border-radius:50%; background:#CDBFA2; }
+.vid-title { margin-top:6px; font-size:14.5px; font-weight:660; line-height:1.55; letter-spacing:-.2px; color:var(--ink-strong); word-break:keep-all; }
+.vid + .vid { padding-top:15px; border-top:1.5px dotted rgba(143,126,97,.26); }
+.vid-go { display:none; }
+.vid:active .vid-thumb { transform:scale(.985); }
+.show-all {
+  margin-top:22px; display:flex; align-items:center; justify-content:center; gap:8px; height:44px;
+  border:1.2px solid #E3D3A9; border-radius:999px; background:#FFFDF6;
+  font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.2em; color:var(--ink-soft); text-decoration:none;
+  box-shadow:0 4px 10px -8px rgba(150,110,20,.5);
+  transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight);
+}
+.show-all svg { width:8px; height:8px; }
+.show-all:active { transform:scale(.97); }
+.show-all:hover { background:#FFF8E0; }
+
+/* ── 03 GAME SHELF ────────────────────── */
+.games {
+  margin-top:30px; padding:30px 0 34px;
+  background-color:#FFF5D6;
+  background-image:linear-gradient(rgba(160,130,50,.085) 1px, transparent 1px), linear-gradient(90deg, rgba(160,130,50,.085) 1px, transparent 1px);
+  background-size:24px 24px;
+  border-top:1.5px dotted rgba(143,126,97,.34);
+  border-bottom:1.5px dotted rgba(143,126,97,.34);
+}
+.games-head { text-align:center; padding:0 22px; }
+.games-script { display:inline-block; font-family:'Caveat', cursive; font-size:40px; color:var(--gold); line-height:.9; transform:rotate(-1.5deg); }
+.games-kr { margin-top:7px; font-size:12.5px; font-weight:720; color:#8F7E61; letter-spacing:.05em; }
+.games-count { margin-top:3px; font-family:'Space Mono', monospace; font-size:8.5px; letter-spacing:.22em; color:#B9A87E; }
+.game-grid { margin-top:18px; padding:0 34px 0 16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.game-card { background:#fff; border-radius:18px; padding:5px 5px 9px; box-shadow:0 10px 20px -16px rgba(150,110,30,.5); text-decoration:none; color:inherit; display:block; min-width:0; transition:transform 260ms var(--spring-pop), box-shadow 260ms var(--spring-tight); }
+.game-card:active { transform:scale(.97); }
+.game-thumb { aspect-ratio:16/9; border-radius:13px; overflow:hidden; background:#F1E8D0; }
+.game-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 420ms var(--spring-tight); }
+.game-top { margin-top:8px; padding:0 4px; display:flex; align-items:baseline; justify-content:space-between; gap:4px; }
+.game-name { font-size:12.5px; font-weight:740; letter-spacing:-.25px; color:var(--ink-strong); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.game-date { flex:none; font-family:'Space Mono', monospace; font-size:7.5px; color:#B9A87E; white-space:nowrap; }
+.game-en { margin-top:2px; padding:0 4px; font-family:'Space Mono', monospace; font-size:7.6px; color:#A8987A; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.game-card.soon { background:rgba(255,255,255,.6); box-shadow:none; border:1.5px dashed #DCC78E; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; text-align:center; }
+.soon-ic { width:34px; height:34px; border-radius:50%; background:#FFFDF6; display:flex; align-items:center; justify-content:center; color:var(--gold-light); box-shadow:0 4px 10px -8px rgba(150,110,30,.5); }
+.soon-ic svg { width:15px; height:15px; }
+.soon-t { font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:.22em; color:#A8987A; }
+.soon-s { font-family:'Nanum Pen Script', cursive; font-size:18px; color:#B9A87E; line-height:1; }
+
+/* ── 04 X & TAGS ──────────────────────── */
+.xtags { padding-top:30px; }
+.x-card { margin-top:14px; background:#fff; border-radius:24px; padding:15px 15px 7px; box-shadow:0 16px 30px -24px rgba(151,118,42,.45); }
+.x-top { display:flex; align-items:center; gap:10px; }
+.x-tile { width:36px; height:36px; border-radius:12px; background:#F4F7FA; display:flex; align-items:center; justify-content:center; color:#2E2A24; flex:none; }
+.x-tile svg { width:15px; height:15px; }
+.x-id { flex:1; min-width:0; }
+.x-id .n { font-size:13.5px; font-weight:760; color:var(--ink-strong); letter-spacing:-.2px; }
+.x-handle { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:400; color:#A8987A; }
+.x-id .h { font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; }
+.follow-btn { display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 12px; border-radius:999px; background:#3A3226; color:#FFF7E0; font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; letter-spacing:.12em; text-decoration:none; white-space:nowrap; transition:transform 140ms var(--spring-tight); }
+.follow-btn:active { transform:scale(.97); }
+.x-poll { margin-top:9px; font-size:10.5px; color:#A8987A; font-variant-numeric:tabular-nums; }
+.x-poll b { color:#6E5F42; font-weight:700; }
+.x-post { margin-top:12px; padding-top:11px; border-top:1.5px dotted rgba(143,126,97,.26); }
+.x-post .t { font-size:13px; font-weight:520; line-height:1.55; color:var(--ink); letter-spacing:-.1px; }
+.x-post .m { margin-top:5px; font-family:'Space Mono', monospace; font-size:8.5px; color:#B6A78A; letter-spacing:.04em; }
+
+.tags { margin-top:22px; }
+.tags-head { display:flex; align-items:baseline; gap:8px; }
+.tags-en { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.2em; color:#8F7E61; }
+.tags-kr { font-size:10px; color:#B6A78A; }
+.tags-rule { flex:1; height:0; border-top:1.5px dotted rgba(143,126,97,.3); margin-left:4px; transform:translateY(-3px); }
+.tag-grid { margin-top:12px; display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
+.tag-cell { padding:9px 0 8px; border-bottom:1px solid var(--line); min-width:0; }
+.tag-k { display:block; font-size:9.5px; font-weight:560; color:#A8987A; letter-spacing:.02em; }
+.tag-v { display:block; margin-top:2px; font-family:'Nanum Pen Script', cursive; font-size:18.5px; line-height:1.35; color:var(--ink); }
+.tag-v .nt { display:inline-block; white-space:nowrap; }
+.tag-note { margin-top:10px; font-size:9.5px; color:#B6A78A; line-height:1.55; word-break:keep-all; }
+
+/* ── 05 CONTACT ───────────────────────── */
+.contact { padding-top:28px; }
+.contact-txt { margin-top:12px; font-size:13px; font-weight:480; line-height:1.65; color:#6E5F42; letter-spacing:-.1px; }
+.mail-btn {
+  margin-top:14px; display:flex; align-items:center; justify-content:center; gap:9px; height:50px;
+  border-radius:16px; background:#FFF6D6; text-decoration:none; color:var(--ink-strong);
+  font-size:14.5px; font-weight:720; letter-spacing:-.1px;
+  box-shadow:0 12px 22px -18px rgba(151,118,42,.55), inset 0 0 0 1.2px #EFDFB3;
+  transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight);
+}
+.mail-btn svg { width:17px; height:17px; color:#96741F; flex:none; }
+.mail-btn:active { transform:scale(.97); }
+.mail-btn:hover { background:#FFF0C2; }
+.contact-note { margin-top:9px; text-align:center; font-size:10px; color:#B6A78A; word-break:keep-all; }
+
+/* ── 06 FOOTER ────────────────────────── */
+.foot { margin-top:32px; padding:26px 34px 24px 22px; background:linear-gradient(180deg, #FFF4CF 0%, #FFEFC0 100%); border-top:1.5px dotted rgba(143,126,97,.34); }
+.fg + .fg { margin-top:20px; }
+.fg-title { font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:.22em; color:#A8987A; margin-bottom:9px; }
+.fg-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.fg-list li { display:flex; align-items:flex-start; gap:7px; font-size:12px; line-height:1.35; color:var(--ink-soft); }
+.fg-list li svg { width:13px; height:13px; color:#B08A2E; flex:none; margin-top:2px; }
+.fg-list a { color:var(--ink-soft); text-decoration:none; }
+.fg-list a:hover { color:#2E281D; }
+.fg-list .sub { margin-left:5px; font-family:'Space Mono', monospace; font-size:8.5px; color:#B6A78A; letter-spacing:.02em; }
+.fg-list .plain { color:var(--ink-soft); }
+.nav-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px 16px; }
+.nav-list a { font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--ink-soft); text-decoration:none; }
+.nav-list a::before { content:'— '; color:var(--gold-light); }
+.foot-note { margin-top:8px; font-size:10px; color:#A8987A; line-height:1.5; word-break:keep-all; }
+.colophon { margin-top:22px; padding-top:14px; border-top:1px solid rgba(143,126,97,.2); text-align:center; font-family:'Space Mono', monospace; font-size:8px; letter-spacing:.16em; color:#B6A78A; }
+.colophon b { display:block; font-family:'Nanum Pen Script', cursive; font-size:19px; font-weight:400; color:#8F7E61; letter-spacing:.5px; margin-bottom:5px; }
+
+/* ── right-edge paper index tabs (mobile) ─
+   호보니치·미도리 종이 견출지: 얇고 납작한 직사각, 뮤트한 종이 파스텔, 헤어라인만. */
+.tabs { position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+.tab {
+  display:flex; align-items:center; justify-content:center;
+  width:19px; height:48px; padding:0;
+  border-radius:4px 0 0 4px;
+  writing-mode:vertical-rl;
+  font-family:'Pretendard', sans-serif;
+  font-size:9px; font-weight:500; letter-spacing:.16em; line-height:1;
+  text-decoration:none; white-space:nowrap;
+  color:var(--tab-ink); background:var(--tab-bg);
+  border:1px solid rgba(143,126,97,.24); border-right:0;
+  box-shadow:-1px 1px 2px rgba(120,90,20,.08);
+  transition:width 300ms var(--spring-pop), color 180ms var(--spring-tight), background-color 180ms var(--spring-tight);
+}
+.tab.t1 { --tab-bg:#F6E8BC; --tab-bg-on:#F0DA98; --tab-ink:#6A5724; --tab-ink-on:#46380F; }
+.tab.t2 { --tab-bg:#D9E5E9; --tab-bg-on:#C6D9E0; --tab-ink:#47646F; --tab-ink-on:#24434D; }
+.tab.t3 { --tab-bg:#DFE7D2; --tab-bg-on:#CBDAB9; --tab-ink:#54663E; --tab-ink-on:#32441F; }
+.tab.t4 { --tab-bg:#E6E0ED; --tab-bg-on:#D7CFE4; --tab-ink:#5F537B; --tab-ink-on:#3D315A; }
+.tab.t5 { --tab-bg:#F4E2D4; --tab-bg-on:#ECD2BF; --tab-ink:#7C5439; --tab-ink-on:#59341A; }
+.tab.active { width:26px; font-weight:650; color:var(--tab-ink-on); background:var(--tab-bg-on); }
+.tab:active { transform:scale(.97); }
+@media (hover:hover) and (pointer:fine) {
+  .tab:hover:not(.active) { color:var(--tab-ink-on); }
+}
+
+/* ── slide-in menu drawer ─────────────── */
+.drawer { position:fixed; inset:0; z-index:90; visibility:hidden; transition:visibility 0s linear 300ms; }
+.drawer.open { visibility:visible; transition:visibility 0s; }
+.drawer-scrim { position:absolute; inset:0; background:rgba(46,40,29,.34); opacity:0; transition:opacity 220ms var(--spring-tight); }
+.drawer.open .drawer-scrim { opacity:1; }
+.drawer-panel {
+  position:absolute; top:0; right:0; bottom:0; width:min(320px, 86vw);
+  padding:calc(16px + env(safe-area-inset-top, 0px)) 18px calc(22px + env(safe-area-inset-bottom, 0px)) 20px;
+  background:
+    radial-gradient(240px 220px at 100% 0, #FFE88F 0%, rgba(255,232,143,0) 72%),
+    radial-gradient(220px 220px at 0 100%, #CDEDF8 0%, rgba(205,237,248,0) 72%),
+    radial-gradient(rgba(58,50,38,.06) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--paper);
+  border-left:1px solid var(--line);
+  box-shadow:-24px 0 44px -30px rgba(90,70,20,.6);
+  transform:translateX(102%);
+  transition:transform 280ms var(--spring-panel);
+  overflow-y:auto; overscroll-behavior:contain;
+  display:flex; flex-direction:column;
+}
+.drawer.open .drawer-panel { transform:none; }
+.drawer-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1.5px dotted rgba(143,126,97,.32); }
+.drawer-title { font-family:'Space Mono', monospace; font-size:10px; font-weight:700; letter-spacing:.24em; color:#8F7E61; display:flex; align-items:baseline; gap:7px; }
+.drawer-title span { font-family:'Pretendard', sans-serif; font-size:11px; font-weight:600; letter-spacing:.02em; color:#B6A78A; }
+.drawer-close { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#FFFDF6; border:1.2px solid #E7D6A8; color:var(--ink-strong); box-shadow:0 4px 10px -8px rgba(150,110,20,.55); transition:transform 140ms var(--spring-tight), background-color 140ms var(--spring-tight); }
+.drawer-close svg { width:15px; height:15px; }
+.drawer-close:hover { background:#FFF5D6; }
+.drawer-close:active { transform:scale(.94); }
+.drawer-nav { display:flex; flex-direction:column; margin-top:6px; }
+.d-item { display:flex; align-items:center; gap:9px; padding:11px 4px; text-decoration:none; color:var(--ink-strong); border-bottom:1px dotted rgba(143,126,97,.24); transition:background-color 140ms var(--spring-tight); }
+.d-item:hover { background:rgba(255,255,255,.55); }
+.d-item:active { background:rgba(255,244,207,.8); }
+.d-pill { flex:none; width:4px; height:22px; border-radius:2px; }
+.d-pill.p1 { background:#EBCF7C; } .d-pill.p2 { background:#B4CFD8; } .d-pill.p3 { background:#BFD1A9; } .d-pill.p4 { background:#CCC1DE; } .d-pill.p5 { background:#E6C4AA; }
+.d-num { font-family:'Space Mono', monospace; font-size:9px; font-weight:700; color:#B6A78A; letter-spacing:.04em; margin-top:6px; }
+.d-kr { font-family:'Nanum Pen Script', cursive; font-size:23px; line-height:1; color:var(--ink-strong); }
+.d-en { margin-left:auto; margin-top:5px; font-family:'Space Mono', monospace; font-size:7.5px; font-weight:700; letter-spacing:.16em; color:#A8987A; }
+.drawer-sub { margin-top:18px; font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:.22em; color:#8F7E61; display:flex; align-items:baseline; gap:6px; }
+.drawer-sub span { font-family:'Pretendard', sans-serif; font-size:10px; font-weight:600; letter-spacing:0; color:#B6A78A; }
+.drawer-ch { margin-top:8px; display:flex; flex-direction:column; }
+.drawer-ch a { display:flex; align-items:center; gap:9px; min-height:42px; padding:8px 4px; border-bottom:1px dotted rgba(143,126,97,.24); text-decoration:none; color:var(--ink-soft); font-size:13px; font-weight:600; letter-spacing:-.1px; transition:background-color 140ms var(--spring-tight); }
+.drawer-ch a:hover { background:rgba(255,255,255,.55); }
+.drawer-ch a .ic { width:15px; height:15px; color:#B08A2E; flex:none; }
+.drawer-ch a .go { width:11px; height:11px; margin-left:auto; color:#B6A78A; flex:none; }
+
+/* ── scroll reveal (subtle, one-shot) ─── */
+.reveal { opacity:0; transform:translate3d(0, 12px, 0); transition:opacity 520ms var(--spring-tight) var(--rd, 0ms), transform 560ms var(--spring-tight) var(--rd, 0ms); }
+.reveal.in { opacity:1; transform:none; }
+
+/* ═══════════ DESKTOP ≥ 768px ═══════════ */
+@media (min-width: 768px) {
+  .only-pc { display:inline; }
+  .only-m { display:none; }
+  body {
+    background:
+      radial-gradient(460px 420px at 92% -60px, #FFE88F 0%, rgba(255,232,143,0) 72%),
+      radial-gradient(420px 420px at -60px 40px, #CDEDF8 0%, rgba(205,237,248,0) 72%),
+      radial-gradient(560px 460px at 50% 1250px, #FFF0C4 0%, rgba(255,240,196,0) 70%),
+      var(--paper);
+  }
+  body::before {
+    background-image:radial-gradient(rgba(58,50,38,.065) 1px, transparent 1.2px);
+    background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0, rgba(0,0,0,.55) 1000px, rgba(0,0,0,.3) 2600px, rgba(0,0,0,.45) 100%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.9) 0, rgba(0,0,0,.55) 1000px, rgba(0,0,0,.3) 2600px, rgba(0,0,0,.45) 100%);
+  }
+
+  /* top bar */
+  .topbar { padding:env(safe-area-inset-top, 0px) clamp(44px, 4.4vw, 56px) 0; min-height:calc(66px + env(safe-area-inset-top, 0px)); }
+  .brand { gap:9px; }
+  .brand svg { width:19px; height:19px; }
+  .brand b { font-size:30px; letter-spacing:.5px; }
+  .brand small { font-size:8px; letter-spacing:.22em; margin-top:2px; }
+  .top-right { gap:12px; }
+  .bday-pill { gap:6px; padding:7px 14px 7px 11px; font-size:12px; }
+  .bday-pill svg { width:14px; height:14px; }
+  .menu-btn { width:34px; height:32px; margin-right:-8px; }
+  .menu-btn span { width:20px; }
+
+  /* layout wrappers */
+  .sec { padding-left:0; padding-right:0; }
+  .wrap { width:100%; max-width:1280px; margin-left:auto; margin-right:auto; padding-left:clamp(44px, 4.4vw, 56px); padding-right:clamp(44px, 4.4vw, 56px); }
+  #about, #videos, #games, #xtags, #contact { scroll-margin-top:12px; }
+  .sec-head { gap:9px; }
+  .sec-num { font-size:25px; }
+  .sec-en { font-size:11px; letter-spacing:.22em; }
+  .sec-kr { font-size:11.5px; }
+  .sec-rule { margin-left:6px; }
+
+  /* 01 about + hero */
+  .about { padding-top:0; }
+  .hero { display:grid; grid-template-columns:minmax(0, 1fr) clamp(260px, 31vw, 372px); gap:clamp(28px, 4.7vw, 60px); align-items:center; padding-top:24px; text-align:left; margin-right:0; }
+  .avatar-m { display:none; }
+  .spark.s1, .spark.s2, .spark.s3 { display:none; }
+  .hello { margin-top:22px; font-size:30px; }
+  .name { margin-top:4px; font-size:80px; letter-spacing:1.5px; }
+  .handle { margin-top:10px; font-size:12px; }
+  .intro { margin-top:20px; font-size:21px; letter-spacing:-.45px; }
+  .intro-sub { margin-top:5px; font-size:13.5px; }
+  .note { margin-top:9px; font-size:20px; }
+  .ch-row { margin-top:22px; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:8px; }
+  .ch-line { display:contents; }
+  .ch-btn { height:42px; padding:0 clamp(11px, 1.2vw, 15px); gap:6px; font-size:clamp(8.5px, .75vw, 9.5px); letter-spacing:.12em; }
+  .ch-btn svg { width:15px; height:15px; }
+  .stats { margin-top:14px; justify-content:flex-start; gap:4px 8px; font-size:11.5px; }
+  .stats .dot { width:3px; height:3px; }
+
+  .polaroid {
+    display:block; position:relative; justify-self:end; width:100%; max-width:372px;
+    background:#fff; border-radius:10px; padding:14px 14px 52px;
+    transform:rotate(2deg);
+    box-shadow:0 26px 44px -28px rgba(140,105,25,.55), 0 2px 0 rgba(255,255,255,.9);
+    transition:transform 340ms var(--spring-tight);
+    will-change:transform;
+  }
+  .polaroid .p-tape {
+    position:absolute; top:-13px; left:50%; width:116px; height:26px;
+    transform:translateX(-50%) rotate(-2.6deg); border-radius:3px; z-index:3;
+    background:repeating-linear-gradient(90deg, #FFE27A 0 11px, #FFF2BC 11px 22px);
+    box-shadow:0 2px 5px rgba(120,90,20,.16);
+  }
+  .polaroid .p-img { width:100%; aspect-ratio:1/1; border-radius:6px; overflow:hidden; background:#D6EEF8; }
+  .polaroid .p-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .polaroid .p-cap { position:absolute; left:0; right:0; bottom:10px; text-align:center; font-family:'Caveat', cursive; font-size:27px; color:var(--gold); line-height:1; }
+  .polaroid .spark { position:absolute; color:#FFD453; }
+  .polaroid .spark.p1 { width:20px; height:20px; right:-12px; top:-10px; transform:rotate(12deg); }
+  .polaroid .spark.p2 { width:14px; height:14px; left:-14px; bottom:70px; color:#9AD6EC; transform:rotate(-10deg); }
+
+  /* biography */
+  .bio { padding-top:34px; }
+  .bio-head { gap:10px; }
+  .bio-script { font-size:34px; }
+  .bio-en { font-size:10.5px; letter-spacing:.2em; }
+  .bio-rule { margin-left:6px; }
+  .bio-grid { margin-top:16px; grid-template-columns:repeat(3, 1fr); column-gap:30px; row-gap:16px; }
+  .bio-cell { padding-bottom:7px; }
+  .bio-cell.wide { grid-column:span 2; }
+  .bio-k { font-size:9px; }
+  .bio-v { margin-top:3px; font-size:23px; }
+  .bio-v small { font-size:11px; margin-left:6px; }
+
+  /* 02 recent videos */
+  .videos { padding-top:50px; }
+  .vid-list { margin-top:10px; }
+  .vid { display:flex; align-items:center; gap:clamp(24px, 4vw, 52px); margin-top:0; padding:26px 0; border-top:1.5px dotted rgba(143,126,97,.26); }
+  .vid + .vid { padding-top:26px; }
+  .vid:last-child { border-bottom:1.5px dotted rgba(143,126,97,.26); }
+  .vid.flip { flex-direction:row-reverse; }
+  .vid-thumb { flex:none; width:clamp(280px, 35vw, 452px); border-radius:20px; box-shadow:0 20px 32px -24px rgba(120,90,20,.55); }
+  .vid-info { flex:1; min-width:0; }
+  .vid-meta { margin-top:0; gap:8px; font-size:10px; letter-spacing:.06em; }
+  .vid-dur { right:12px; bottom:12px; font-size:10.5px; padding:4px 8px; border-radius:8px; }
+  .vid-title { margin-top:10px; font-size:clamp(17px, 1.56vw, 20px); font-weight:670; line-height:1.5; letter-spacing:-.4px; }
+  .vid-go { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--sky-deep); }
+  .vid-go svg { width:11px; height:11px; transition:transform 200ms var(--spring-tight); }
+  .show-all { margin-top:26px; display:inline-flex; padding:0 22px; }
+
+  /* 03 game shelf */
+  .games { margin-top:44px; padding:44px 0 50px; background-size:26px 26px; }
+  .games-script { font-size:50px; }
+  .games-kr { margin-top:8px; font-size:13.5px; letter-spacing:.06em; }
+  .games-count { margin-top:4px; font-size:9px; letter-spacing:.24em; }
+  .game-grid { margin-top:24px; padding:0 clamp(44px, 4.4vw, 56px); grid-template-columns:repeat(6, 1fr); gap:18px; }
+  .game-card { padding:6px 6px 10px; }
+
+  /* 04 x & tags */
+  .xtags { padding-top:48px; }
+  .xtags-grid { margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 3.4vw, 44px); align-items:start; }
+  .x-card { border-radius:26px; padding:20px 20px 10px; box-shadow:0 18px 32px -26px rgba(151,118,42,.45); }
+  .x-top { gap:12px; }
+  .x-tile { width:42px; height:42px; border-radius:14px; }
+  .x-tile svg { width:17px; height:17px; }
+  .x-id .n { font-size:15px; font-weight:770; }
+  .x-handle { font-size:10px; }
+  .x-id .h { font-size:10px; }
+  .follow-btn { height:36px; padding:0 16px; font-size:9px; letter-spacing:.14em; }
+  .x-poll { margin-top:11px; font-size:11.5px; }
+  .x-post { margin-top:14px; padding-top:13px; }
+  .x-post .t { font-size:14.5px; letter-spacing:-.15px; }
+  .x-post .m { margin-top:6px; font-size:9px; }
+  .tags { margin-top:0; padding-top:2px; }
+  .tags-head { gap:9px; }
+  .tags-en { font-size:10.5px; }
+  .tags-kr { font-size:11px; }
+  .tags-rule { margin-left:6px; }
+  .tag-grid { margin-top:14px; column-gap:26px; }
+  .tag-cell { padding:12px 0 10px; }
+  .tag-k { font-size:10px; }
+  .tag-v { margin-top:3px; font-size:22px; line-height:1.3; }
+  .tag-note { margin-top:12px; font-size:10.5px; }
+
+  /* 05 contact */
+  .contact { padding-top:46px; text-align:center; }
+  .contact .sec-head { justify-content:center; }
+  .contact .sec-rule { flex:none; width:clamp(48px, 9.4vw, 120px); }
+  .contact-txt { margin-top:14px; font-size:14.5px; }
+  .mail-btn { margin-top:16px; display:inline-flex; height:54px; padding:0 clamp(20px, 2.4vw, 30px); border-radius:18px; font-size:16px; }
+  .mail-btn svg { width:18px; height:18px; }
+  .contact-note { margin-top:10px; font-size:10.5px; }
+
+  /* 06 footer */
+  .foot { margin-top:44px; padding:44px clamp(44px, 4.4vw, 56px) 30px; }
+  .foot-cols { max-width:1168px; margin:0 auto; display:grid; grid-template-columns:0.8fr 1.1fr 1.1fr; gap:clamp(24px, 3.5vw, 48px); }
+  .fg + .fg { margin-top:0; }
+  .fg-title { font-size:10px; letter-spacing:.24em; margin-bottom:14px; }
+  .fg-list { gap:10px; }
+  .fg-list li { gap:8px; font-size:13px; }
+  .fg-list li svg { width:15px; height:15px; }
+  .fg-list .sub { margin-left:6px; font-size:9px; }
+  .nav-list { flex-direction:column; gap:10px; }
+  .nav-list a { font-size:10.5px; letter-spacing:.16em; }
+  .nav-list a:hover { color:#2E281D; }
+  .foot-note { margin-top:12px; font-size:10.5px; }
+  .colophon { max-width:1168px; margin:34px auto 0; padding-top:18px; font-size:8.5px; letter-spacing:.18em; }
+  .colophon b { font-size:22px; letter-spacing:.6px; margin-bottom:6px; }
+
+  /* paper index tabs (desktop) */
+  .tabs { gap:6px; }
+  .tab { width:23px; height:58px; border-radius:5px 0 0 5px; font-size:10px; letter-spacing:.18em; }
+  .tab.active { width:30px; }
+
+  /* drawer on desktop */
+  .drawer-panel { width:340px; padding-top:calc(22px + env(safe-area-inset-top, 0px)); }
+
+  /* hover details (fine pointer only) */
+  @media (hover:hover) and (pointer:fine) {
+    .game-card:hover { transform:translateY(-4px) scale(1.02); box-shadow:0 18px 28px -18px rgba(150,110,30,.55); }
+    .game-card:hover .game-thumb img { transform:scale(1.06); }
+    .game-card:active { transform:translateY(-1px) scale(.98); }
+    .vid:hover .vid-thumb { transform:translateY(-3px); box-shadow:0 22px 34px -22px rgba(120,90,20,.55); }
+    .vid:hover .vid-go svg { transform:translate(2px, -2px); }
+    .vid:hover .vid-title { color:#1F1A11; }
+    .show-all:hover { background:#FFF8E0; }
+  }
+}
+
+/* tablet tuning */
+@media (min-width: 768px) and (max-width: 899px) {
+  .tag-grid { grid-template-columns:1fr; }
+  .ch-row { flex-direction:column; align-items:flex-start; gap:8px; }
+  .ch-line { display:flex; justify-content:flex-start; gap:8px; }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  .game-grid { grid-template-columns:repeat(3, 1fr); }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .game-grid { grid-template-columns:repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0ms !important; }
+  .reveal { opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="page">
+
+  <!-- top bar -->
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="이로움 미니 다이어리 — 맨 위로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+      <b>이로움</b>
+      <small>MINI DIARY<span class="only-pc"> · I_ROEUM</span></small>
+    </a>
+    <div class="top-right">
+      <div class="bday-pill" role="note" aria-label="생일 12월 26일">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
+        <span id="bdayText">생일 · 12.26</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══ 01 · ABOUT ME + BIOGRAPHY ══ -->
+  <section class="about sec wrap" id="about">
+    <div class="sec-head">
+      <span class="sec-num">01</span><span class="sec-en">ABOUT ME</span><span class="sec-kr">소개</span><i class="sec-rule"></i>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <div class="avatar-m">
+          <div class="tape"></div>
+          <div class="avatar-ring"><img src="assets/avatar.jpg" alt="이로움 프로필 이미지 — 노란 병아리 캐릭터" width="112" height="112"></div>
+          <div class="avatar-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
+          </div>
+        </div>
+        <div class="hello">Hello, I'm</div>
+        <h1 class="name">이로움</h1>
+        <div class="handle">@i_roeum</div>
+        <p class="intro">인디게임을 사랑합니다</p>
+        <p class="intro-sub">힐링 · 비주얼 노벨 · 스토리 · 퍼즐 게임 등등</p>
+        <div><span class="note">“모두에게 이로운 방송을 꿈꿉니다”</span></div>
+
+        <div class="ch-row">
+          <div class="ch-line">
+            <a class="ch-btn" href="https://www.youtube.com/@i_roeum" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>
+              YOUTUBE
+            </a>
+            <a class="ch-btn" href="https://chzzk.naver.com/c4a6aa20400241ab474f1c2d9e50bf6f" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><path d="M15.2 9.3a4.4 4.4 0 1 0 0 5.4"/></svg>
+              CHZZK
+            </a>
+            <a class="ch-btn" href="https://x.com/i_roeum" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg>
+              X
+            </a>
+          </div>
+          <div class="ch-line">
+            <a class="ch-btn" href="https://toon.at/donate/i_roeum" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.6-4.6-7.6-10.1a4.2 4.2 0 0 1 7.6-2.4 4.2 4.2 0 0 1 7.6 2.4c0 5.5-7.6 10.1-7.6 10.1Z"/></svg>
+              TOONATION
+            </a>
+            <a class="ch-btn" href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-5"/></svg>
+              FAN CAFE
+            </a>
+          </div>
+        </div>
+
+        <div class="stats">
+          <span>YouTube <b data-count="634">634</b> 구독자</span><i class="dot" aria-hidden="true"></i>
+          <span><b data-count="521">521</b> 영상</span><i class="dot" aria-hidden="true"></i>
+          <span>Chzzk <b data-count="151">151</b></span><i class="dot" aria-hidden="true"></i>
+          <span>X <b data-count="206">206</b></span>
+        </div>
+      </div>
+
+      <div class="polaroid">
+        <div class="p-tape"></div>
+        <div class="p-img"><img src="assets/avatar.jpg" alt="이로움 프로필 이미지 — 노란 병아리 캐릭터" width="372" height="372"></div>
+        <svg class="spark p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+        <svg class="spark p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+        <div class="p-cap">indie games!</div>
+      </div>
+
+      <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+      <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+      <svg class="spark s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z"/></svg>
+    </div>
+
+    <!-- BIOGRAPHY -->
+    <div class="bio">
+      <div class="bio-head">
+        <span class="bio-script">Biography</span><span class="bio-en">BIOGRAPHY</span><i class="bio-rule"></i>
+      </div>
+      <div class="bio-grid">
+        <div class="bio-cell"><span class="bio-k">BIRTHDAY</span><span class="bio-v">12월 26일</span></div>
+        <div class="bio-cell"><span class="bio-k">GENRE</span><span class="bio-v">인디게임</span></div>
+        <div class="bio-cell"><span class="bio-k">SCHEDULE</span><span class="bio-v">화·목·금 18:30~ <small>랜덤</small></span></div>
+        <div class="bio-cell"><span class="bio-k">CO-OP</span><span class="bio-v">주군 · 유베카</span></div>
+        <div class="bio-cell wide"><span class="bio-k">FAN CAFE</span><span class="bio-v"><a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지</a> <small>cafe.naver.com/iroeum</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 02 · RECENT VIDEOS ══ -->
+  <section class="videos sec wrap" id="videos">
+    <div class="sec-head">
+      <span class="sec-num">02</span><span class="sec-en">RECENT VIDEOS</span><span class="sec-kr">최신 영상</span><i class="sec-rule"></i>
+    </div>
+
+    <div class="vid-list">
+      <a class="vid" href="https://www.youtube.com/watch?v=KWhFSLGVf7w" target="_blank" rel="noopener">
+        <div class="vid-thumb">
+          <img src="assets/videos/yt1.jpg" alt="꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)] 썸네일" width="1280" height="720">
+          <span class="vid-dur">1:53:24</span>
+        </div>
+        <div class="vid-info">
+          <div class="vid-meta"><span>2026. 11. 13.</span><i class="pt"></i><span>YOUTUBE</span></div>
+          <p class="vid-title">꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)]</p>
+          <span class="vid-go">WATCH ON YOUTUBE
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="vid flip" href="https://www.youtube.com/watch?v=saaY6nIMMeA" target="_blank" rel="noopener">
+        <div class="vid-thumb">
+          <img src="assets/videos/yt2.jpg" alt="잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스] 썸네일" width="1280" height="720">
+          <span class="vid-dur">36:39</span>
+        </div>
+        <div class="vid-info">
+          <div class="vid-meta"><span>2026. 11. 3.</span><i class="pt"></i><span>YOUTUBE</span></div>
+          <p class="vid-title">잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스]</p>
+          <span class="vid-go">WATCH ON YOUTUBE
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="vid" href="https://www.youtube.com/watch?v=gB8O2D0AWws" target="_blank" rel="noopener">
+        <div class="vid-thumb">
+          <img src="assets/videos/yt3.jpg" alt="수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모] 썸네일" width="1280" height="720">
+          <span class="vid-dur">1:32:28</span>
+        </div>
+        <div class="vid-info">
+          <div class="vid-meta"><span>2026. 10. 28.</span><i class="pt"></i><span>YOUTUBE</span></div>
+          <p class="vid-title">수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모]</p>
+          <span class="vid-go">WATCH ON YOUTUBE
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <a class="show-all" href="https://www.youtube.com/@i_roeum/videos" target="_blank" rel="noopener">
+      <svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M1 0.8 7.4 4 1 7.2Z"/></svg>
+      SHOW ALL
+    </a>
+  </section>
+
+  <!-- ══ 03 · GAME SHELF ══ -->
+  <section class="games" id="games">
+    <div class="games-head">
+      <div class="games-script">Game Shelf</div>
+      <div class="games-kr">인디게임 도감</div>
+      <div class="games-count">PLAYED ON CHANNEL · 11 GAMES</div>
+    </div>
+    <div class="game-grid">
+      <a class="game-card" href="https://www.youtube.com/watch?v=2ZI_bXVNM1I" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/2ZI_bXVNM1I.jpg" alt="위시 어폰 어 라마 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">위시 어폰 어 라마</span><span class="game-date">4일 전</span></div>
+        <div class="game-en">Wish Upon A Llama</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=GN6qNTvl1qY" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/GN6qNTvl1qY.jpg" alt="고고-타운 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">고고-타운</span><span class="game-date">12일 전</span></div>
+        <div class="game-en">Go-Go Town!</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=flytBQxNwvw" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/flytBQxNwvw.jpg" alt="던전 인 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">던전 인</span><span class="game-date">2주 전</span></div>
+        <div class="game-en">Dungeon Inn</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=EEY8RobIgGc" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/EEY8RobIgGc.jpg" alt="엠 아이 니마 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">엠 아이 니마</span><span class="game-date">3주 전</span></div>
+        <div class="game-en">Am I Nima</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=2KJR3S0XlQI" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/2KJR3S0XlQI.jpg" alt="밀키 딜리버리 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">밀키 딜리버리</span><span class="game-date">1개월 전</span></div>
+        <div class="game-en">Milki Delivery</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=-cT_3OxssMI" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/-cT_3OxssMI.jpg" alt="보르네오의 붉은 진주 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">보르네오의 붉은 진주</span><span class="game-date">1개월 전</span></div>
+        <div class="game-en">The Red Pearls of Borneo</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=0k0SrY8JPNo" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/0k0SrY8JPNo.jpg" alt="플레밍 저택의 죽음 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">플레밍 저택의 죽음</span><span class="game-date">1개월 전</span></div>
+        <div class="game-en">Death at Fleming Manor</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=VH9DrfsjxQ0" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/VH9DrfsjxQ0.jpg" alt="더 위치스 베이커리 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">더 위치스 베이커리</span><span class="game-date">2개월 전</span></div>
+        <div class="game-en">The Witch's Bakery</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=95reV2B8w3c" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/95reV2B8w3c.jpg" alt="스칼렛 디어 인 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">스칼렛 디어 인</span><span class="game-date">4개월 전</span></div>
+        <div class="game-en">Scarlet Deer Inn</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=WbPOoJsEfsQ" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/WbPOoJsEfsQ.jpg" alt="어 리틀 투 더 레프트 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">어 리틀 투 더 레프트</span><span class="game-date">6개월 전</span></div>
+        <div class="game-en">A Little to the Left</div>
+      </a>
+      <a class="game-card" href="https://www.youtube.com/watch?v=7HFn6QBBPmo" target="_blank" rel="noopener">
+        <div class="game-thumb"><img src="assets/games/7HFn6QBBPmo.jpg" alt="매지컬 프린세스 게임 썸네일"></div>
+        <div class="game-top"><span class="game-name">매지컬 프린세스</span><span class="game-date">7개월 전</span></div>
+        <div class="game-en">Magical Princess</div>
+      </a>
+      <div class="game-card soon">
+        <div class="soon-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </div>
+        <div class="soon-t">MORE COMING</div>
+        <div class="soon-s">다음 게임도 이어서</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 · X & TAGS ══ -->
+  <section class="xtags sec wrap" id="xtags">
+    <div class="sec-head">
+      <span class="sec-num">04</span><span class="sec-en">X &amp; TAGS</span><span class="sec-kr">최신 글 · 해시태그</span><i class="sec-rule"></i>
+    </div>
+
+    <div class="xtags-grid">
+      <div class="x-card">
+        <div class="x-top">
+          <div class="x-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg>
+          </div>
+          <div class="x-id">
+            <div class="n">이로움 <span class="x-handle">@i_roeum</span></div>
+            <div class="h">x.com/i_roeum</div>
+          </div>
+          <a class="follow-btn" href="https://x.com/i_roeum" target="_blank" rel="noopener">FOLLOW</a>
+        </div>
+        <div class="x-poll"><b data-count="206">206</b> 팔로워 · <b data-count="1095">1,095</b> 포스트 · <b data-count="40">40</b> 팔로잉</div>
+
+        <div class="x-post">
+          <p class="t">오늘은 책을 하루종일 읽으려고 했는데 게임만 했네요 ㅠ</p>
+          <div class="m">21시간 전 · X</div>
+        </div>
+        <div class="x-post">
+          <p class="t">크리스마스 이브에 뭐 했냐고 물으신다면</p>
+          <div class="m">12월 25일 · 사진 3장</div>
+        </div>
+      </div>
+
+      <div class="tags">
+        <div class="tags-head">
+          <span class="tags-en">HASHTAGS</span><span class="tags-kr">해시태그</span><i class="tags-rule"></i>
+        </div>
+        <div class="tag-grid">
+          <div class="tag-cell"><span class="tag-k">방송 태그</span><span class="tag-v"><span class="nt">#이로움</span> <span class="nt">#이로움의게임방송</span></span></div>
+          <div class="tag-cell"><span class="tag-k">인디 태그</span><span class="tag-v"><span class="nt">#인디게임</span> <span class="nt">#신작인디게임</span></span></div>
+          <div class="tag-cell"><span class="tag-k">플랫폼 태그</span><span class="tag-v"><span class="nt">#스팀게임</span> <span class="nt">#콘솔게임</span> <span class="nt">#스위치게임</span></span></div>
+          <div class="tag-cell"><span class="tag-k">게임 태그</span><span class="tag-v"><span class="nt">#게임</span> <span class="nt">#게임리뷰</span></span></div>
+        </div>
+        <p class="tag-note">유튜브 영상 소개란에 적힌 해시태그 9개 그대로 · X · 치지직 소개글에는 해시태그가 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 05 · CONTACT ══ -->
+  <section class="contact sec wrap" id="contact">
+    <div class="sec-head">
+      <span class="sec-num">05</span><span class="sec-en">CONTACT</span><span class="sec-kr">문의</span><i class="sec-rule"></i>
+    </div>
+    <p class="contact-txt">인디게임 협업·방송 문의는 메일로 보내 주세요.</p>
+    <a class="mail-btn" href="mailto:i_roeum@naver.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m3.5 7.2 8.5 5.8 8.5-5.8"/></svg>
+      i_roeum@naver.com
+    </a>
+    <p class="contact-note">치지직 · 유튜브 · X 프로필에도 같은 메일이 적혀 있습니다</p>
+  </section>
+
+  <!-- ══ 06 · FOOTER ══ -->
+  <footer class="foot">
+    <div class="foot-cols">
+      <div class="fg">
+        <div class="fg-title">NAVIGATE</div>
+        <ul class="nav-list">
+          <li><a href="#top">TOP</a></li>
+          <li><a href="#videos"><span class="only-pc">RECENT VIDEOS</span><span class="only-m">VIDEOS</span></a></li>
+          <li><a href="#games"><span class="only-pc">GAME SHELF</span><span class="only-m">GAMES</span></a></li>
+          <li><a href="#xtags"><span class="only-pc">X &amp; HASHTAGS</span><span class="only-m">X &amp; TAGS</span></a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </div>
+      <div class="fg">
+        <div class="fg-title">OFFICIAL CHANNELS</div>
+        <ul class="fg-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>
+            <a href="https://www.youtube.com/@i_roeum" target="_blank" rel="noopener">YouTube <span class="sub">youtube.com/@i_roeum</span></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><path d="M15.2 9.3a4.4 4.4 0 1 0 0 5.4"/></svg>
+            <a href="https://chzzk.naver.com/c4a6aa20400241ab474f1c2d9e50bf6f" target="_blank" rel="noopener">Chzzk <span class="sub">c4a6aa20…bf6f</span></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg>
+            <a href="https://x.com/i_roeum" target="_blank" rel="noopener">X <span class="sub">@i_roeum</span></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.6-4.6-7.6-10.1a4.2 4.2 0 0 1 7.6-2.4 4.2 4.2 0 0 1 7.6 2.4c0 5.5-7.6 10.1-7.6 10.1Z"/></svg>
+            <a href="https://toon.at/donate/i_roeum" target="_blank" rel="noopener">Toonation <span class="sub">toon.at/donate/i_roeum</span></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-5"/></svg>
+            <a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener">이로운 둥지 <span class="sub">cafe.naver.com/iroeum</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="fg">
+        <div class="fg-title">CO-OP &amp; MORE</div>
+        <ul class="fg-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="plain">주군 <span class="sub">합방 · 유어 넛츠 12.17</span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="plain">유베카 <span class="sub">합방 · 유어 넛츠 12.18</span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10.5 9 4.5 3-4.5 3z" fill="currentColor" stroke="none"/></svg>
+            <a href="https://www.youtube.com/playlist?list=PLaElCPbXyHbRJdE5WEmwXLwKWwYVuQcEe" target="_blank" rel="noopener">게임 리뷰 재생목록 <span class="sub">YouTube</span></a>
+          </li>
+        </ul>
+        <p class="foot-note">주군 · 유베카는 확인된 공식 채널 링크가 없어 이름만 적었습니다.</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <b>모두에게 이로운 방송을 꿈꿉니다 — 이로움</b>
+      © 2026 I_ROEUM. ALL RIGHTS RESERVED.
+    </div>
+  </footer>
+
+</div>
+
+<!-- right-edge paper index tabs -->
+<nav class="tabs" aria-label="섹션 인덱스">
+  <a class="tab t1 active" href="#about" aria-current="true">프로필</a>
+  <a class="tab t2" href="#videos">영상</a>
+  <a class="tab t3" href="#games">게임</a>
+  <a class="tab t4" href="#xtags">태그</a>
+  <a class="tab t5" href="#contact">문의</a>
+</nav>
+
+<!-- slide-in menu drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="사이트 메뉴">
+    <div class="drawer-head">
+      <div class="drawer-title">MENU <span>메뉴</span></div>
+      <button class="drawer-close" type="button" aria-label="메뉴 닫기" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="섹션 바로가기">
+      <a class="d-item" href="#about" data-close><i class="d-pill p1" aria-hidden="true"></i><span class="d-num">01</span><span class="d-kr">프로필</span><span class="d-en">ABOUT ME</span></a>
+      <a class="d-item" href="#videos" data-close><i class="d-pill p2" aria-hidden="true"></i><span class="d-num">02</span><span class="d-kr">최신 영상</span><span class="d-en">RECENT VIDEOS</span></a>
+      <a class="d-item" href="#games" data-close><i class="d-pill p3" aria-hidden="true"></i><span class="d-num">03</span><span class="d-kr">인디게임 도감</span><span class="d-en">GAME SHELF</span></a>
+      <a class="d-item" href="#xtags" data-close><i class="d-pill p4" aria-hidden="true"></i><span class="d-num">04</span><span class="d-kr">최신 글 · 해시태그</span><span class="d-en">X &amp; TAGS</span></a>
+      <a class="d-item" href="#contact" data-close><i class="d-pill p5" aria-hidden="true"></i><span class="d-num">05</span><span class="d-kr">문의</span><span class="d-en">CONTACT</span></a>
+    </nav>
+    <div class="drawer-sub">OFFICIAL CHANNELS <span>공식 채널</span></div>
+    <div class="drawer-ch">
+      <a href="https://www.youtube.com/@i_roeum" target="_blank" rel="noopener" data-close>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>
+        <span>YouTube</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+      <a href="https://chzzk.naver.com/c4a6aa20400241ab474f1c2d9e50bf6f" target="_blank" rel="noopener" data-close>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><path d="M15.2 9.3a4.4 4.4 0 1 0 0 5.4"/></svg>
+        <span>Chzzk</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+      <a href="https://x.com/i_roeum" target="_blank" rel="noopener" data-close>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.4l4 5.6L16.8 4H20l-6 7.3L20.4 20h-4.4l-4.2-5.9L7 20H3.8l6.4-7.8L4 4Z"/></svg>
+        <span>X</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+      <a href="https://toon.at/donate/i_roeum" target="_blank" rel="noopener" data-close>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.6-4.6-7.6-10.1a4.2 4.2 0 0 1 7.6-2.4 4.2 4.2 0 0 1 7.6 2.4c0 5.5-7.6 10.1-7.6 10.1Z"/></svg>
+        <span>Toonation</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+      <a href="https://cafe.naver.com/iroeum" target="_blank" rel="noopener" data-close>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v13H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-5"/></svg>
+        <span>이로운 둥지</span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ── birthday badge: KST 기준 12/26에만 '오늘 생일' ── */
+  var bdayText = document.getElementById('bdayText');
+  if (bdayText) {
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);
+    var isToday = kst.getUTCMonth() === 11 && kst.getUTCDate() === 26;
+    bdayText.textContent = isToday ? '오늘 생일 · 12.26' : '생일 · 12.26';
+    if (isToday) bdayText.parentElement.classList.add('is-today');
+  }
+
+  /* ── right-edge index tabs: smooth jump + scrollspy ── */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var pbar = document.getElementById('progressBar');
+  var avEl = document.querySelector('.avatar-m');
+  var lastIdx = -1;
+
+  function mark() {
+    var probe = window.scrollY + window.innerHeight * 0.32;
+    var idx = 0;
+    secs.forEach(function (s, i) {
+      if (!s) return;
+      var top = s.getBoundingClientRect().top + window.scrollY;
+      if (top <= probe) idx = i;
+    });
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      links.forEach(function (a, i) {
+        var on = i === idx;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+  }
+  function updateProgress() {
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (pbar) pbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+  function onScroll() {
+    mark();
+    updateProgress();
+    if (avEl && !finePointer && !reduceMotion) {
+      var t = Math.min(1, Math.max(0, window.scrollY) / 420);
+      avEl.style.transform = 'rotate(' + (-t * 2.5).toFixed(2) + 'deg) translate3d(0,' + (-t * 5).toFixed(1) + 'px,0)';
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; onScroll(); });
+  }, { passive: true });
+  window.addEventListener('resize', function () { lastIdx = -1; onScroll(); });
+  onScroll();
+
+  /* ── menu drawer ── */
+  var drawer = document.getElementById('drawer');
+  var menuBtn = document.getElementById('menuBtn');
+  var closeBtn = drawer.querySelector('.drawer-close');
+  function openDrawer() {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.setAttribute('aria-label', '메뉴 닫기');
+    root.classList.add('drawer-open');
+    closeBtn.focus();
+  }
+  function closeDrawer(restoreFocus) {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', '메뉴 열기');
+    root.classList.remove('drawer-open');
+    if (restoreFocus !== false) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () {
+    if (drawer.classList.contains('open')) closeDrawer(); else openDrawer();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+  drawer.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-close]');
+    if (!t) return;
+    var href = t.getAttribute('href') || '';
+    if (t.tagName === 'A' && href.charAt(0) === '#') closeDrawer(false);
+    else if (t.tagName === 'A') closeDrawer(false);
+    else closeDrawer();
+  });
+  drawer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = drawer.querySelectorAll('a[href], button');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ── scroll reveal (one-shot, light stagger) ── */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revTargets = Array.prototype.slice.call(document.querySelectorAll(
+      '.bio, .videos .sec-head, .vid-list .vid, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .contact-note, .foot .fg, .colophon'
+    ));
+    document.querySelectorAll('.vid-list .vid').forEach(function (el, i) { el.style.setProperty('--rd', (i * 70) + 'ms'); });
+    document.querySelectorAll('.game-grid .game-card').forEach(function (el, i) { el.style.setProperty('--rd', ((i % 6) * 40) + 'ms'); });
+    document.querySelectorAll('.foot .fg').forEach(function (el, i) { el.style.setProperty('--rd', (i * 60) + 'ms'); });
+    var vh = window.innerHeight;
+    var observeList = revTargets.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92) return false;
+      el.classList.add('reveal');
+      return true;
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    observeList.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── count-up numbers (stats · X poll) ── */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+    counters.forEach(function (el) {
+      el.style.display = 'inline-block';
+      el.style.textAlign = 'right';
+    });
+    function runCount(el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      if (isNaN(target)) return;
+      var dur = 900, t0 = null;
+      function tick(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('ko-KR');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString('ko-KR');
+      }
+      el.textContent = '0';
+      requestAnimationFrame(tick);
+    }
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          runCount(en.target);
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    // reserve final width first so the numbers don't shift the layout while rolling
+    counters.forEach(function (el) {
+      var w = el.getBoundingClientRect().width;
+      if (w > 0) el.style.minWidth = Math.ceil(w) + 'px';
+    });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ── subtle tilt: desktop polaroid / fine-pointer avatar ── */
+  var heroEl = document.querySelector('.hero');
+  var polEl = document.querySelector('.polaroid');
+  if (heroEl && finePointer && !reduceMotion) {
+    var raf = 0, lx = 0, ly = 0;
+    function applyTilt() {
+      raf = 0;
+      if (polEl && polEl.offsetParent !== null) {
+        polEl.style.transform = 'rotate(' + (2 + lx * 2.4).toFixed(2) + 'deg) translate3d(' + (lx * -5).toFixed(1) + 'px,' + (ly * -4).toFixed(1) + 'px,0)';
+      }
+      if (avEl && avEl.offsetParent !== null) {
+        avEl.style.transform = 'perspective(520px) rotateX(' + (ly * -6).toFixed(2) + 'deg) rotateY(' + (lx * 7).toFixed(2) + 'deg)';
+      }
+    }
+    heroEl.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = heroEl.getBoundingClientRect();
+      lx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      ly = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      if (!raf) raf = requestAnimationFrame(applyTilt);
+    });
+    heroEl.addEventListener('pointerleave', function () {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (polEl) polEl.style.transform = '';
+      if (avEl) avEl.style.transform = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>

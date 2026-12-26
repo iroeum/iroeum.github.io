@@ -1,0 +1,17 @@
+{
+  "name": "이로움 · 미니 다이어리",
+  "short_name": "이로움",
+  "description": "인디게임을 사랑하는 스트리머 이로움(@i_roeum)의 미니 다이어리",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFAEF",
+  "theme_color": "#FFFAEF",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

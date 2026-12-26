@@ -1,0 +1,32 @@
+# 이로움 · 미니 다이어리
+
+인디게임을 사랑하는 스트리머 [이로움(@i_roeum)](https://www.youtube.com/@i_roeum)의 소개 페이지입니다.
+
+- 라이브: https://harumana.github.io/i-roeum/
+- 반응형 정적 웹앱 (모바일 ~767px · 데스크톱 768px~), 설치 가능한 PWA(manifest)
+- 전부 상대 경로 — 커스텀 도메인을 붙여도 그대로 동작합니다.
+
+## 구조
+
+```
+index.html              단일 반응형 페이지 (인라인 CSS/JS)
+manifest.webmanifest    PWA 매니페스트
+favicon.png             64×64 파비콘
+apple-touch-icon.png    180×180 iOS 홈 화면 아이콘
+assets/
+  avatar.jpg            프로필 이미지
+  og-image.png          1200×630 OG 카드
+  icons/                PWA 아이콘 (192 · 512 · maskable 512)
+  videos/               최신 영상 썸네일 3장
+  games/                인디게임 도감 썸네일 11장
+  fonts/                Pretendard · Nanum Pen Script · Caveat · Space Mono (로컬 웹폰트)
+```
+
+## 링크
+
+- YouTube https://www.youtube.com/@i_roeum
+- Chzzk https://chzzk.naver.com/c4a6aa20400241ab474f1c2d9e50bf6f
+- X https://x.com/i_roeum
+- Toonation https://toon.at/donate/i_roeum
+- 팬카페 이로운 둥지 https://cafe.naver.com/iroeum
+- 문의 i_roeum@naver.com
