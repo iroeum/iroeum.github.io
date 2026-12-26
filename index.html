@@ -192,19 +192,73 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bio-v a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(143,126,97,.5); }
 .bio-v a:hover { color:var(--gold); }
 
-/* ── 02 RECENT VIDEOS ─────────────────── */
+/* ── 02 RECENT VIDEOS · C. 폴라로이드 슬라이드 ── */
 .videos { padding-top:28px; }
-.vid-list { margin-top:4px; }
-.vid { display:block; text-decoration:none; color:inherit; margin-top:15px; }
-.vid-thumb { position:relative; width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#F0E7CF; box-shadow:0 16px 28px -22px rgba(120,90,20,.55); transition:transform 220ms var(--spring-tight), box-shadow 220ms var(--spring-tight); }
-.vid-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-.vid-dur { position:absolute; right:10px; bottom:10px; background:rgba(30,24,12,.62); color:#fff; font-family:'Space Mono', monospace; font-size:9.5px; padding:3px 7px; border-radius:7px; letter-spacing:.02em; }
-.vid-meta { display:flex; align-items:center; gap:7px; margin-top:11px; font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; letter-spacing:.04em; }
-.vid-meta .pt { width:3px; height:3px; border-radius:50%; background:#CDBFA2; }
-.vid-title { margin-top:6px; font-size:14.5px; font-weight:660; line-height:1.55; letter-spacing:-.2px; color:var(--ink-strong); word-break:keep-all; }
-.vid + .vid { padding-top:15px; border-top:1.5px dotted rgba(143,126,97,.26); }
-.vid-go { display:none; }
-.vid:active .vid-thumb { transform:scale(.985); }
+.v-strip {
+  display:flex; gap:16px;
+  overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory;
+  padding:26px 0 24px 22px; margin:0 0 0 -22px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  scroll-padding-left:22px;
+}
+.v-strip::-webkit-scrollbar { display:none; }
+
+.v-pola {
+  --rot:-2.4deg; --rot-on:-1.2deg;
+  position:relative; flex:0 0 262px; scroll-snap-align:start;
+  display:block; padding:10px 10px 0;
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%);
+  border-radius:11px;
+  text-decoration:none; color:inherit;
+  box-shadow:0 20px 30px -22px rgba(110,82,20,.62), 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(143,126,97,.09);
+  transform:rotate(var(--rot)) translateY(3px);
+  transition:transform 360ms var(--spring-tight), box-shadow 360ms var(--spring-tight), opacity 300ms var(--spring-tight);
+}
+.v-pola:nth-child(2) { --rot:1.9deg; --rot-on:.9deg; }
+.v-pola:nth-child(3) { --rot:-1.5deg; --rot-on:-.7deg; }
+.v-pola.on {
+  transform:rotate(var(--rot-on)) translateY(-3px) scale(1.015);
+  box-shadow:0 26px 36px -22px rgba(110,82,20,.66), 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(143,126,97,.09);
+  z-index:2;
+}
+.v-pola:not(.on) { opacity:.95; }
+.v-pola:active { transform:rotate(var(--rot-on)) translateY(0) scale(.985); }
+
+.v-tape {
+  position:absolute; top:-9px; left:13px; width:62px; height:19px;
+  border-radius:2.5px; z-index:3;
+  transform:rotate(-36deg);
+  background:repeating-linear-gradient(90deg, #FFE27A 0 9px, #FFF2BC 9px 18px);
+  box-shadow:0 2px 4px rgba(120,90,20,.16);
+}
+.v-pola:nth-child(2) .v-tape { transform:rotate(-30deg); background:repeating-linear-gradient(90deg, #D6EEF8 0 9px, #F1FAFD 9px 18px); }
+.v-pola:nth-child(3) .v-tape { transform:rotate(-40deg); }
+
+.v-im { position:relative; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:#F0E7CF; }
+.v-im img { width:100%; height:100%; object-fit:cover; display:block; }
+.v-dur {
+  position:absolute; right:8px; bottom:8px;
+  background:rgba(30,24,12,.64); color:#fff;
+  font-family:'Space Mono', monospace; font-size:9px; letter-spacing:.02em;
+  padding:2.5px 6px; border-radius:6px;
+}
+.v-cap { height:46px; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 3px 0 4px; }
+.v-name { font-family:'Nanum Pen Script', cursive; font-size:22px; line-height:1; color:var(--ink-strong); letter-spacing:.2px; white-space:nowrap; }
+.v-date { font-family:'Space Mono', monospace; font-size:7.5px; color:#B6A78A; white-space:nowrap; letter-spacing:.02em; }
+
+.v-dots { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:0; }
+.v-dot { position:relative; display:block; width:6px; height:6px; padding:0; border-radius:99px; background:#DCCFAE; transition:width 240ms var(--spring-tight), background-color 240ms var(--spring-tight); }
+.v-dot::before { content:''; position:absolute; inset:-9px -5px; }
+.v-dot.on { width:20px; background:#EBC451; box-shadow:inset 0 0 0 1px rgba(176,138,46,.28); }
+
+.v-info { margin-top:13px; }
+.v-meta { display:flex; align-items:center; gap:7px; font-family:'Space Mono', monospace; font-size:9.5px; color:#A8987A; letter-spacing:.04em; }
+.v-meta .pt { width:3px; height:3px; border-radius:50%; background:#CDBFA2; }
+.v-title { display:block; margin-top:6px; font-size:14.5px; font-weight:660; line-height:1.55; letter-spacing:-.2px; color:var(--ink-strong); word-break:keep-all; text-decoration:none; }
+.v-title .nw { white-space:nowrap; }
+.v-go { display:inline-flex; align-items:center; gap:5px; margin-top:9px; font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:.16em; color:var(--sky-deep); text-decoration:none; }
+.v-go svg { width:10px; height:10px; }
+
 .show-all {
   margin-top:22px; display:flex; align-items:center; justify-content:center; gap:8px; height:44px;
   border:1.2px solid #E3D3A9; border-radius:999px; background:#FFFDF6;
@@ -475,21 +529,25 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .bio-v { margin-top:3px; font-size:23px; }
   .bio-v small { font-size:11px; margin-left:6px; }
 
-  /* 02 recent videos */
+  /* 02 recent videos · C. polaroid slide */
   .videos { padding-top:50px; }
-  .vid-list { margin-top:10px; }
-  .vid { display:flex; align-items:center; gap:clamp(24px, 4vw, 52px); margin-top:0; padding:26px 0; border-top:1.5px dotted rgba(143,126,97,.26); }
-  .vid + .vid { padding-top:26px; }
-  .vid:last-child { border-bottom:1.5px dotted rgba(143,126,97,.26); }
-  .vid.flip { flex-direction:row-reverse; }
-  .vid-thumb { flex:none; width:clamp(280px, 35vw, 452px); border-radius:20px; box-shadow:0 20px 32px -24px rgba(120,90,20,.55); }
-  .vid-info { flex:1; min-width:0; }
-  .vid-meta { margin-top:0; gap:8px; font-size:10px; letter-spacing:.06em; }
-  .vid-dur { right:12px; bottom:12px; font-size:10.5px; padding:4px 8px; border-radius:8px; }
-  .vid-title { margin-top:10px; font-size:clamp(17px, 1.56vw, 20px); font-weight:670; line-height:1.5; letter-spacing:-.4px; }
-  .vid-go { display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-family:'Space Mono', monospace; font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--sky-deep); }
-  .vid-go svg { width:11px; height:11px; transition:transform 200ms var(--spring-tight); }
-  .show-all { margin-top:26px; display:inline-flex; padding:0 22px; }
+  .v-strip { overflow:visible; justify-content:center; gap:clamp(16px, 2.4vw, 30px); padding:34px 0 28px; margin:0; }
+  .v-pola { flex:1 1 0; max-width:318px; min-width:0; padding:12px 12px 0; border-radius:13px; }
+  .v-pola.on { transform:rotate(var(--rot-on)) translateY(-5px) scale(1.045); }
+  .v-tape { top:-11px; left:15px; width:74px; height:22px; }
+  .v-cap { height:56px; padding:0 4px 0 5px; }
+  .v-name { font-size:clamp(18px, 2.1vw, 27px); }
+  .v-date { font-size:clamp(7px, .66vw, 8.5px); }
+  .v-dur { right:10px; bottom:10px; font-size:10px; padding:3px 7px; border-radius:7px; }
+  .v-dots { gap:7px; margin-top:2px; }
+  .v-dot { width:7px; height:7px; }
+  .v-dot.on { width:24px; }
+  .v-info { margin:16px auto 0; max-width:820px; text-align:center; }
+  .v-meta { justify-content:center; font-size:10px; letter-spacing:.06em; gap:8px; }
+  .v-title { margin-top:10px; font-size:clamp(21px, 1.75vw, 25px); line-height:1.5; letter-spacing:-.45px; }
+  .v-go { justify-content:center; margin-top:14px; font-size:9.5px; }
+  .v-go svg { width:11px; height:11px; }
+  .show-all { margin:30px auto 0; width:fit-content; display:flex; padding:0 24px; }
 
   /* 03 game shelf */
   .games { margin-top:44px; padding:44px 0 50px; background-size:26px 26px; }
@@ -563,9 +621,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     .game-card:hover { transform:translateY(-4px) scale(1.02); box-shadow:0 18px 28px -18px rgba(150,110,30,.55); }
     .game-card:hover .game-thumb img { transform:scale(1.06); }
     .game-card:active { transform:translateY(-1px) scale(.98); }
-    .vid:hover .vid-thumb { transform:translateY(-3px); box-shadow:0 22px 34px -22px rgba(120,90,20,.55); }
-    .vid:hover .vid-go svg { transform:translate(2px, -2px); }
-    .vid:hover .vid-title { color:#1F1A11; }
+    .v-pola:hover { opacity:1; }
+    .v-info .v-title:hover { color:#1F1A11; }
     .show-all:hover { background:#FFF8E0; }
   }
 }
@@ -704,47 +761,35 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
       <span class="sec-num">02</span><span class="sec-en">RECENT VIDEOS</span><span class="sec-kr">최신 영상</span><i class="sec-rule"></i>
     </div>
 
-    <div class="vid-list">
-      <a class="vid" href="https://www.youtube.com/watch?v=KWhFSLGVf7w" target="_blank" rel="noopener">
-        <div class="vid-thumb">
-          <img src="assets/videos/yt1.jpg" alt="꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)] 썸네일" width="1280" height="720">
-          <span class="vid-dur">1:53:24</span>
-        </div>
-        <div class="vid-info">
-          <div class="vid-meta"><span>2026. 11. 13.</span><i class="pt"></i><span>YOUTUBE</span></div>
-          <p class="vid-title">꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)]</p>
-          <span class="vid-go">WATCH ON YOUTUBE
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
-          </span>
-        </div>
+    <div class="v-strip" id="vStrip">
+      <a class="v-pola on" data-idx="0" href="https://www.youtube.com/watch?v=KWhFSLGVf7w" target="_blank" rel="noopener" aria-label="꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)]">
+        <i class="v-tape" aria-hidden="true"></i>
+        <div class="v-im"><img src="assets/videos/yt1.jpg" alt="꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 [광화 (狂い咲き)] 썸네일" width="1280" height="720"><span class="v-dur">1:53:24</span></div>
+        <div class="v-cap"><span class="v-name">광화 (狂い咲き)</span><span class="v-date">2026. 11. 13.</span></div>
       </a>
-
-      <a class="vid flip" href="https://www.youtube.com/watch?v=saaY6nIMMeA" target="_blank" rel="noopener">
-        <div class="vid-thumb">
-          <img src="assets/videos/yt2.jpg" alt="잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스] 썸네일" width="1280" height="720">
-          <span class="vid-dur">36:39</span>
-        </div>
-        <div class="vid-info">
-          <div class="vid-meta"><span>2026. 11. 3.</span><i class="pt"></i><span>YOUTUBE</span></div>
-          <p class="vid-title">잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스]</p>
-          <span class="vid-go">WATCH ON YOUTUBE
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
-          </span>
-        </div>
+      <a class="v-pola" data-idx="1" href="https://www.youtube.com/watch?v=saaY6nIMMeA" target="_blank" rel="noopener" aria-label="잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스]">
+        <i class="v-tape" aria-hidden="true"></i>
+        <div class="v-im"><img src="assets/videos/yt2.jpg" alt="잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 [허 트리즈: 더 퍼즐 하우스] 썸네일" width="1280" height="720"><span class="v-dur">36:39</span></div>
+        <div class="v-cap"><span class="v-name">허 트리즈</span><span class="v-date">2026. 11. 3.</span></div>
       </a>
+      <a class="v-pola" data-idx="2" href="https://www.youtube.com/watch?v=gB8O2D0AWws" target="_blank" rel="noopener" aria-label="수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모]">
+        <i class="v-tape" aria-hidden="true"></i>
+        <div class="v-im"><img src="assets/videos/yt3.jpg" alt="수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모] 썸네일" width="1280" height="720"><span class="v-dur">1:32:28</span></div>
+        <div class="v-cap"><span class="v-name">비스트포크 바버</span><span class="v-date">2026. 10. 28.</span></div>
+      </a>
+    </div>
 
-      <a class="vid" href="https://www.youtube.com/watch?v=gB8O2D0AWws" target="_blank" rel="noopener">
-        <div class="vid-thumb">
-          <img src="assets/videos/yt3.jpg" alt="수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모] 썸네일" width="1280" height="720">
-          <span class="vid-dur">1:32:28</span>
-        </div>
-        <div class="vid-info">
-          <div class="vid-meta"><span>2026. 10. 28.</span><i class="pt"></i><span>YOUTUBE</span></div>
-          <p class="vid-title">수인들의 이발소 가오픈했습니다 [비스트포크 바버 (Beastfolk Barber) 데모]</p>
-          <span class="vid-go">WATCH ON YOUTUBE
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
-          </span>
-        </div>
+    <div class="v-dots" id="vDots" role="group" aria-label="최신 영상 선택">
+      <button class="v-dot on" type="button" data-idx="0" aria-label="1번 영상 보기" aria-pressed="true"></button>
+      <button class="v-dot" type="button" data-idx="1" aria-label="2번 영상 보기" aria-pressed="false"></button>
+      <button class="v-dot" type="button" data-idx="2" aria-label="3번 영상 보기" aria-pressed="false"></button>
+    </div>
+
+    <div class="v-info">
+      <div class="v-meta"><span id="vDate">2026. 11. 13.</span><i class="pt"></i><span>YOUTUBE</span></div>
+      <a class="v-title" id="vTitle" href="https://www.youtube.com/watch?v=KWhFSLGVf7w" target="_blank" rel="noopener">꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 <span class="nw">[광화 (狂い咲き)]</span></a>
+      <a class="v-go" id="vGo" href="https://www.youtube.com/watch?v=KWhFSLGVf7w" target="_blank" rel="noopener">WATCH ON YOUTUBE
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
       </a>
     </div>
 
@@ -1115,9 +1160,9 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   /* ── scroll reveal (one-shot, light stagger) ── */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revTargets = Array.prototype.slice.call(document.querySelectorAll(
-      '.bio, .videos .sec-head, .vid-list .vid, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .contact-note, .foot .fg, .colophon'
+      '.bio, .videos .sec-head, .v-strip, .v-dots, .v-info, .games-head, .game-grid .game-card, .xtags > .sec-head, .x-card, .tags, .contact .sec-head, .contact-txt, .mail-btn, .contact-note, .foot .fg, .colophon'
     ));
-    document.querySelectorAll('.vid-list .vid').forEach(function (el, i) { el.style.setProperty('--rd', (i * 70) + 'ms'); });
+    document.querySelectorAll('.v-info').forEach(function (el) { el.style.setProperty('--rd', '70ms'); });
     document.querySelectorAll('.game-grid .game-card').forEach(function (el, i) { el.style.setProperty('--rd', ((i % 6) * 40) + 'ms'); });
     document.querySelectorAll('.foot .fg').forEach(function (el, i) { el.style.setProperty('--rd', (i * 60) + 'ms'); });
     var vh = window.innerHeight;
@@ -1175,6 +1220,90 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     });
     counters.forEach(function (el) { cio.observe(el); });
   }
+
+  /* ── 02 recent videos: C. polaroid slide ── */
+  (function () {
+    var V = [
+      { date:'2026. 11. 13.', title:'꽃이 미친 건지 내가 미친 건지 모르겠는 공포 게임 <span class="nw">[광화 (狂い咲き)]</span>', href:'https://www.youtube.com/watch?v=KWhFSLGVf7w' },
+      { date:'2026. 11. 3.',  title:'잠이 솔솔 오는 몽환적인 세계관의 퍼즐 게임 <span class="nw">[허 트리즈: 더 퍼즐 하우스]</span>', href:'https://www.youtube.com/watch?v=saaY6nIMMeA' },
+      { date:'2026. 10. 28.', title:'수인들의 이발소 가오픈했습니다 <span class="nw">[비스트포크 바버 (Beastfolk Barber) 데모]</span>', href:'https://www.youtube.com/watch?v=gB8O2D0AWws' }
+    ];
+    var strip = document.getElementById('vStrip');
+    if (!strip) return;
+    var cards = Array.prototype.slice.call(strip.querySelectorAll('.v-pola'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('#vDots .v-dot'));
+    var dateEl = document.getElementById('vDate');
+    var titleEl = document.getElementById('vTitle');
+    var goEl = document.getElementById('vGo');
+    var cur = 0;
+    var mqDesktop = window.matchMedia('(min-width: 768px)');
+    function isDesktop() { return mqDesktop.matches; }
+    function render() {
+      var v = V[cur];
+      cards.forEach(function (el, i) {
+        var on = i === cur;
+        el.classList.toggle('on', on);
+        el.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      dots.forEach(function (el, i) {
+        var on = i === cur;
+        el.classList.toggle('on', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      dateEl.textContent = v.date;
+      titleEl.innerHTML = v.title;
+      titleEl.href = v.href;
+      goEl.href = v.href;
+    }
+    function setCur(i, scroll) {
+      if (i < 0 || i >= V.length) return;
+      var changed = i !== cur;
+      cur = i;
+      if (changed) render();
+      if (scroll && !isDesktop()) {
+        cards[cur].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+      }
+    }
+    function fromScroll() {
+      if (isDesktop()) return;
+      var sr = strip.getBoundingClientRect();
+      var pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+      var best = 0, bd = 1e9;
+      cards.forEach(function (el, i) {
+        var d = Math.abs((el.getBoundingClientRect().left - sr.left) - pad);
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) { cur = best; render(); }
+    }
+    var sTick = false;
+    strip.addEventListener('scroll', function () {
+      if (sTick) return;
+      sTick = true;
+      requestAnimationFrame(function () { sTick = false; fromScroll(); });
+    }, { passive: true });
+
+    cards.forEach(function (el) {
+      var i = +el.dataset.idx;
+      var downCur = -1;
+      el.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse' && isDesktop()) setCur(i, false);
+      });
+      el.addEventListener('pointerdown', function () { downCur = cur; });
+      el.addEventListener('focus', function () { setCur(i, false); });
+      el.addEventListener('click', function (ev) {
+        if (isDesktop() || ev.detail === 0) return; /* PC·키보드: 카드 클릭 → 영상 새 창 */
+        if (i !== cur || downCur !== cur) { /* 모바일: 비활성 카드 첫 탭 → 활성화 + 슬라이드 */
+          ev.preventDefault();
+          setCur(i, true);
+        }
+      });
+    });
+    dots.forEach(function (el) {
+      el.addEventListener('click', function () { setCur(+el.dataset.idx, true); });
+    });
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', render);
+    render();
+  })();
 
   /* ── subtle tilt: desktop polaroid / fine-pointer avatar ── */
   var heroEl = document.querySelector('.hero');
