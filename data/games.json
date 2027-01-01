@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2027-01-01",
   "games": [
     {
       "id": "wish-upon-a-llama",
@@ -57,28 +57,6 @@
           "date": "2026-12-08",
           "url": "https://www.youtube.com/watch?v=flytBQxNwvw",
           "thumb": "assets/games/flytBQxNwvw.jpg"
-        }
-      ]
-    },
-    {
-      "id": "am-i-nima",
-      "name": "엠 아이 니마",
-      "en": "Am I Nima",
-      "cover": "assets/games/EEY8RobIgGc.jpg",
-      "episodes": [
-        {
-          "id": "IYjyul6b95Q",
-          "title": "나 엄마 딸 맞나? 맞겠지? [엠 아이 니마 (Am I Nima)] #1",
-          "date": "2026-12-01",
-          "url": "https://www.youtube.com/watch?v=IYjyul6b95Q",
-          "thumb": "assets/games/IYjyul6b95Q.jpg"
-        },
-        {
-          "id": "EEY8RobIgGc",
-          "title": "빨리감기 2회차! 모든 게 너무 충격적이야 ㅠㅠㅠㅠㅠ [엠 아이 니마 (Am I Nima)] #2",
-          "date": "2026-12-04",
-          "url": "https://www.youtube.com/watch?v=EEY8RobIgGc",
-          "thumb": "assets/games/EEY8RobIgGc.jpg"
         }
       ]
     },
